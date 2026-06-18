@@ -47,6 +47,7 @@ def review_plan(
     candidate_validation: dict[str, Any] | None = None,
     source_validation: dict[str, Any] | None = None,
     report_text: str | None = None,
+    package_link_result: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     hard_results = hard_results or []
     risk_results = risk_results or []
@@ -129,6 +130,21 @@ def review_plan(
 
     if not plan.get("source_ids"):
         data_gaps.append("volunteer_plan 缺少顶层 source_ids。")
+
+    # Incorporate package cross-validation results when provided.
+    if package_link_result:
+        link = package_link_result.get("link_result") or package_link_result
+        for sid in link.get("unresolved_ids") or []:
+            data_gaps.append(f"source_id '{sid}' 在内嵌记录和数据包中均未找到。")
+        for conflict in link.get("authority_conflicts") or []:
+            manual_review.append(
+                f"source '{conflict['source_id']}' {conflict['field']}: "
+                f"内嵌={conflict['inline_value']} / 数据包={conflict['package_value']}"
+            )
+        xref_blocking = package_link_result.get("blocking_issues") or []
+        blocking.extend(xref_blocking)
+        for pkg_warning in package_link_result.get("warnings") or []:
+            high_risk.append(pkg_warning)
 
     report_text = report_text or ""
     for phrase in FORBIDDEN_PROMISES:

@@ -1,0 +1,162 @@
+{
+  "case_id": "package_xref_test",
+  "description": "专门用于测试数据包交叉校验的样例。case 内嵌部分 source，同时引用数据包中的 source_id，并故意留一个未解析 ID，以覆盖 verified_by_package、inline_only、package_only、unresolved 四条路径。",
+  "candidate_profile": {
+    "candidate_id": "sample_2025_yunnan_xref_001",
+    "year": 2025,
+    "province": "云南",
+    "exam_model": "传统文理",
+    "subject_category": "理工",
+    "selected_subjects": ["物理", "化学"],
+    "score": 490,
+    "rank": 28000,
+    "target_batch": "本科一批",
+    "single_subject_scores": {
+      "chinese": 105,
+      "math": 100,
+      "foreign_language": 108,
+      "physics": 82,
+      "chemistry": 79,
+      "biology": 0
+    },
+    "foreign_language_type": "英语",
+    "oral_test_status": "not_applicable",
+    "physical_exam_limits": [],
+    "can_accept_adjustment": true,
+    "budget_per_year": 25000,
+    "budget_type": "soft",
+    "preferred_majors": ["矿业工程类", "土木工程类"],
+    "acceptable_majors": ["矿业工程类", "土木工程类", "采矿工程", "矿物加工工程", "土木工程", "工程管理"],
+    "rejected_majors": [],
+    "absolutely_rejected_majors": [],
+    "career_goals": ["本科就业", "矿业国企"],
+    "risk_preference": "均衡",
+    "family_constraints": {
+      "must_undergraduate_employment": true,
+      "can_support_postgraduate": false,
+      "can_accept_private_college": false,
+      "can_accept_sino_foreign": false,
+      "must_near_home": true,
+      "has_industry_resources": ["矿业"]
+    },
+    "negative_constraints": {},
+    "tags": ["employment_first", "near_home"]
+  },
+  "source_documents": [
+    {
+      "source_id": "src_province_policy_yunnan_2025_gaokao",
+      "source_type": "province_policy",
+      "source_title": "云南省2025年普通高等学校招生工作规定",
+      "publisher": "云南省招生考试院",
+      "publisher_level": "provincial",
+      "publish_date": "2025-03",
+      "year": 2025,
+      "province": "yunnan",
+      "authority_level": "A1",
+      "allowed_uses": ["hard_constraints", "collection_lead"],
+      "source_status": "current",
+      "confidence_level": "high",
+      "citation_text": "云南省招生考试院《云南省2025年普通高等学校招生工作规定》，2025年3月发布"
+    },
+    {
+      "source_id": "src_charter_kust_2025_inline_advisor",
+      "source_type": "admission_charter",
+      "source_title": "昆明理工大学2025年本科招生章程（顾问采集版）",
+      "publisher": "昆明理工大学招生办公室",
+      "publisher_level": "university",
+      "publish_date": "2025-05",
+      "year": 2025,
+      "university_name": "昆明理工大学",
+      "authority_level": "A1",
+      "allowed_uses": ["hard_constraints", "final_plan"],
+      "source_status": "current",
+      "confidence_level": "medium",
+      "verification_notes": ["从昆明理工大学招办官网下载，URL已记录但尚未同步到数据包"],
+      "citation_text": "昆明理工大学《2025年本科招生章程》，2025年5月，昆明理工大学招生信息网"
+    }
+  ],
+  "admission_units": [
+    {
+      "unit_id": "yunnan_2025_li_10674_mining_group01",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科一批",
+      "subject_group": "理工",
+      "university_code": "10674",
+      "university_name": "昆明理工大学",
+      "unit_type": "院校专业组",
+      "group_code": "01",
+      "group_name": "矿业工程类（采矿工程、矿物加工工程）",
+      "majors": [
+        {"major_code": "081900", "major_name": "矿业工程类", "major_category": "矿业工程类", "is_target_major": true},
+        {"major_code": "081901", "major_name": "采矿工程", "major_category": "矿业工程类", "is_target_major": true},
+        {"major_code": "081902", "major_name": "矿物加工工程", "major_category": "矿业工程类", "is_target_major": true}
+      ],
+      "plan_count": 30,
+      "last_year_plan_count": 32,
+      "estimated_total_cost_per_year": 5000,
+      "campus": "莲华校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "single_subject_min_score": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "source_level": "A1",
+      "source_conflict": false,
+      "official_plan_source": "src_admission_plan_yunnan_2025_batch1_li",
+      "charter_source": "src_charter_kust_2025_inline_advisor",
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_batch1_li",
+        "src_major_line_yunnan_2025_kust_mining",
+        "src_charter_kust_2025_inline_advisor"
+      ],
+      "historical_admission": [
+        {"year": 2024, "min_rank": 29500, "lowest_score": 482, "plan_count": 32},
+        {"year": 2023, "min_rank": 30200, "lowest_score": 476, "plan_count": 28},
+        {"year": 2022, "min_rank": 31000, "lowest_score": 470, "plan_count": 30}
+      ],
+      "adjustment_rule": "服从调剂"
+    },
+    {
+      "unit_id": "yunnan_2025_li_10673_cs_group01",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科一批",
+      "subject_group": "理工",
+      "university_code": "10673",
+      "university_name": "云南大学",
+      "unit_type": "院校专业组",
+      "group_code": "01",
+      "group_name": "计算机科学与技术",
+      "majors": [
+        {"major_code": "080901", "major_name": "计算机科学与技术", "major_category": "计算机类", "is_target_major": false}
+      ],
+      "plan_count": 45,
+      "last_year_plan_count": 40,
+      "estimated_total_cost_per_year": 5000,
+      "campus": "呈贡校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "single_subject_min_score": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "source_level": "A1",
+      "source_conflict": false,
+      "official_plan_source": "src_admission_plan_yunnan_2025_batch1_li",
+      "charter_source": "src_charter_ynu_2025_MISSING",
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_batch1_li",
+        "src_charter_ynu_2025_MISSING"
+      ],
+      "historical_admission": [
+        {"year": 2024, "min_rank": 26000, "lowest_score": 498, "plan_count": 40},
+        {"year": 2023, "min_rank": 27200, "lowest_score": 489, "plan_count": 38}
+      ],
+      "adjustment_rule": "不服从调剂"
+    }
+  ]
+}

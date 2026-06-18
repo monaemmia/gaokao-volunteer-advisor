@@ -1,0 +1,1430 @@
+{
+  "case_id": "ordinary_family_employment",
+  "candidate_validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "source_validation": {
+    "valid": true,
+    "source_count": 3,
+    "results": [
+      {
+        "source_id": "src_province_policy_yunnan_2026_policy_sample",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "source_id": "src_admission_plan_yunnan_2026_plan_sample",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "source_id": "src_major_admission_line_yunnan_2023_2025_sample",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      }
+    ]
+  },
+  "unit_schema_errors": {
+    "ynu_electric_2026_sample": [],
+    "ynu_computer_2026_sample": [],
+    "ynu_energy_2026_sample": [],
+    "ynu_material_2026_sample": [],
+    "ynu_nursing_2026_sample": []
+  },
+  "hard_filter_results": [
+    {
+      "unit_id": "ynu_electric_2026_sample",
+      "status": "pass",
+      "failed_reasons": [],
+      "review_required": [],
+      "matched_rules": []
+    },
+    {
+      "unit_id": "ynu_computer_2026_sample",
+      "status": "pass",
+      "failed_reasons": [],
+      "review_required": [],
+      "matched_rules": []
+    },
+    {
+      "unit_id": "ynu_energy_2026_sample",
+      "status": "pass",
+      "failed_reasons": [],
+      "review_required": [],
+      "matched_rules": []
+    },
+    {
+      "unit_id": "ynu_material_2026_sample",
+      "status": "not_as_safety",
+      "failed_reasons": [
+        "专业组或招生单元包含考生绝对排斥专业，不得作为保底。"
+      ],
+      "review_required": [],
+      "matched_rules": [
+        "group_contains_absolutely_rejected_major"
+      ]
+    },
+    {
+      "unit_id": "ynu_nursing_2026_sample",
+      "status": "exclude",
+      "failed_reasons": [
+        "考生选科不满足招生单元选科要求。",
+        "专业组或招生单元包含考生绝对排斥专业，不得作为保底。",
+        "招生单元内专业整体不符合考生偏好。"
+      ],
+      "review_required": [],
+      "matched_rules": [
+        "selected_subject_not_match",
+        "group_contains_absolutely_rejected_major",
+        "group_all_majors_unacceptable"
+      ]
+    }
+  ],
+  "risk_results": [
+    {
+      "unit_id": "ynu_electric_2026_sample",
+      "admission_risk": "S4",
+      "admission_risk_label": "稳妥",
+      "adjustment_risk": "T1",
+      "adjustment_risk_label": "低调剂风险",
+      "confidence": "medium",
+      "base_level": "S3",
+      "risk_tags": [
+        "all_majors_acceptable",
+        "plan_increased"
+      ],
+      "risk_reasons": [
+        "考生位次优于近年中位录取位次，但未优于最严年份。",
+        "招生计划明显增加，录取风险可适度下调。",
+        "招生单元内专业整体可接受。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 12500,
+        "strictest_min_rank": 11800,
+        "median_min_rank": 13000,
+        "loosest_min_rank": 13500,
+        "rank_gap_to_median": -500,
+        "historical_records_count": 3,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.4,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": true,
+      "can_be_safety": true,
+      "not_as_safety_reasons": [],
+      "manual_review_items": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2026_plan_sample",
+        "src_province_policy_yunnan_2026_policy_sample",
+        "src_major_admission_line_yunnan_2023_2025_sample"
+      ]
+    },
+    {
+      "unit_id": "ynu_computer_2026_sample",
+      "admission_risk": "S2",
+      "admission_risk_label": "冲刺",
+      "adjustment_risk": "T1",
+      "adjustment_risk_label": "低调剂风险",
+      "confidence": "medium",
+      "base_level": "S2",
+      "risk_tags": [
+        "all_majors_acceptable"
+      ],
+      "risk_reasons": [
+        "考生位次弱于近年中位录取位次，但仍在宽松年份范围内。",
+        "招生单元内专业整体可接受。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 12500,
+        "strictest_min_rank": 10000,
+        "median_min_rank": 11000,
+        "loosest_min_rank": 14000,
+        "rank_gap_to_median": 1500,
+        "historical_records_count": 3,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": -0.0625,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": true,
+      "can_be_stable": false,
+      "can_be_safety": false,
+      "not_as_safety_reasons": [],
+      "manual_review_items": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2026_plan_sample",
+        "src_province_policy_yunnan_2026_policy_sample",
+        "src_major_admission_line_yunnan_2023_2025_sample"
+      ]
+    },
+    {
+      "unit_id": "ynu_energy_2026_sample",
+      "admission_risk": "S3",
+      "admission_risk_label": "偏冲",
+      "adjustment_risk": "T1",
+      "adjustment_risk_label": "低调剂风险",
+      "confidence": "medium",
+      "base_level": "S3",
+      "risk_tags": [
+        "all_majors_acceptable"
+      ],
+      "risk_reasons": [
+        "考生位次优于近年中位录取位次，但未优于最严年份。",
+        "招生单元内专业整体可接受。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 12500,
+        "strictest_min_rank": 11800,
+        "median_min_rank": 13000,
+        "loosest_min_rank": 14000,
+        "rank_gap_to_median": -500,
+        "historical_records_count": 3,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.0,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": true,
+      "can_be_stable": true,
+      "can_be_safety": false,
+      "not_as_safety_reasons": [],
+      "manual_review_items": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2026_plan_sample",
+        "src_province_policy_yunnan_2026_policy_sample",
+        "src_major_admission_line_yunnan_2023_2025_sample"
+      ]
+    },
+    {
+      "unit_id": "ynu_material_2026_sample",
+      "admission_risk": "S5",
+      "admission_risk_label": "保底",
+      "adjustment_risk": "T4",
+      "adjustment_risk_label": "不可接受",
+      "confidence": "medium",
+      "base_level": "S5",
+      "risk_tags": [
+        "group_contains_absolutely_rejected_major"
+      ],
+      "risk_reasons": [
+        "考生位次明显优于近年最严录取位次，具备保底候选基础。",
+        "招生单元包含考生绝对排斥专业。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 12500,
+        "strictest_min_rank": 16500,
+        "median_min_rank": 17000,
+        "loosest_min_rank": 18000,
+        "rank_gap_to_median": -4500,
+        "historical_records_count": 3,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.0,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": false,
+      "can_be_safety": false,
+      "not_as_safety_reasons": [
+        "专业组或招生单元包含考生绝对排斥专业，不得作为保底。",
+        "招生单元包含考生绝对排斥专业。",
+        "调剂风险不满足保底要求。",
+        "硬过滤结果不允许作为保底。"
+      ],
+      "manual_review_items": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2026_plan_sample",
+        "src_province_policy_yunnan_2026_policy_sample",
+        "src_major_admission_line_yunnan_2023_2025_sample"
+      ]
+    },
+    {
+      "unit_id": "ynu_nursing_2026_sample",
+      "admission_risk": "S0",
+      "admission_risk_label": "禁止填报",
+      "adjustment_risk": "T4",
+      "adjustment_risk_label": "不可接受",
+      "confidence": "low",
+      "base_level": "S5",
+      "risk_tags": [
+        "group_contains_absolutely_rejected_major",
+        "hard_filter_exclude"
+      ],
+      "risk_reasons": [
+        "考生位次明显优于近年最严录取位次，具备保底候选基础。",
+        "考生选科不满足招生单元选科要求。",
+        "专业组或招生单元包含考生绝对排斥专业，不得作为保底。",
+        "招生单元内专业整体不符合考生偏好。",
+        "招生单元包含考生绝对排斥专业。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 12500,
+        "strictest_min_rank": 20500,
+        "median_min_rank": 21000,
+        "loosest_min_rank": 22000,
+        "rank_gap_to_median": -8500,
+        "historical_records_count": 3,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.0,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": false,
+      "can_be_safety": false,
+      "not_as_safety_reasons": [
+        "招生单元包含考生绝对排斥专业。"
+      ],
+      "manual_review_items": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2026_plan_sample",
+        "src_province_policy_yunnan_2026_policy_sample",
+        "src_major_admission_line_yunnan_2023_2025_sample"
+      ]
+    }
+  ],
+  "fit_scores": [
+    {
+      "unit_id": "ynu_electric_2026_sample",
+      "strategy_type": "employment_first",
+      "detected_strategy": "employment_first",
+      "scores": {
+        "admission_safety": 8.0,
+        "adjustment_safety": 9.0,
+        "major_exit_fit": 9.0,
+        "personal_preference": 9.0,
+        "family_fit": 8.0,
+        "school_platform": 5.0,
+        "school_major_strength": 6.0,
+        "city_industry_fit": 6.5
+      },
+      "total_score": 7.47,
+      "per_strategy_scores": {
+        "safety_first": 7.42,
+        "employment_first": 7.47,
+        "school_platform": 6.6,
+        "major_first": 7.8,
+        "city_first": 6.42,
+        "public_sector": 6.67
+      },
+      "positive_factors": [
+        "录取风险 S4",
+        "调剂风险 T1",
+        "专业方向符合电网目标；专业本科就业较强",
+        "专业在偏好列表中",
+        "费用明显低于预算"
+      ],
+      "negative_factors": [],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S4",
+        "adjustment_safety": "调剂风险 T1",
+        "major_exit_fit": "专业方向符合电网目标；专业本科就业较强",
+        "personal_preference": "专业在偏好列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知",
+        "school_major_strength": "偏好专业有专业实力支持",
+        "city_industry_fit": "国企岗位不强依赖一线城市；电网岗位城市分布广，城市依赖度中等"
+      }
+    },
+    {
+      "unit_id": "ynu_computer_2026_sample",
+      "strategy_type": "employment_first",
+      "detected_strategy": "employment_first",
+      "scores": {
+        "admission_safety": 4.0,
+        "adjustment_safety": 9.0,
+        "major_exit_fit": 6.0,
+        "personal_preference": 9.0,
+        "family_fit": 8.0,
+        "school_platform": 5.0,
+        "school_major_strength": 6.0,
+        "city_industry_fit": 6.5
+      },
+      "total_score": 5.77,
+      "per_strategy_scores": {
+        "safety_first": 6.03,
+        "employment_first": 5.77,
+        "school_platform": 5.7,
+        "major_first": 6.15,
+        "city_first": 5.58,
+        "public_sector": 5.12
+      },
+      "positive_factors": [
+        "调剂风险 T1",
+        "专业在偏好列表中",
+        "费用明显低于预算"
+      ],
+      "negative_factors": [
+        "录取风险 S2"
+      ],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S2",
+        "adjustment_safety": "调剂风险 T1",
+        "major_exit_fit": "专业本科就业较强",
+        "personal_preference": "专业在偏好列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知",
+        "school_major_strength": "偏好专业有专业实力支持",
+        "city_industry_fit": "国企岗位不强依赖一线城市；电网岗位城市分布广，城市依赖度中等"
+      }
+    },
+    {
+      "unit_id": "ynu_energy_2026_sample",
+      "strategy_type": "employment_first",
+      "detected_strategy": "employment_first",
+      "scores": {
+        "admission_safety": 6.0,
+        "adjustment_safety": 9.0,
+        "major_exit_fit": 9.0,
+        "personal_preference": 9.0,
+        "family_fit": 8.0,
+        "school_platform": 5.0,
+        "school_major_strength": 6.0,
+        "city_industry_fit": 6.5
+      },
+      "total_score": 7.08,
+      "per_strategy_scores": {
+        "safety_first": 6.72,
+        "employment_first": 7.08,
+        "school_platform": 6.3,
+        "major_first": 7.5,
+        "city_first": 6.22,
+        "public_sector": 6.28
+      },
+      "positive_factors": [
+        "调剂风险 T1",
+        "专业方向符合电网目标；专业本科就业较强",
+        "专业在偏好列表中",
+        "费用明显低于预算"
+      ],
+      "negative_factors": [],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S3",
+        "adjustment_safety": "调剂风险 T1",
+        "major_exit_fit": "专业方向符合电网目标；专业本科就业较强",
+        "personal_preference": "专业在偏好列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知",
+        "school_major_strength": "偏好专业有专业实力支持",
+        "city_industry_fit": "国企岗位不强依赖一线城市；电网岗位城市分布广，城市依赖度中等"
+      }
+    },
+    {
+      "unit_id": "ynu_material_2026_sample",
+      "strategy_type": "employment_first",
+      "detected_strategy": "employment_first",
+      "scores": {
+        "admission_safety": 9.0,
+        "adjustment_safety": 0.0,
+        "major_exit_fit": 9.0,
+        "personal_preference": 7.0,
+        "family_fit": 8.0,
+        "school_platform": 5.0,
+        "school_major_strength": 5.0,
+        "city_industry_fit": 6.5
+      },
+      "total_score": 7.52,
+      "per_strategy_scores": {
+        "safety_first": 5.53,
+        "employment_first": 7.52,
+        "school_platform": 6.6,
+        "major_first": 6.4,
+        "city_first": 6.52,
+        "public_sector": 6.88
+      },
+      "positive_factors": [
+        "录取风险 S5",
+        "专业方向符合电网目标；专业本科就业较强",
+        "费用明显低于预算"
+      ],
+      "negative_factors": [
+        "调剂风险 T4"
+      ],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S5",
+        "adjustment_safety": "调剂风险 T4",
+        "major_exit_fit": "专业方向符合电网目标；专业本科就业较强",
+        "personal_preference": "专业在可接受列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知",
+        "school_major_strength": "专业实力信息不足",
+        "city_industry_fit": "国企岗位不强依赖一线城市；电网岗位城市分布广，城市依赖度中等"
+      }
+    },
+    {
+      "unit_id": "ynu_nursing_2026_sample",
+      "strategy_type": "employment_first",
+      "detected_strategy": "employment_first",
+      "scores": {
+        "admission_safety": 0.0,
+        "adjustment_safety": 0.0,
+        "major_exit_fit": 5.0,
+        "personal_preference": 2.0,
+        "family_fit": 8.0,
+        "school_platform": 5.0,
+        "school_major_strength": 5.0,
+        "city_industry_fit": 6.5
+      },
+      "total_score": 4.53,
+      "per_strategy_scores": {
+        "safety_first": 2.38,
+        "employment_first": 4.53,
+        "school_platform": 4.85,
+        "major_first": 3.65,
+        "city_first": 5.03,
+        "public_sector": 4.08
+      },
+      "positive_factors": [
+        "费用明显低于预算"
+      ],
+      "negative_factors": [
+        "录取风险 S0",
+        "调剂风险 T4",
+        "专业在排斥列表中"
+      ],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S0",
+        "adjustment_safety": "调剂风险 T4",
+        "major_exit_fit": "无明确目标专业匹配信号",
+        "personal_preference": "专业在排斥列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知",
+        "school_major_strength": "专业实力信息不足",
+        "city_industry_fit": "国企岗位不强依赖一线城市；电网岗位城市分布广，城市依赖度中等"
+      }
+    }
+  ],
+  "major_exit_profiles": [
+    {
+      "major_name": "电气工程及其自动化",
+      "major_category": "电气类",
+      "major_code": "080601",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "physics_high",
+          "math_high"
+        ],
+        "learning_notes": "电路原理、电机学、电力系统、自动控制；实验、仿真和实习比重较大。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "manufacturing_tech",
+          "power_grid",
+          "state_owned_enterprise",
+          "enterprise_tech"
+        ],
+        "representative_exits": [
+          "电网（国家电网/南方电网）",
+          "发电集团",
+          "电力设计院",
+          "新能源企业",
+          "工业自动化企业"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "本科就业强，电网招聘依赖此专业，普通院校可获稳定国企岗位。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "medium",
+        "city_dependency": "low",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "目标电网/国企技术岗，接受现场/设备工作环境，物理基础较好。"
+        ],
+        "not_recommended_for": [
+          "明确排斥工厂/工地/现场环境，偏好纯软件或数据工作。"
+        ],
+        "candidate_fit_score": 10.0,
+        "candidate_fit_notes": "本科就业强，符合家庭要求；出口方向覆盖电网目标；出口方向覆盖国企目标"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "large_category_division_risk"
+        ],
+        "adjustment_regret_risk": "low",
+        "risk_notes": "大类招生时需确认是否含不接受的专业方向。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "目标电网/国企技术岗，接受现场/设备工作环境，物理基础较好。",
+        "not_recommended_conditions": "明确排斥工厂/工地/现场环境，偏好纯软件或数据工作。",
+        "alternatives": [
+          "自动化",
+          "能源与动力工程",
+          "电子信息工程"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "自动化",
+      "major_category": "自动化类",
+      "major_code": "080801",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "physics_high",
+          "math_high",
+          "programming_high"
+        ],
+        "learning_notes": "控制理论、单片机、PLC、机器人；偏向工程实践。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "manufacturing_tech",
+          "enterprise_tech",
+          "state_owned_enterprise",
+          "power_grid"
+        ],
+        "representative_exits": [
+          "工业自动化企业",
+          "电网",
+          "机器人/智能制造",
+          "工控系统",
+          "新能源企业"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "就业面广，本科即可入行制造业技术岗，向计算机方向转型也有空间。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "medium",
+        "city_dependency": "low",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "接受工业/制造场景，有意进入电网或自动化领域。"
+        ],
+        "not_recommended_for": [
+          "明确只想做纯互联网软件开发。"
+        ],
+        "candidate_fit_score": 10.0,
+        "candidate_fit_notes": "本科就业强，符合家庭要求；出口方向覆盖电网目标；出口方向覆盖国企目标"
+      },
+      "risk_profile": {
+        "risk_tags": [],
+        "adjustment_regret_risk": "low",
+        "risk_notes": "出口与电气工程相近，调剂进入可接受度较高。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "接受工业/制造场景，有意进入电网或自动化领域。",
+        "not_recommended_conditions": "明确只想做纯互联网软件开发。",
+        "alternatives": [
+          "电气工程及其自动化",
+          "机械工程",
+          "计算机科学与技术"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "能源与动力工程",
+      "major_category": "能源动力类",
+      "major_code": "080501",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "physics_high",
+          "math_high"
+        ],
+        "learning_notes": "热力学、流体力学、传热学、动力机械；实验和工厂实习为主。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "manufacturing_tech",
+          "power_grid",
+          "state_owned_enterprise"
+        ],
+        "representative_exits": [
+          "发电集团",
+          "电力设计院",
+          "新能源企业",
+          "航天/燃气轮机",
+          "暖通工程"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "与电气工程协同性强，在国企发电/新能源领域需求稳定。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "medium",
+        "city_dependency": "low",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "目标国企/能源，接受发电厂/电站场景。"
+        ],
+        "not_recommended_for": [
+          "只想做计算机或纯互联网工作。"
+        ],
+        "candidate_fit_score": 10.0,
+        "candidate_fit_notes": "本科就业强，符合家庭要求；出口方向覆盖电网目标；出口方向覆盖国企目标"
+      },
+      "risk_profile": {
+        "risk_tags": [],
+        "adjustment_regret_risk": "low",
+        "risk_notes": "专业出口明确，调剂接受度较高。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "目标国企/能源，接受发电厂/电站场景。",
+        "not_recommended_conditions": "只想做计算机或纯互联网工作。",
+        "alternatives": [
+          "电气工程及其自动化",
+          "自动化",
+          "新能源科学与工程"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "计算机科学与技术",
+      "major_category": "计算机类",
+      "major_code": "080901",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "math_high",
+          "programming_high",
+          "stress_high"
+        ],
+        "learning_notes": "数学（高数/线代/离散/概率）、编程语言、算法、操作系统、数据库。",
+        "lab_required": false,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "internet_tech",
+          "enterprise_tech",
+          "public_sector"
+        ],
+        "representative_exits": [
+          "互联网大厂",
+          "软件企业",
+          "银行科技部门",
+          "政府信息化岗",
+          "考公（部分岗）"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "本科就业出口极广，但行情与供需波动有关；头部岗位竞争激烈。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong",
+          "school_dependency_high"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "high",
+        "city_dependency": "high",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "数学和逻辑能力较强，接受编程学习，可接受竞争激烈环境。"
+        ],
+        "not_recommended_for": [
+          "明确排斥编程",
+          "或家庭无法支持读研且普通院校竞争力不足。"
+        ],
+        "candidate_fit_score": 7.0,
+        "candidate_fit_notes": "本科就业强，符合家庭要求"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "hot_name_weak_training"
+        ],
+        "adjustment_regret_risk": "medium",
+        "risk_notes": "不同学校培养质量差异大；普通院校需关注实训条件。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "数学和逻辑能力较强，接受编程学习，可接受竞争激烈环境。",
+        "not_recommended_conditions": "明确排斥编程；或家庭无法支持读研且普通院校竞争力不足。",
+        "alternatives": [
+          "信息管理与信息系统",
+          "电子信息工程",
+          "通信工程"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "软件工程",
+      "major_category": "计算机类",
+      "major_code": "080902",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "math_high",
+          "programming_high",
+          "stress_high"
+        ],
+        "learning_notes": "数学（高数/线代/离散/概率）、编程语言、算法、操作系统、数据库。",
+        "lab_required": false,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "internet_tech",
+          "enterprise_tech",
+          "public_sector"
+        ],
+        "representative_exits": [
+          "互联网大厂",
+          "软件企业",
+          "银行科技部门",
+          "政府信息化岗",
+          "考公（部分岗）"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "本科就业出口极广，但行情与供需波动有关；头部岗位竞争激烈。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong",
+          "school_dependency_high"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "high",
+        "city_dependency": "high",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "数学和逻辑能力较强，接受编程学习，可接受竞争激烈环境。"
+        ],
+        "not_recommended_for": [
+          "明确排斥编程",
+          "或家庭无法支持读研且普通院校竞争力不足。"
+        ],
+        "candidate_fit_score": 7.0,
+        "candidate_fit_notes": "本科就业强，符合家庭要求"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "hot_name_weak_training"
+        ],
+        "adjustment_regret_risk": "medium",
+        "risk_notes": "不同学校培养质量差异大；普通院校需关注实训条件。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "数学和逻辑能力较强，接受编程学习，可接受竞争激烈环境。",
+        "not_recommended_conditions": "明确排斥编程；或家庭无法支持读研且普通院校竞争力不足。",
+        "alternatives": [
+          "信息管理与信息系统",
+          "电子信息工程",
+          "通信工程"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "材料科学与工程",
+      "major_category": "材料类",
+      "major_code": "080401",
+      "study_profile": {
+        "ability_tags": [],
+        "learning_notes": "（知识库未覆盖）"
+      },
+      "career_profile": {
+        "exit_tags": [],
+        "representative_exits": [],
+        "undergraduate_employability": "unclear",
+        "career_notes": "（知识库未覆盖，需人工补充）"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [],
+        "postgraduate_dependency": "unclear",
+        "school_dependency": "unclear",
+        "city_dependency": "unclear",
+        "family_resource_dependency": "unclear"
+      },
+      "fit_profile": {
+        "recommended_for": [],
+        "not_recommended_for": [],
+        "candidate_fit_notes": "知识库未覆盖，无法生成确定性适配判断。"
+      },
+      "risk_profile": {
+        "risk_tags": [],
+        "adjustment_regret_risk": "unclear",
+        "risk_notes": "（知识库未覆盖）"
+      },
+      "decision_notes": {
+        "recommended_conditions": "",
+        "not_recommended_conditions": "",
+        "alternatives": []
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": [
+          "专业 '材料科学与工程' 不在内置知识库中，无法生成确定性出口画像。"
+        ]
+      }
+    },
+    {
+      "major_name": "机械设计制造及其自动化",
+      "major_category": "机械类",
+      "major_code": "080202",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "physics_high",
+          "math_high",
+          "programming_high"
+        ],
+        "learning_notes": "控制理论、单片机、PLC、机器人；偏向工程实践。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "manufacturing_tech",
+          "enterprise_tech",
+          "state_owned_enterprise",
+          "power_grid"
+        ],
+        "representative_exits": [
+          "工业自动化企业",
+          "电网",
+          "机器人/智能制造",
+          "工控系统",
+          "新能源企业"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "就业面广，本科即可入行制造业技术岗，向计算机方向转型也有空间。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "medium",
+        "city_dependency": "low",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "接受工业/制造场景，有意进入电网或自动化领域。"
+        ],
+        "not_recommended_for": [
+          "明确只想做纯互联网软件开发。"
+        ],
+        "candidate_fit_score": 10.0,
+        "candidate_fit_notes": "本科就业强，符合家庭要求；出口方向覆盖电网目标；出口方向覆盖国企目标"
+      },
+      "risk_profile": {
+        "risk_tags": [],
+        "adjustment_regret_risk": "low",
+        "risk_notes": "出口与电气工程相近，调剂进入可接受度较高。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "接受工业/制造场景，有意进入电网或自动化领域。",
+        "not_recommended_conditions": "明确只想做纯互联网软件开发。",
+        "alternatives": [
+          "电气工程及其自动化",
+          "机械工程",
+          "计算机科学与技术"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "护理学",
+      "major_category": "护理学类",
+      "major_code": "101101",
+      "study_profile": {
+        "ability_tags": [],
+        "learning_notes": "（知识库未覆盖）"
+      },
+      "career_profile": {
+        "exit_tags": [],
+        "representative_exits": [],
+        "undergraduate_employability": "unclear",
+        "career_notes": "（知识库未覆盖，需人工补充）"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [],
+        "postgraduate_dependency": "unclear",
+        "school_dependency": "unclear",
+        "city_dependency": "unclear",
+        "family_resource_dependency": "unclear"
+      },
+      "fit_profile": {
+        "recommended_for": [],
+        "not_recommended_for": [],
+        "candidate_fit_notes": "知识库未覆盖，无法生成确定性适配判断。"
+      },
+      "risk_profile": {
+        "risk_tags": [],
+        "adjustment_regret_risk": "unclear",
+        "risk_notes": "（知识库未覆盖）"
+      },
+      "decision_notes": {
+        "recommended_conditions": "",
+        "not_recommended_conditions": "",
+        "alternatives": []
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": [
+          "专业 '护理学' 不在内置知识库中，无法生成确定性出口画像。"
+        ]
+      }
+    }
+  ],
+  "volunteer_plan": {
+    "candidate_summary": {
+      "province": "云南",
+      "year": 2026,
+      "subject_category": "物理类",
+      "score": 612,
+      "rank": 12500,
+      "target_batch": "本科批",
+      "risk_preference": "均衡偏稳"
+    },
+    "rule_summary": {
+      "generated_by": "decision_engine.plan_generator",
+      "hard_filter_result_count": 5,
+      "risk_result_count": 5
+    },
+    "strategy_summary": {
+      "preferred_majors": [
+        "电气类",
+        "计算机类",
+        "自动化类"
+      ],
+      "career_goals": [
+        "本科就业",
+        "国企",
+        "电网"
+      ],
+      "budget_per_year": 30000
+    },
+    "major_directions": [
+      {
+        "name": "电气类"
+      },
+      {
+        "name": "计算机类"
+      },
+      {
+        "name": "自动化类"
+      }
+    ],
+    "city_directions": [],
+    "school_pool": [
+      {
+        "unit_id": "ynu_electric_2026_sample",
+        "university_name": "云南样例工业大学",
+        "major_or_group": "电气自动化组"
+      },
+      {
+        "unit_id": "ynu_computer_2026_sample",
+        "university_name": "西南样例科技大学",
+        "major_or_group": "计算机组"
+      },
+      {
+        "unit_id": "ynu_energy_2026_sample",
+        "university_name": "云南样例能源大学",
+        "major_or_group": "能源电气组"
+      },
+      {
+        "unit_id": "ynu_material_2026_sample",
+        "university_name": "云南样例理工学院",
+        "major_or_group": "材料机械混合组"
+      }
+    ],
+    "excluded_units": [
+      {
+        "unit_id": "ynu_material_2026_sample",
+        "university_name": "云南样例理工学院",
+        "major_or_group": "材料机械混合组",
+        "action": "not_as_safety",
+        "reason": "专业组或招生单元包含考生绝对排斥专业，不得作为保底。",
+        "rule_id": "group_contains_absolutely_rejected_major",
+        "manual_review_possible": true
+      },
+      {
+        "unit_id": "ynu_nursing_2026_sample",
+        "university_name": "云南样例医学院",
+        "major_or_group": "护理组",
+        "action": "exclude",
+        "reason": "考生选科不满足招生单元选科要求。；专业组或招生单元包含考生绝对排斥专业，不得作为保底。；招生单元内专业整体不符合考生偏好。",
+        "rule_id": "selected_subject_not_match、group_contains_absolutely_rejected_major、group_all_majors_unacceptable",
+        "manual_review_possible": false
+      }
+    ],
+    "plans": [
+      {
+        "plan_name": "保底优先方案",
+        "strategy_type": "safety_first",
+        "strategy_description": "优先确保存在真实保底，再配置稳妥和冲刺候选。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "ynu_electric_2026_sample",
+            "university_name": "云南样例工业大学",
+            "admission_unit": "电气自动化组",
+            "city": "",
+            "major_or_group": "电气自动化组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "考生位次优于近年中位录取位次，但未优于最严年份。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2026_plan_sample",
+              "src_province_policy_yunnan_2026_policy_sample",
+              "src_major_admission_line_yunnan_2023_2025_sample"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "ynu_energy_2026_sample",
+            "university_name": "云南样例能源大学",
+            "admission_unit": "能源电气组",
+            "city": "",
+            "major_or_group": "能源电气组",
+            "category": "稳",
+            "admission_risk": "S3",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "考生位次优于近年中位录取位次，但未优于最严年份。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2026_plan_sample",
+              "src_province_policy_yunnan_2026_policy_sample",
+              "src_major_admission_line_yunnan_2023_2025_sample"
+            ]
+          },
+          {
+            "order": 3,
+            "unit_id": "ynu_computer_2026_sample",
+            "university_name": "西南样例科技大学",
+            "admission_unit": "计算机组",
+            "city": "",
+            "major_or_group": "计算机组",
+            "category": "冲",
+            "admission_risk": "S2",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "考生位次弱于近年中位录取位次，但仍在宽松年份范围内。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2026_plan_sample",
+              "src_province_policy_yunnan_2026_policy_sample",
+              "src_major_admission_line_yunnan_2023_2025_sample"
+            ]
+          },
+          {
+            "order": 4,
+            "unit_id": "ynu_material_2026_sample",
+            "university_name": "云南样例理工学院",
+            "admission_unit": "材料机械混合组",
+            "city": "",
+            "major_or_group": "材料机械混合组",
+            "category": "备选",
+            "admission_risk": "S5",
+            "adjustment_risk": "T4",
+            "recommendation_reason": "考生位次明显优于近年最严录取位次，具备保底候选基础。硬过滤命中：group_contains_absolutely_rejected_major",
+            "risk_warning": "不可作为保底：专业组或招生单元包含考生绝对排斥专业，不得作为保底。；招生单元包含考生绝对排斥专业。；调剂风险不满足保底要求。；硬过滤结果不允许作为保底。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2026_plan_sample",
+              "src_province_policy_yunnan_2026_policy_sample",
+              "src_major_admission_line_yunnan_2023_2025_sample"
+            ]
+          }
+        ],
+        "overall_warning": [],
+        "suitable_for": [
+          "风险偏好保守或家庭容错低"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "就业优先方案",
+        "strategy_type": "employment_first",
+        "strategy_description": "优先保留就业路径清晰、专业出口较明确的候选。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "ynu_electric_2026_sample",
+            "university_name": "云南样例工业大学",
+            "admission_unit": "电气自动化组",
+            "city": "",
+            "major_or_group": "电气自动化组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "与就业优先、电网或国企路径相关。考生位次优于近年中位录取位次，但未优于最严年份。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2026_plan_sample",
+              "src_province_policy_yunnan_2026_policy_sample",
+              "src_major_admission_line_yunnan_2023_2025_sample"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "ynu_energy_2026_sample",
+            "university_name": "云南样例能源大学",
+            "admission_unit": "能源电气组",
+            "city": "",
+            "major_or_group": "能源电气组",
+            "category": "稳",
+            "admission_risk": "S3",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "与就业优先、电网或国企路径相关。考生位次优于近年中位录取位次，但未优于最严年份。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2026_plan_sample",
+              "src_province_policy_yunnan_2026_policy_sample",
+              "src_major_admission_line_yunnan_2023_2025_sample"
+            ]
+          },
+          {
+            "order": 3,
+            "unit_id": "ynu_computer_2026_sample",
+            "university_name": "西南样例科技大学",
+            "admission_unit": "计算机组",
+            "city": "",
+            "major_or_group": "计算机组",
+            "category": "冲",
+            "admission_risk": "S2",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "考生位次弱于近年中位录取位次，但仍在宽松年份范围内。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2026_plan_sample",
+              "src_province_policy_yunnan_2026_policy_sample",
+              "src_major_admission_line_yunnan_2023_2025_sample"
+            ]
+          },
+          {
+            "order": 4,
+            "unit_id": "ynu_material_2026_sample",
+            "university_name": "云南样例理工学院",
+            "admission_unit": "材料机械混合组",
+            "city": "",
+            "major_or_group": "材料机械混合组",
+            "category": "备选",
+            "admission_risk": "S5",
+            "adjustment_risk": "T4",
+            "recommendation_reason": "考生位次明显优于近年最严录取位次，具备保底候选基础。硬过滤命中：group_contains_absolutely_rejected_major",
+            "risk_warning": "不可作为保底：专业组或招生单元包含考生绝对排斥专业，不得作为保底。；招生单元包含考生绝对排斥专业。；调剂风险不满足保底要求。；硬过滤结果不允许作为保底。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2026_plan_sample",
+              "src_province_policy_yunnan_2026_policy_sample",
+              "src_major_admission_line_yunnan_2023_2025_sample"
+            ]
+          }
+        ],
+        "overall_warning": [],
+        "suitable_for": [
+          "本科就业优先、重视国企或行业路径"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "学校平台方案",
+        "strategy_type": "school_platform",
+        "strategy_description": "在风险可控基础上优先考虑学校平台和上探空间。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "ynu_material_2026_sample",
+            "university_name": "云南样例理工学院",
+            "admission_unit": "材料机械混合组",
+            "city": "",
+            "major_or_group": "材料机械混合组",
+            "category": "备选",
+            "admission_risk": "S5",
+            "adjustment_risk": "T4",
+            "recommendation_reason": "考生位次明显优于近年最严录取位次，具备保底候选基础。硬过滤命中：group_contains_absolutely_rejected_major",
+            "risk_warning": "不可作为保底：专业组或招生单元包含考生绝对排斥专业，不得作为保底。；招生单元包含考生绝对排斥专业。；调剂风险不满足保底要求。；硬过滤结果不允许作为保底。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2026_plan_sample",
+              "src_province_policy_yunnan_2026_policy_sample",
+              "src_major_admission_line_yunnan_2023_2025_sample"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "ynu_electric_2026_sample",
+            "university_name": "云南样例工业大学",
+            "admission_unit": "电气自动化组",
+            "city": "",
+            "major_or_group": "电气自动化组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "考生位次优于近年中位录取位次，但未优于最严年份。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2026_plan_sample",
+              "src_province_policy_yunnan_2026_policy_sample",
+              "src_major_admission_line_yunnan_2023_2025_sample"
+            ]
+          },
+          {
+            "order": 3,
+            "unit_id": "ynu_energy_2026_sample",
+            "university_name": "云南样例能源大学",
+            "admission_unit": "能源电气组",
+            "city": "",
+            "major_or_group": "能源电气组",
+            "category": "稳",
+            "admission_risk": "S3",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "考生位次优于近年中位录取位次，但未优于最严年份。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2026_plan_sample",
+              "src_province_policy_yunnan_2026_policy_sample",
+              "src_major_admission_line_yunnan_2023_2025_sample"
+            ]
+          },
+          {
+            "order": 4,
+            "unit_id": "ynu_computer_2026_sample",
+            "university_name": "西南样例科技大学",
+            "admission_unit": "计算机组",
+            "city": "",
+            "major_or_group": "计算机组",
+            "category": "冲",
+            "admission_risk": "S2",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "考生位次弱于近年中位录取位次，但仍在宽松年份范围内。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2026_plan_sample",
+              "src_province_policy_yunnan_2026_policy_sample",
+              "src_major_admission_line_yunnan_2023_2025_sample"
+            ]
+          }
+        ],
+        "overall_warning": [],
+        "suitable_for": [
+          "愿意接受适度风险以换取学校平台"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      }
+    ],
+    "key_risk_warnings": [],
+    "final_review_checklist": [
+      "核对所有招生单元是否绑定当年官方招生计划。",
+      "核对所有保底项是否同时满足录取风险和调剂风险要求。",
+      "核对专业组内是否存在考生绝对排斥专业。",
+      "核对报告文本不得出现录取承诺。"
+    ],
+    "source_ids": [
+      "src_admission_plan_yunnan_2026_plan_sample",
+      "src_major_admission_line_yunnan_2023_2025_sample",
+      "src_province_policy_yunnan_2026_policy_sample"
+    ]
+  },
+  "final_review": {
+    "passed": true,
+    "blocking_issues": [],
+    "high_risk_issues": [],
+    "data_gaps": [],
+    "manual_review_items": [],
+    "revision_suggestions": []
+  },
+  "summary": {
+    "candidate_valid": true,
+    "sources_valid": true,
+    "admission_unit_count": 5,
+    "excluded_count": 1,
+    "final_plan_blocked_count": 0,
+    "safety_candidate_count": 1,
+    "manual_review_count": 0,
+    "plan_count": 3,
+    "volunteer_plan_schema_error_count": 0,
+    "final_review_passed": true,
+    "final_review_blocking_count": 0,
+    "scored_unit_count": 5,
+    "major_exit_kb_gap_count": 2
+  }
+}

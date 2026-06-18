@@ -1,0 +1,1240 @@
+{
+  "case_id": "package_xref_test",
+  "candidate_validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "source_validation": {
+    "valid": false,
+    "source_count": 4,
+    "results": [
+      {
+        "source_id": "src_major_line_yunnan_2025_kust_mining",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "source_id": "src_charter_kust_2025_inline_advisor",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "source_id": "src_admission_plan_yunnan_2025_batch1_li",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "source_id": "src_province_policy_yunnan_2025_gaokao",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      }
+    ],
+    "package_xref": {
+      "valid": false,
+      "blocking_issues": [
+        "source_id 'src_charter_ynu_2025_MISSING' 在 case 中引用但在内嵌记录和数据包中均未找到。"
+      ],
+      "warnings": [
+        "数据包存在阻断性缺口：incomplete_charter",
+        "数据包状态为 partial，部分资料缺失，建议在完整包上运行最终方案。"
+      ],
+      "link_result": {
+        "resolved_count": 4,
+        "resolved_ids": [
+          "src_admission_plan_yunnan_2025_batch1_li",
+          "src_charter_kust_2025_inline_advisor",
+          "src_major_line_yunnan_2025_kust_mining",
+          "src_province_policy_yunnan_2025_gaokao"
+        ],
+        "resolved_sources": [
+          {
+            "source_id": "src_major_line_yunnan_2025_kust_mining",
+            "source_type": "major_admission_line",
+            "source_title": "昆明理工大学2025年在滇理工类矿业工程专业录取最低分",
+            "publisher": "昆明理工大学招生办公室",
+            "publisher_level": "university",
+            "publish_date": "2025-08",
+            "crawl_date": "2025-08-20",
+            "year": 2025,
+            "province": "yunnan",
+            "batch": "本科一批",
+            "subject_category": "li",
+            "university_code": "10674",
+            "university_name": "昆明理工大学",
+            "major_code": "081900",
+            "major_name": "矿业工程类",
+            "authority_level": "B1",
+            "source_status": "current",
+            "allowed_uses": [
+              "low_risk",
+              "final_plan"
+            ],
+            "forbidden_uses": [
+              "hard_constraints"
+            ],
+            "raw_file_path": "data/2025/yunnan/raw/kust_major_lines_2025_yunnan_li.pdf",
+            "parsed_text_path": "data/2025/yunnan/parsed/kust_major_lines_2025_yunnan_li.json",
+            "checksum": "sha256:placeholder_checksum_kust_major_line_2025",
+            "confidence_level": "medium",
+            "verification_notes": [
+              "录取线于录取结束后由院校官方公布，当前为院校招生信息网预告数据",
+              "矿业工程类包含采矿工程、矿物加工工程两个专业，按大类招生后入学分流",
+              "本资料仅含云南省内投档数据，外省需独立采集"
+            ],
+            "extracted_tables": [
+              {
+                "table_id": "tbl_kust_2025_yunnan_li_major_lines",
+                "table_type": "major_line",
+                "file_path": "data/2025/yunnan/parsed/tables/kust_major_lines_2025_yunnan_li.csv",
+                "row_count": 12,
+                "verification_status": "needs_review"
+              }
+            ],
+            "citation_text": "昆明理工大学招办《2025年昆明理工大学在云南省各专业录取情况》，2025年8月",
+            "related_source_ids": [
+              "src_admission_plan_yunnan_2025_batch1_li",
+              "src_filing_line_yunnan_2025_batch1_li"
+            ]
+          },
+          {
+            "source_id": "src_charter_kust_2025_inline_advisor",
+            "source_type": "admission_charter",
+            "source_title": "昆明理工大学2025年本科招生章程（顾问采集版）",
+            "publisher": "昆明理工大学招生办公室",
+            "publisher_level": "university",
+            "publish_date": "2025-05",
+            "year": 2025,
+            "university_name": "昆明理工大学",
+            "authority_level": "A1",
+            "allowed_uses": [
+              "hard_constraints",
+              "final_plan"
+            ],
+            "source_status": "current",
+            "confidence_level": "medium",
+            "verification_notes": [
+              "从昆明理工大学招办官网下载，URL已记录但尚未同步到数据包"
+            ],
+            "citation_text": "昆明理工大学《2025年本科招生章程》，2025年5月，昆明理工大学招生信息网"
+          },
+          {
+            "source_id": "src_admission_plan_yunnan_2025_batch1_li",
+            "source_type": "admission_plan",
+            "source_title": "云南省2025年普通高等学校招生计划（本科一批理工类）",
+            "publisher": "云南省招生考试院",
+            "publisher_level": "provincial",
+            "publish_date": "2025-06",
+            "crawl_date": "2025-06-15",
+            "year": 2025,
+            "province": "yunnan",
+            "batch": "本科一批",
+            "subject_category": "li",
+            "authority_level": "A1",
+            "source_status": "current",
+            "allowed_uses": [
+              "hard_constraints",
+              "final_plan"
+            ],
+            "forbidden_uses": [],
+            "raw_file_path": "data/2025/yunnan/raw/yunnan_admission_plan_2025_batch1_li.xlsx",
+            "parsed_text_path": "data/2025/yunnan/parsed/yunnan_admission_plan_2025_batch1_li.json",
+            "checksum": "sha256:placeholder_checksum_admission_plan_yunnan_2025_li",
+            "confidence_level": "high",
+            "verification_notes": [
+              "从云南省招考院官方招生计划系统导出",
+              "仅含理工类本科一批，专科及提前批需独立资料包",
+              "院校专业组结构：以专业组编号区分不同选科/特殊要求"
+            ],
+            "extracted_tables": [
+              {
+                "table_id": "tbl_yunnan_2025_batch1_li_plan",
+                "table_type": "admission_plan",
+                "file_path": "data/2025/yunnan/parsed/tables/admission_plan_batch1_li.csv",
+                "row_count": 2800,
+                "verification_status": "needs_review"
+              }
+            ],
+            "citation_text": "云南省招生考试院《云南省2025年普通高等学校招生计划》本科一批理工类，2025年6月",
+            "related_source_ids": [
+              "src_province_policy_yunnan_2025_gaokao"
+            ]
+          },
+          {
+            "source_id": "src_province_policy_yunnan_2025_gaokao",
+            "source_type": "province_policy",
+            "source_title": "云南省2025年普通高等学校招生工作规定",
+            "publisher": "云南省招生考试院",
+            "publisher_level": "provincial",
+            "publish_date": "2025-03",
+            "year": 2025,
+            "province": "yunnan",
+            "authority_level": "A1",
+            "allowed_uses": [
+              "hard_constraints",
+              "collection_lead"
+            ],
+            "source_status": "current",
+            "confidence_level": "high",
+            "citation_text": "云南省招生考试院《云南省2025年普通高等学校招生工作规定》，2025年3月发布"
+          }
+        ],
+        "unresolved_ids": [
+          "src_charter_ynu_2025_MISSING"
+        ],
+        "inline_only_ids": [
+          "src_charter_kust_2025_inline_advisor"
+        ],
+        "package_only_ids": [
+          "src_filing_line_yunnan_2025_batch1_li",
+          "src_score_dist_yunnan_2025_li"
+        ],
+        "verified_by_package": [
+          "src_province_policy_yunnan_2025_gaokao"
+        ],
+        "authority_conflicts": [],
+        "use_coverage": {
+          "hard_constraints": {
+            "covered": true,
+            "source_count": 3,
+            "source_ids": [
+              "src_admission_plan_yunnan_2025_batch1_li",
+              "src_charter_kust_2025_inline_advisor",
+              "src_province_policy_yunnan_2025_gaokao"
+            ]
+          },
+          "final_plan": {
+            "covered": true,
+            "source_count": 3,
+            "source_ids": [
+              "src_admission_plan_yunnan_2025_batch1_li",
+              "src_charter_kust_2025_inline_advisor",
+              "src_major_line_yunnan_2025_kust_mining"
+            ]
+          },
+          "low_risk": {
+            "covered": true,
+            "source_count": 1,
+            "source_ids": [
+              "src_major_line_yunnan_2025_kust_mining"
+            ]
+          },
+          "major_exit": {
+            "covered": false,
+            "source_count": 0,
+            "source_ids": []
+          },
+          "university_profile": {
+            "covered": false,
+            "source_count": 0,
+            "source_ids": []
+          },
+          "city_industry": {
+            "covered": false,
+            "source_count": 0,
+            "source_ids": []
+          },
+          "career_path": {
+            "covered": false,
+            "source_count": 0,
+            "source_ids": []
+          },
+          "candidate_explanation": {
+            "covered": false,
+            "source_count": 0,
+            "source_ids": []
+          }
+        },
+        "package_use_readiness": {},
+        "has_gaps": true
+      },
+      "package_id": "pkg_yunnan_2025_li_batch1",
+      "package_status": "partial"
+    }
+  },
+  "unit_schema_errors": {
+    "yunnan_2025_li_10674_mining_group01": [],
+    "yunnan_2025_li_10673_cs_group01": []
+  },
+  "hard_filter_results": [
+    {
+      "unit_id": "yunnan_2025_li_10674_mining_group01",
+      "status": "pass",
+      "failed_reasons": [],
+      "review_required": [],
+      "matched_rules": []
+    },
+    {
+      "unit_id": "yunnan_2025_li_10673_cs_group01",
+      "status": "pass",
+      "failed_reasons": [],
+      "review_required": [],
+      "matched_rules": []
+    }
+  ],
+  "risk_results": [
+    {
+      "unit_id": "yunnan_2025_li_10674_mining_group01",
+      "admission_risk": "S4",
+      "admission_risk_label": "稳妥",
+      "adjustment_risk": "T3",
+      "adjustment_risk_label": "高调剂风险",
+      "confidence": "medium",
+      "base_level": "S4",
+      "risk_tags": [
+        "adjustment_scope_unknown"
+      ],
+      "risk_reasons": [
+        "考生位次优于近年最严录取位次，基础录取风险较低。",
+        "调剂范围不明确，需人工核对。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 28000,
+        "strictest_min_rank": 29500,
+        "median_min_rank": 30200,
+        "loosest_min_rank": 31000,
+        "rank_gap_to_median": -2200,
+        "historical_records_count": 3,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": -0.0625,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": true,
+      "can_be_safety": false,
+      "not_as_safety_reasons": [
+        "调剂范围不明确，需人工核对。",
+        "调剂风险不满足保底要求。"
+      ],
+      "manual_review_items": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_batch1_li",
+        "src_major_line_yunnan_2025_kust_mining",
+        "src_charter_kust_2025_inline_advisor"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_li_10673_cs_group01",
+      "admission_risk": "S1",
+      "admission_risk_label": "极高风险",
+      "adjustment_risk": "T3",
+      "adjustment_risk_label": "高调剂风险",
+      "confidence": "medium",
+      "base_level": "S1",
+      "risk_tags": [
+        "adjustment_scope_unknown"
+      ],
+      "risk_reasons": [
+        "考生位次弱于近年最宽松录取位次，录取风险较高。",
+        "调剂范围不明确，需人工核对。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 28000,
+        "strictest_min_rank": 26000,
+        "median_min_rank": 26600,
+        "loosest_min_rank": 27200,
+        "rank_gap_to_median": 1400,
+        "historical_records_count": 2,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.125,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": false,
+      "can_be_safety": false,
+      "not_as_safety_reasons": [
+        "调剂范围不明确，需人工核对。"
+      ],
+      "manual_review_items": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_batch1_li",
+        "src_charter_ynu_2025_MISSING"
+      ]
+    }
+  ],
+  "fit_scores": [
+    {
+      "unit_id": "yunnan_2025_li_10674_mining_group01",
+      "strategy_type": "employment_first",
+      "detected_strategy": "employment_first",
+      "scores": {
+        "admission_safety": 8.0,
+        "adjustment_safety": 2.0,
+        "major_exit_fit": 5.0,
+        "personal_preference": 9.0,
+        "family_fit": 8.0,
+        "school_platform": 5.0,
+        "school_major_strength": 6.0,
+        "city_industry_fit": 8.5
+      },
+      "total_score": 6.58,
+      "per_strategy_scores": {
+        "safety_first": 5.78,
+        "employment_first": 6.58,
+        "school_platform": 6.4,
+        "major_first": 5.55,
+        "city_first": 6.52,
+        "public_sector": 5.78
+      },
+      "positive_factors": [
+        "录取风险 S4",
+        "专业在偏好列表中",
+        "费用明显低于预算",
+        "院校在考生所在省份，满足近家需求；国企岗位不强依赖一线城市"
+      ],
+      "negative_factors": [
+        "调剂风险 T3"
+      ],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S4",
+        "adjustment_safety": "调剂风险 T3",
+        "major_exit_fit": "无明确目标专业匹配信号",
+        "personal_preference": "专业在偏好列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知",
+        "school_major_strength": "偏好专业有专业实力支持",
+        "city_industry_fit": "院校在考生所在省份，满足近家需求；国企岗位不强依赖一线城市"
+      }
+    },
+    {
+      "unit_id": "yunnan_2025_li_10673_cs_group01",
+      "strategy_type": "employment_first",
+      "detected_strategy": "employment_first",
+      "scores": {
+        "admission_safety": 1.0,
+        "adjustment_safety": 2.0,
+        "major_exit_fit": 6.0,
+        "personal_preference": 5.0,
+        "family_fit": 8.0,
+        "school_platform": 5.0,
+        "school_major_strength": 5.0,
+        "city_industry_fit": 8.5
+      },
+      "total_score": 5.33,
+      "per_strategy_scores": {
+        "safety_first": 3.33,
+        "employment_first": 5.33,
+        "school_platform": 5.3,
+        "major_first": 4.65,
+        "city_first": 5.97,
+        "public_sector": 4.62
+      },
+      "positive_factors": [
+        "费用明显低于预算",
+        "院校在考生所在省份，满足近家需求；国企岗位不强依赖一线城市"
+      ],
+      "negative_factors": [
+        "录取风险 S1",
+        "调剂风险 T3"
+      ],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S1",
+        "adjustment_safety": "调剂风险 T3",
+        "major_exit_fit": "专业本科就业较强",
+        "personal_preference": "专业未在偏好/排斥列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知",
+        "school_major_strength": "专业实力信息不足",
+        "city_industry_fit": "院校在考生所在省份，满足近家需求；国企岗位不强依赖一线城市"
+      }
+    }
+  ],
+  "major_exit_profiles": [
+    {
+      "major_name": "矿业工程类",
+      "major_category": "矿业工程类",
+      "major_code": "081900",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "physics_high",
+          "chemistry_high"
+        ],
+        "learning_notes": "矿山地质、爆破技术、采矿方法、选矿工艺；现场实习为主。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "manufacturing_tech",
+          "state_owned_enterprise"
+        ],
+        "representative_exits": [
+          "矿山国企央企",
+          "有色金属集团",
+          "煤炭集团",
+          "设计院",
+          "政府矿产资源部门"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "在资源型地区就业率高，行业受大宗商品周期影响。昆明理工大学等矿业特色院校认可度高。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "high",
+        "city_dependency": "low",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "家庭有矿业资源，接受矿山/野外工作环境，目标资源型国企。"
+        ],
+        "not_recommended_for": [
+          "排斥野外/矿山现场",
+          "无矿业背景且位于非矿业资源省份。"
+        ],
+        "candidate_fit_score": 8.0,
+        "candidate_fit_notes": "本科就业强，符合家庭要求；出口方向覆盖国企目标"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "hot_name_weak_training"
+        ],
+        "adjustment_regret_risk": "medium",
+        "risk_notes": "需关注所在院校矿业特色是否突出；非矿业特色院校竞争力较弱。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "家庭有矿业资源，接受矿山/野外工作环境，目标资源型国企。",
+        "not_recommended_conditions": "排斥野外/矿山现场；无矿业背景且位于非矿业资源省份。",
+        "alternatives": [
+          "资源勘查工程",
+          "地质工程",
+          "冶金工程"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "采矿工程",
+      "major_category": "矿业工程类",
+      "major_code": "081901",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "physics_high",
+          "chemistry_high"
+        ],
+        "learning_notes": "矿山地质、爆破技术、采矿方法、选矿工艺；现场实习为主。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "manufacturing_tech",
+          "state_owned_enterprise"
+        ],
+        "representative_exits": [
+          "矿山国企央企",
+          "有色金属集团",
+          "煤炭集团",
+          "设计院",
+          "政府矿产资源部门"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "在资源型地区就业率高，行业受大宗商品周期影响。昆明理工大学等矿业特色院校认可度高。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "high",
+        "city_dependency": "low",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "家庭有矿业资源，接受矿山/野外工作环境，目标资源型国企。"
+        ],
+        "not_recommended_for": [
+          "排斥野外/矿山现场",
+          "无矿业背景且位于非矿业资源省份。"
+        ],
+        "candidate_fit_score": 8.0,
+        "candidate_fit_notes": "本科就业强，符合家庭要求；出口方向覆盖国企目标"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "hot_name_weak_training"
+        ],
+        "adjustment_regret_risk": "medium",
+        "risk_notes": "需关注所在院校矿业特色是否突出；非矿业特色院校竞争力较弱。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "家庭有矿业资源，接受矿山/野外工作环境，目标资源型国企。",
+        "not_recommended_conditions": "排斥野外/矿山现场；无矿业背景且位于非矿业资源省份。",
+        "alternatives": [
+          "资源勘查工程",
+          "地质工程",
+          "冶金工程"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "矿物加工工程",
+      "major_category": "矿业工程类",
+      "major_code": "081902",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "physics_high",
+          "chemistry_high"
+        ],
+        "learning_notes": "矿山地质、爆破技术、采矿方法、选矿工艺；现场实习为主。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "manufacturing_tech",
+          "state_owned_enterprise"
+        ],
+        "representative_exits": [
+          "矿山国企央企",
+          "有色金属集团",
+          "煤炭集团",
+          "设计院",
+          "政府矿产资源部门"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "在资源型地区就业率高，行业受大宗商品周期影响。昆明理工大学等矿业特色院校认可度高。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "high",
+        "city_dependency": "low",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "家庭有矿业资源，接受矿山/野外工作环境，目标资源型国企。"
+        ],
+        "not_recommended_for": [
+          "排斥野外/矿山现场",
+          "无矿业背景且位于非矿业资源省份。"
+        ],
+        "candidate_fit_score": 8.0,
+        "candidate_fit_notes": "本科就业强，符合家庭要求；出口方向覆盖国企目标"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "hot_name_weak_training"
+        ],
+        "adjustment_regret_risk": "medium",
+        "risk_notes": "需关注所在院校矿业特色是否突出；非矿业特色院校竞争力较弱。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "家庭有矿业资源，接受矿山/野外工作环境，目标资源型国企。",
+        "not_recommended_conditions": "排斥野外/矿山现场；无矿业背景且位于非矿业资源省份。",
+        "alternatives": [
+          "资源勘查工程",
+          "地质工程",
+          "冶金工程"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "计算机科学与技术",
+      "major_category": "计算机类",
+      "major_code": "080901",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "math_high",
+          "programming_high",
+          "stress_high"
+        ],
+        "learning_notes": "数学（高数/线代/离散/概率）、编程语言、算法、操作系统、数据库。",
+        "lab_required": false,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "internet_tech",
+          "enterprise_tech",
+          "public_sector"
+        ],
+        "representative_exits": [
+          "互联网大厂",
+          "软件企业",
+          "银行科技部门",
+          "政府信息化岗",
+          "考公（部分岗）"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "本科就业出口极广，但行情与供需波动有关；头部岗位竞争激烈。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong",
+          "school_dependency_high"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "high",
+        "city_dependency": "high",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "数学和逻辑能力较强，接受编程学习，可接受竞争激烈环境。"
+        ],
+        "not_recommended_for": [
+          "明确排斥编程",
+          "或家庭无法支持读研且普通院校竞争力不足。"
+        ],
+        "candidate_fit_score": 7.0,
+        "candidate_fit_notes": "本科就业强，符合家庭要求"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "hot_name_weak_training"
+        ],
+        "adjustment_regret_risk": "medium",
+        "risk_notes": "不同学校培养质量差异大；普通院校需关注实训条件。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "数学和逻辑能力较强，接受编程学习，可接受竞争激烈环境。",
+        "not_recommended_conditions": "明确排斥编程；或家庭无法支持读研且普通院校竞争力不足。",
+        "alternatives": [
+          "信息管理与信息系统",
+          "电子信息工程",
+          "通信工程"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    }
+  ],
+  "volunteer_plan": {
+    "candidate_summary": {
+      "province": "云南",
+      "year": 2025,
+      "subject_category": "理工",
+      "score": 490,
+      "rank": 28000,
+      "target_batch": "本科一批",
+      "risk_preference": "均衡"
+    },
+    "rule_summary": {
+      "generated_by": "decision_engine.plan_generator",
+      "hard_filter_result_count": 2,
+      "risk_result_count": 2
+    },
+    "strategy_summary": {
+      "preferred_majors": [
+        "矿业工程类",
+        "土木工程类"
+      ],
+      "career_goals": [
+        "本科就业",
+        "矿业国企"
+      ],
+      "budget_per_year": 25000
+    },
+    "major_directions": [
+      {
+        "name": "矿业工程类"
+      },
+      {
+        "name": "土木工程类"
+      }
+    ],
+    "city_directions": [],
+    "school_pool": [
+      {
+        "unit_id": "yunnan_2025_li_10674_mining_group01",
+        "university_name": "昆明理工大学",
+        "major_or_group": "矿业工程类（采矿工程、矿物加工工程）"
+      },
+      {
+        "unit_id": "yunnan_2025_li_10673_cs_group01",
+        "university_name": "云南大学",
+        "major_or_group": "计算机科学与技术"
+      }
+    ],
+    "excluded_units": [],
+    "plans": [
+      {
+        "plan_name": "保底优先方案",
+        "strategy_type": "safety_first",
+        "strategy_description": "优先确保存在真实保底，再配置稳妥和冲刺候选。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "yunnan_2025_li_10674_mining_group01",
+            "university_name": "昆明理工大学",
+            "admission_unit": "矿业工程类（采矿工程、矿物加工工程）",
+            "city": "",
+            "major_or_group": "矿业工程类（采矿工程、矿物加工工程）",
+            "category": "稳",
+            "admission_risk": "S4",
+            "adjustment_risk": "T3",
+            "recommendation_reason": "考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "不可作为保底：调剂范围不明确，需人工核对。；调剂风险不满足保底要求。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2025_batch1_li",
+              "src_major_line_yunnan_2025_kust_mining",
+              "src_charter_kust_2025_inline_advisor"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "yunnan_2025_li_10673_cs_group01",
+            "university_name": "云南大学",
+            "admission_unit": "计算机科学与技术",
+            "city": "",
+            "major_or_group": "计算机科学与技术",
+            "category": "备选",
+            "admission_risk": "S1",
+            "adjustment_risk": "T3",
+            "recommendation_reason": "考生位次弱于近年最宽松录取位次，录取风险较高。",
+            "risk_warning": "不可作为保底：调剂范围不明确，需人工核对。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2025_batch1_li",
+              "src_charter_ynu_2025_MISSING"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+          "当前候选池缺少保层志愿，需要补充招生单元或人工复核。",
+          "当前方案缺少调剂风险可接受的真实保底。"
+        ],
+        "suitable_for": [
+          "风险偏好保守或家庭容错低"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "就业优先方案",
+        "strategy_type": "employment_first",
+        "strategy_description": "优先保留就业路径清晰、专业出口较明确的候选。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "yunnan_2025_li_10674_mining_group01",
+            "university_name": "昆明理工大学",
+            "admission_unit": "矿业工程类（采矿工程、矿物加工工程）",
+            "city": "",
+            "major_or_group": "矿业工程类（采矿工程、矿物加工工程）",
+            "category": "稳",
+            "admission_risk": "S4",
+            "adjustment_risk": "T3",
+            "recommendation_reason": "考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "不可作为保底：调剂范围不明确，需人工核对。；调剂风险不满足保底要求。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2025_batch1_li",
+              "src_major_line_yunnan_2025_kust_mining",
+              "src_charter_kust_2025_inline_advisor"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "yunnan_2025_li_10673_cs_group01",
+            "university_name": "云南大学",
+            "admission_unit": "计算机科学与技术",
+            "city": "",
+            "major_or_group": "计算机科学与技术",
+            "category": "备选",
+            "admission_risk": "S1",
+            "adjustment_risk": "T3",
+            "recommendation_reason": "考生位次弱于近年最宽松录取位次，录取风险较高。",
+            "risk_warning": "不可作为保底：调剂范围不明确，需人工核对。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2025_batch1_li",
+              "src_charter_ynu_2025_MISSING"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+          "当前候选池缺少保层志愿，需要补充招生单元或人工复核。",
+          "当前方案缺少调剂风险可接受的真实保底。"
+        ],
+        "suitable_for": [
+          "本科就业优先、重视国企或行业路径"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "学校平台方案",
+        "strategy_type": "school_platform",
+        "strategy_description": "在风险可控基础上优先考虑学校平台和上探空间。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "yunnan_2025_li_10674_mining_group01",
+            "university_name": "昆明理工大学",
+            "admission_unit": "矿业工程类（采矿工程、矿物加工工程）",
+            "city": "",
+            "major_or_group": "矿业工程类（采矿工程、矿物加工工程）",
+            "category": "稳",
+            "admission_risk": "S4",
+            "adjustment_risk": "T3",
+            "recommendation_reason": "考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "不可作为保底：调剂范围不明确，需人工核对。；调剂风险不满足保底要求。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2025_batch1_li",
+              "src_major_line_yunnan_2025_kust_mining",
+              "src_charter_kust_2025_inline_advisor"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "yunnan_2025_li_10673_cs_group01",
+            "university_name": "云南大学",
+            "admission_unit": "计算机科学与技术",
+            "city": "",
+            "major_or_group": "计算机科学与技术",
+            "category": "备选",
+            "admission_risk": "S1",
+            "adjustment_risk": "T3",
+            "recommendation_reason": "考生位次弱于近年最宽松录取位次，录取风险较高。",
+            "risk_warning": "不可作为保底：调剂范围不明确，需人工核对。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_yunnan_2025_batch1_li",
+              "src_charter_ynu_2025_MISSING"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+          "当前候选池缺少保层志愿，需要补充招生单元或人工复核。",
+          "当前方案缺少调剂风险可接受的真实保底。"
+        ],
+        "suitable_for": [
+          "愿意接受适度风险以换取学校平台"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      }
+    ],
+    "key_risk_warnings": [
+      "当前候选池缺少保层志愿，需要补充招生单元或人工复核。",
+      "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+      "当前方案缺少调剂风险可接受的真实保底。"
+    ],
+    "final_review_checklist": [
+      "核对所有招生单元是否绑定当年官方招生计划。",
+      "核对所有保底项是否同时满足录取风险和调剂风险要求。",
+      "核对专业组内是否存在考生绝对排斥专业。",
+      "核对报告文本不得出现录取承诺。"
+    ],
+    "source_ids": [
+      "src_admission_plan_yunnan_2025_batch1_li",
+      "src_charter_kust_2025_inline_advisor",
+      "src_charter_ynu_2025_MISSING",
+      "src_major_line_yunnan_2025_kust_mining"
+    ]
+  },
+  "final_review": {
+    "passed": false,
+    "blocking_issues": [
+      "SourceDocument 校验未通过。",
+      "保底优先方案 缺少真实保底。",
+      "就业优先方案 缺少真实保底。",
+      "学校平台方案 缺少真实保底。",
+      "source_id 'src_charter_ynu_2025_MISSING' 在 case 中引用但在内嵌记录和数据包中均未找到。"
+    ],
+    "high_risk_issues": [
+      "保底优先方案 缺少冲层志愿。",
+      "保底优先方案 缺少保层志愿。",
+      "就业优先方案 缺少冲层志愿。",
+      "就业优先方案 缺少保层志愿。",
+      "学校平台方案 缺少冲层志愿。",
+      "学校平台方案 缺少保层志愿。",
+      "数据包存在阻断性缺口：incomplete_charter",
+      "数据包状态为 partial，部分资料缺失，建议在完整包上运行最终方案。"
+    ],
+    "data_gaps": [
+      "source_id 'src_charter_ynu_2025_MISSING' 在内嵌记录和数据包中均未找到。"
+    ],
+    "manual_review_items": [],
+    "revision_suggestions": []
+  },
+  "summary": {
+    "candidate_valid": true,
+    "sources_valid": false,
+    "admission_unit_count": 2,
+    "excluded_count": 0,
+    "final_plan_blocked_count": 0,
+    "safety_candidate_count": 0,
+    "manual_review_count": 0,
+    "plan_count": 3,
+    "volunteer_plan_schema_error_count": 0,
+    "final_review_passed": false,
+    "final_review_blocking_count": 5,
+    "scored_unit_count": 2,
+    "major_exit_kb_gap_count": 0,
+    "package_id": "pkg_yunnan_2025_li_batch1",
+    "package_valid": false,
+    "unresolved_source_count": 1
+  },
+  "package_xref": {
+    "valid": false,
+    "blocking_issues": [
+      "source_id 'src_charter_ynu_2025_MISSING' 在 case 中引用但在内嵌记录和数据包中均未找到。"
+    ],
+    "warnings": [
+      "数据包存在阻断性缺口：incomplete_charter",
+      "数据包状态为 partial，部分资料缺失，建议在完整包上运行最终方案。"
+    ],
+    "link_result": {
+      "resolved_count": 4,
+      "resolved_ids": [
+        "src_admission_plan_yunnan_2025_batch1_li",
+        "src_charter_kust_2025_inline_advisor",
+        "src_major_line_yunnan_2025_kust_mining",
+        "src_province_policy_yunnan_2025_gaokao"
+      ],
+      "resolved_sources": [
+        {
+          "source_id": "src_major_line_yunnan_2025_kust_mining",
+          "source_type": "major_admission_line",
+          "source_title": "昆明理工大学2025年在滇理工类矿业工程专业录取最低分",
+          "publisher": "昆明理工大学招生办公室",
+          "publisher_level": "university",
+          "publish_date": "2025-08",
+          "crawl_date": "2025-08-20",
+          "year": 2025,
+          "province": "yunnan",
+          "batch": "本科一批",
+          "subject_category": "li",
+          "university_code": "10674",
+          "university_name": "昆明理工大学",
+          "major_code": "081900",
+          "major_name": "矿业工程类",
+          "authority_level": "B1",
+          "source_status": "current",
+          "allowed_uses": [
+            "low_risk",
+            "final_plan"
+          ],
+          "forbidden_uses": [
+            "hard_constraints"
+          ],
+          "raw_file_path": "data/2025/yunnan/raw/kust_major_lines_2025_yunnan_li.pdf",
+          "parsed_text_path": "data/2025/yunnan/parsed/kust_major_lines_2025_yunnan_li.json",
+          "checksum": "sha256:placeholder_checksum_kust_major_line_2025",
+          "confidence_level": "medium",
+          "verification_notes": [
+            "录取线于录取结束后由院校官方公布，当前为院校招生信息网预告数据",
+            "矿业工程类包含采矿工程、矿物加工工程两个专业，按大类招生后入学分流",
+            "本资料仅含云南省内投档数据，外省需独立采集"
+          ],
+          "extracted_tables": [
+            {
+              "table_id": "tbl_kust_2025_yunnan_li_major_lines",
+              "table_type": "major_line",
+              "file_path": "data/2025/yunnan/parsed/tables/kust_major_lines_2025_yunnan_li.csv",
+              "row_count": 12,
+              "verification_status": "needs_review"
+            }
+          ],
+          "citation_text": "昆明理工大学招办《2025年昆明理工大学在云南省各专业录取情况》，2025年8月",
+          "related_source_ids": [
+            "src_admission_plan_yunnan_2025_batch1_li",
+            "src_filing_line_yunnan_2025_batch1_li"
+          ]
+        },
+        {
+          "source_id": "src_charter_kust_2025_inline_advisor",
+          "source_type": "admission_charter",
+          "source_title": "昆明理工大学2025年本科招生章程（顾问采集版）",
+          "publisher": "昆明理工大学招生办公室",
+          "publisher_level": "university",
+          "publish_date": "2025-05",
+          "year": 2025,
+          "university_name": "昆明理工大学",
+          "authority_level": "A1",
+          "allowed_uses": [
+            "hard_constraints",
+            "final_plan"
+          ],
+          "source_status": "current",
+          "confidence_level": "medium",
+          "verification_notes": [
+            "从昆明理工大学招办官网下载，URL已记录但尚未同步到数据包"
+          ],
+          "citation_text": "昆明理工大学《2025年本科招生章程》，2025年5月，昆明理工大学招生信息网"
+        },
+        {
+          "source_id": "src_admission_plan_yunnan_2025_batch1_li",
+          "source_type": "admission_plan",
+          "source_title": "云南省2025年普通高等学校招生计划（本科一批理工类）",
+          "publisher": "云南省招生考试院",
+          "publisher_level": "provincial",
+          "publish_date": "2025-06",
+          "crawl_date": "2025-06-15",
+          "year": 2025,
+          "province": "yunnan",
+          "batch": "本科一批",
+          "subject_category": "li",
+          "authority_level": "A1",
+          "source_status": "current",
+          "allowed_uses": [
+            "hard_constraints",
+            "final_plan"
+          ],
+          "forbidden_uses": [],
+          "raw_file_path": "data/2025/yunnan/raw/yunnan_admission_plan_2025_batch1_li.xlsx",
+          "parsed_text_path": "data/2025/yunnan/parsed/yunnan_admission_plan_2025_batch1_li.json",
+          "checksum": "sha256:placeholder_checksum_admission_plan_yunnan_2025_li",
+          "confidence_level": "high",
+          "verification_notes": [
+            "从云南省招考院官方招生计划系统导出",
+            "仅含理工类本科一批，专科及提前批需独立资料包",
+            "院校专业组结构：以专业组编号区分不同选科/特殊要求"
+          ],
+          "extracted_tables": [
+            {
+              "table_id": "tbl_yunnan_2025_batch1_li_plan",
+              "table_type": "admission_plan",
+              "file_path": "data/2025/yunnan/parsed/tables/admission_plan_batch1_li.csv",
+              "row_count": 2800,
+              "verification_status": "needs_review"
+            }
+          ],
+          "citation_text": "云南省招生考试院《云南省2025年普通高等学校招生计划》本科一批理工类，2025年6月",
+          "related_source_ids": [
+            "src_province_policy_yunnan_2025_gaokao"
+          ]
+        },
+        {
+          "source_id": "src_province_policy_yunnan_2025_gaokao",
+          "source_type": "province_policy",
+          "source_title": "云南省2025年普通高等学校招生工作规定",
+          "publisher": "云南省招生考试院",
+          "publisher_level": "provincial",
+          "publish_date": "2025-03",
+          "year": 2025,
+          "province": "yunnan",
+          "authority_level": "A1",
+          "allowed_uses": [
+            "hard_constraints",
+            "collection_lead"
+          ],
+          "source_status": "current",
+          "confidence_level": "high",
+          "citation_text": "云南省招生考试院《云南省2025年普通高等学校招生工作规定》，2025年3月发布"
+        }
+      ],
+      "unresolved_ids": [
+        "src_charter_ynu_2025_MISSING"
+      ],
+      "inline_only_ids": [
+        "src_charter_kust_2025_inline_advisor"
+      ],
+      "package_only_ids": [
+        "src_filing_line_yunnan_2025_batch1_li",
+        "src_score_dist_yunnan_2025_li"
+      ],
+      "verified_by_package": [
+        "src_province_policy_yunnan_2025_gaokao"
+      ],
+      "authority_conflicts": [],
+      "use_coverage": {
+        "hard_constraints": {
+          "covered": true,
+          "source_count": 3,
+          "source_ids": [
+            "src_admission_plan_yunnan_2025_batch1_li",
+            "src_charter_kust_2025_inline_advisor",
+            "src_province_policy_yunnan_2025_gaokao"
+          ]
+        },
+        "final_plan": {
+          "covered": true,
+          "source_count": 3,
+          "source_ids": [
+            "src_admission_plan_yunnan_2025_batch1_li",
+            "src_charter_kust_2025_inline_advisor",
+            "src_major_line_yunnan_2025_kust_mining"
+          ]
+        },
+        "low_risk": {
+          "covered": true,
+          "source_count": 1,
+          "source_ids": [
+            "src_major_line_yunnan_2025_kust_mining"
+          ]
+        },
+        "major_exit": {
+          "covered": false,
+          "source_count": 0,
+          "source_ids": []
+        },
+        "university_profile": {
+          "covered": false,
+          "source_count": 0,
+          "source_ids": []
+        },
+        "city_industry": {
+          "covered": false,
+          "source_count": 0,
+          "source_ids": []
+        },
+        "career_path": {
+          "covered": false,
+          "source_count": 0,
+          "source_ids": []
+        },
+        "candidate_explanation": {
+          "covered": false,
+          "source_count": 0,
+          "source_ids": []
+        }
+      },
+      "package_use_readiness": {},
+      "has_gaps": true
+    },
+    "package_id": "pkg_yunnan_2025_li_batch1",
+    "package_status": "partial"
+  }
+}

@@ -1,14 +1,51 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "fit_score",
+  "$id": "https://gaokao-volunteer-advisor.local/schemas/fit_score.schema.json",
+  "title": "FitScore",
+  "description": "Multi-dimensional fit score for one admission unit under one or more strategies.",
   "type": "object",
+  "additionalProperties": false,
   "properties": {
-    "unit_id": {"type": "string"},
-    "strategy_type": {"type": "string"},
-    "scores": {"type": "object"},
-    "total_score": {"type": "number"},
-    "positive_factors": {"type": "array", "items": {"type": "string"}},
-    "negative_factors": {"type": "array", "items": {"type": "string"}}
+    "unit_id": { "type": "string" },
+    "strategy_type": {
+      "type": "string",
+      "description": "Detected or specified strategy used for total_score."
+    },
+    "scores": {
+      "type": "object",
+      "description": "Raw 0–10 score per dimension.",
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 10 }
+    },
+    "total_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Weighted total score under strategy_type."
+    },
+    "per_strategy_scores": {
+      "type": "object",
+      "description": "Total score computed under every strategy.",
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 10 }
+    },
+    "detected_strategy": {
+      "type": "string",
+      "description": "Strategy inferred from candidate profile."
+    },
+    "positive_factors": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Short labels explaining score boosts."
+    },
+    "negative_factors": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Short labels explaining score penalties."
+    },
+    "dimension_notes": {
+      "type": "object",
+      "description": "Per-dimension brief reasoning.",
+      "additionalProperties": { "type": "string" }
+    }
   },
-  "required": ["unit_id", "strategy_type", "total_score"]
+  "required": ["unit_id", "strategy_type", "total_score", "scores"]
 }

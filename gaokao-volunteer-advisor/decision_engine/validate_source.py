@@ -1,4 +1,11 @@
-"""Validate SourceDocument records against schema and governance rules."""
+"""Validate SourceDocument records against schema and governance rules.
+
+Supports two modes:
+- Inline validation: validates records embedded in a case JSON.
+- Package cross-validation: additionally links inline records against a data
+  package loaded with data_builder, reporting unresolved IDs, authority
+  conflicts, and per-use coverage gaps.
+"""
 
 from __future__ import annotations
 
@@ -66,13 +73,52 @@ def validate_sources(sources: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def validate_sources_with_package(
+    case_payload: dict[str, Any],
+    package: dict[str, Any],
+) -> dict[str, Any]:
+    """Validate inline sources AND cross-check against a data package.
+
+    Runs individual source schema/governance validation on all resolved records,
+    then adds package cross-validation results (unresolved IDs, authority
+    conflicts, use-coverage gaps).
+    """
+    from .source_linker import validate_case_against_package
+
+    xref = validate_case_against_package(case_payload, package)
+    resolved_sources = xref["link_result"]["resolved_sources"]
+
+    inline_validation = validate_sources(resolved_sources)
+
+    combined_valid = inline_validation["valid"] and xref["valid"]
+
+    return {
+        "valid": combined_valid,
+        "source_count": inline_validation["source_count"],
+        "results": inline_validation["results"],
+        "package_xref": xref,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate SourceDocument records.")
     add_io_args(parser)
+    parser.add_argument(
+        "--package-manifest",
+        help="Optional path to a data package manifest.json. When provided, cross-validates case sources against the package.",
+    )
     args = parser.parse_args()
+
     payload = load_data(args.input)
-    sources = list_from_payload(payload, "source_documents")
-    result = validate_sources(sources)
+
+    if args.package_manifest:
+        from .data_builder import load_package
+        package = load_package(args.package_manifest)
+        result = validate_sources_with_package(payload, package)
+    else:
+        sources = list_from_payload(payload, "source_documents")
+        result = validate_sources(sources)
+
     if args.output:
         write_json(args.output, result)
     else:

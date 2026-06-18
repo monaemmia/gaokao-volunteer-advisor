@@ -1,0 +1,251 @@
+{
+  "valid": false,
+  "source_count": 4,
+  "results": [
+    {
+      "source_id": "src_admission_plan_yunnan_2025_batch1_li",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "source_id": "src_major_line_yunnan_2025_kust_mining",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "source_id": "src_province_policy_yunnan_2025_gaokao",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "source_id": "src_charter_kust_2025_inline_advisor",
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "package_xref": {
+    "valid": false,
+    "blocking_issues": [
+      "source_id 'src_charter_ynu_2025_MISSING' 在 case 中引用但在内嵌记录和数据包中均未找到。"
+    ],
+    "warnings": [
+      "数据包存在阻断性缺口：incomplete_charter",
+      "数据包状态为 partial，部分资料缺失，建议在完整包上运行最终方案。"
+    ],
+    "link_result": {
+      "resolved_count": 4,
+      "resolved_ids": [
+        "src_admission_plan_yunnan_2025_batch1_li",
+        "src_charter_kust_2025_inline_advisor",
+        "src_major_line_yunnan_2025_kust_mining",
+        "src_province_policy_yunnan_2025_gaokao"
+      ],
+      "resolved_sources": [
+        {
+          "source_id": "src_admission_plan_yunnan_2025_batch1_li",
+          "source_type": "admission_plan",
+          "source_title": "云南省2025年普通高等学校招生计划（本科一批理工类）",
+          "publisher": "云南省招生考试院",
+          "publisher_level": "provincial",
+          "publish_date": "2025-06",
+          "crawl_date": "2025-06-15",
+          "year": 2025,
+          "province": "yunnan",
+          "batch": "本科一批",
+          "subject_category": "li",
+          "authority_level": "A1",
+          "source_status": "current",
+          "allowed_uses": [
+            "hard_constraints",
+            "final_plan"
+          ],
+          "forbidden_uses": [],
+          "raw_file_path": "data/2025/yunnan/raw/yunnan_admission_plan_2025_batch1_li.xlsx",
+          "parsed_text_path": "data/2025/yunnan/parsed/yunnan_admission_plan_2025_batch1_li.json",
+          "checksum": "sha256:placeholder_checksum_admission_plan_yunnan_2025_li",
+          "confidence_level": "high",
+          "verification_notes": [
+            "从云南省招考院官方招生计划系统导出",
+            "仅含理工类本科一批，专科及提前批需独立资料包",
+            "院校专业组结构：以专业组编号区分不同选科/特殊要求"
+          ],
+          "extracted_tables": [
+            {
+              "table_id": "tbl_yunnan_2025_batch1_li_plan",
+              "table_type": "admission_plan",
+              "file_path": "data/2025/yunnan/parsed/tables/admission_plan_batch1_li.csv",
+              "row_count": 2800,
+              "verification_status": "needs_review"
+            }
+          ],
+          "citation_text": "云南省招生考试院《云南省2025年普通高等学校招生计划》本科一批理工类，2025年6月",
+          "related_source_ids": [
+            "src_province_policy_yunnan_2025_gaokao"
+          ]
+        },
+        {
+          "source_id": "src_major_line_yunnan_2025_kust_mining",
+          "source_type": "major_admission_line",
+          "source_title": "昆明理工大学2025年在滇理工类矿业工程专业录取最低分",
+          "publisher": "昆明理工大学招生办公室",
+          "publisher_level": "university",
+          "publish_date": "2025-08",
+          "crawl_date": "2025-08-20",
+          "year": 2025,
+          "province": "yunnan",
+          "batch": "本科一批",
+          "subject_category": "li",
+          "university_code": "10674",
+          "university_name": "昆明理工大学",
+          "major_code": "081900",
+          "major_name": "矿业工程类",
+          "authority_level": "B1",
+          "source_status": "current",
+          "allowed_uses": [
+            "low_risk",
+            "final_plan"
+          ],
+          "forbidden_uses": [
+            "hard_constraints"
+          ],
+          "raw_file_path": "data/2025/yunnan/raw/kust_major_lines_2025_yunnan_li.pdf",
+          "parsed_text_path": "data/2025/yunnan/parsed/kust_major_lines_2025_yunnan_li.json",
+          "checksum": "sha256:placeholder_checksum_kust_major_line_2025",
+          "confidence_level": "medium",
+          "verification_notes": [
+            "录取线于录取结束后由院校官方公布，当前为院校招生信息网预告数据",
+            "矿业工程类包含采矿工程、矿物加工工程两个专业，按大类招生后入学分流",
+            "本资料仅含云南省内投档数据，外省需独立采集"
+          ],
+          "extracted_tables": [
+            {
+              "table_id": "tbl_kust_2025_yunnan_li_major_lines",
+              "table_type": "major_line",
+              "file_path": "data/2025/yunnan/parsed/tables/kust_major_lines_2025_yunnan_li.csv",
+              "row_count": 12,
+              "verification_status": "needs_review"
+            }
+          ],
+          "citation_text": "昆明理工大学招办《2025年昆明理工大学在云南省各专业录取情况》，2025年8月",
+          "related_source_ids": [
+            "src_admission_plan_yunnan_2025_batch1_li",
+            "src_filing_line_yunnan_2025_batch1_li"
+          ]
+        },
+        {
+          "source_id": "src_province_policy_yunnan_2025_gaokao",
+          "source_type": "province_policy",
+          "source_title": "云南省2025年普通高等学校招生工作规定",
+          "publisher": "云南省招生考试院",
+          "publisher_level": "provincial",
+          "publish_date": "2025-03",
+          "year": 2025,
+          "province": "yunnan",
+          "authority_level": "A1",
+          "allowed_uses": [
+            "hard_constraints",
+            "collection_lead"
+          ],
+          "source_status": "current",
+          "confidence_level": "high",
+          "citation_text": "云南省招生考试院《云南省2025年普通高等学校招生工作规定》，2025年3月发布"
+        },
+        {
+          "source_id": "src_charter_kust_2025_inline_advisor",
+          "source_type": "admission_charter",
+          "source_title": "昆明理工大学2025年本科招生章程（顾问采集版）",
+          "publisher": "昆明理工大学招生办公室",
+          "publisher_level": "university",
+          "publish_date": "2025-05",
+          "year": 2025,
+          "university_name": "昆明理工大学",
+          "authority_level": "A1",
+          "allowed_uses": [
+            "hard_constraints",
+            "final_plan"
+          ],
+          "source_status": "current",
+          "confidence_level": "medium",
+          "verification_notes": [
+            "从昆明理工大学招办官网下载，URL已记录但尚未同步到数据包"
+          ],
+          "citation_text": "昆明理工大学《2025年本科招生章程》，2025年5月，昆明理工大学招生信息网"
+        }
+      ],
+      "unresolved_ids": [
+        "src_charter_ynu_2025_MISSING"
+      ],
+      "inline_only_ids": [
+        "src_charter_kust_2025_inline_advisor"
+      ],
+      "package_only_ids": [
+        "src_filing_line_yunnan_2025_batch1_li",
+        "src_score_dist_yunnan_2025_li"
+      ],
+      "verified_by_package": [
+        "src_province_policy_yunnan_2025_gaokao"
+      ],
+      "authority_conflicts": [],
+      "use_coverage": {
+        "hard_constraints": {
+          "covered": true,
+          "source_count": 3,
+          "source_ids": [
+            "src_admission_plan_yunnan_2025_batch1_li",
+            "src_charter_kust_2025_inline_advisor",
+            "src_province_policy_yunnan_2025_gaokao"
+          ]
+        },
+        "final_plan": {
+          "covered": true,
+          "source_count": 3,
+          "source_ids": [
+            "src_admission_plan_yunnan_2025_batch1_li",
+            "src_charter_kust_2025_inline_advisor",
+            "src_major_line_yunnan_2025_kust_mining"
+          ]
+        },
+        "low_risk": {
+          "covered": true,
+          "source_count": 1,
+          "source_ids": [
+            "src_major_line_yunnan_2025_kust_mining"
+          ]
+        },
+        "major_exit": {
+          "covered": false,
+          "source_count": 0,
+          "source_ids": []
+        },
+        "university_profile": {
+          "covered": false,
+          "source_count": 0,
+          "source_ids": []
+        },
+        "city_industry": {
+          "covered": false,
+          "source_count": 0,
+          "source_ids": []
+        },
+        "career_path": {
+          "covered": false,
+          "source_count": 0,
+          "source_ids": []
+        },
+        "candidate_explanation": {
+          "covered": false,
+          "source_count": 0,
+          "source_ids": []
+        }
+      },
+      "package_use_readiness": {},
+      "has_gaps": true
+    },
+    "package_id": "pkg_yunnan_2025_li_batch1",
+    "package_status": "partial"
+  }
+}

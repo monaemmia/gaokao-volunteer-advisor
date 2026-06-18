@@ -1,0 +1,523 @@
+{
+  "results": [
+    {
+      "major_name": "电气工程及其自动化",
+      "major_category": "电气类",
+      "major_code": "080601",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "physics_high",
+          "math_high"
+        ],
+        "learning_notes": "电路原理、电机学、电力系统、自动控制；实验、仿真和实习比重较大。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "manufacturing_tech",
+          "power_grid",
+          "state_owned_enterprise",
+          "enterprise_tech"
+        ],
+        "representative_exits": [
+          "电网（国家电网/南方电网）",
+          "发电集团",
+          "电力设计院",
+          "新能源企业",
+          "工业自动化企业"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "本科就业强，电网招聘依赖此专业，普通院校可获稳定国企岗位。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "medium",
+        "city_dependency": "low",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "目标电网/国企技术岗，接受现场/设备工作环境，物理基础较好。"
+        ],
+        "not_recommended_for": [
+          "明确排斥工厂/工地/现场环境，偏好纯软件或数据工作。"
+        ],
+        "candidate_fit_score": 10.0,
+        "candidate_fit_notes": "本科就业强，符合家庭要求；出口方向覆盖电网目标；出口方向覆盖国企目标"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "large_category_division_risk"
+        ],
+        "adjustment_regret_risk": "low",
+        "risk_notes": "大类招生时需确认是否含不接受的专业方向。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "目标电网/国企技术岗，接受现场/设备工作环境，物理基础较好。",
+        "not_recommended_conditions": "明确排斥工厂/工地/现场环境，偏好纯软件或数据工作。",
+        "alternatives": [
+          "自动化",
+          "能源与动力工程",
+          "电子信息工程"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "自动化",
+      "major_category": "自动化类",
+      "major_code": "080801",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "physics_high",
+          "math_high",
+          "programming_high"
+        ],
+        "learning_notes": "控制理论、单片机、PLC、机器人；偏向工程实践。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "manufacturing_tech",
+          "enterprise_tech",
+          "state_owned_enterprise",
+          "power_grid"
+        ],
+        "representative_exits": [
+          "工业自动化企业",
+          "电网",
+          "机器人/智能制造",
+          "工控系统",
+          "新能源企业"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "就业面广，本科即可入行制造业技术岗，向计算机方向转型也有空间。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "medium",
+        "city_dependency": "low",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "接受工业/制造场景，有意进入电网或自动化领域。"
+        ],
+        "not_recommended_for": [
+          "明确只想做纯互联网软件开发。"
+        ],
+        "candidate_fit_score": 10.0,
+        "candidate_fit_notes": "本科就业强，符合家庭要求；出口方向覆盖电网目标；出口方向覆盖国企目标"
+      },
+      "risk_profile": {
+        "risk_tags": [],
+        "adjustment_regret_risk": "low",
+        "risk_notes": "出口与电气工程相近，调剂进入可接受度较高。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "接受工业/制造场景，有意进入电网或自动化领域。",
+        "not_recommended_conditions": "明确只想做纯互联网软件开发。",
+        "alternatives": [
+          "电气工程及其自动化",
+          "机械工程",
+          "计算机科学与技术"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "能源与动力工程",
+      "major_category": "能源动力类",
+      "major_code": "080501",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "physics_high",
+          "math_high"
+        ],
+        "learning_notes": "热力学、流体力学、传热学、动力机械；实验和工厂实习为主。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "manufacturing_tech",
+          "power_grid",
+          "state_owned_enterprise"
+        ],
+        "representative_exits": [
+          "发电集团",
+          "电力设计院",
+          "新能源企业",
+          "航天/燃气轮机",
+          "暖通工程"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "与电气工程协同性强，在国企发电/新能源领域需求稳定。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "medium",
+        "city_dependency": "low",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "目标国企/能源，接受发电厂/电站场景。"
+        ],
+        "not_recommended_for": [
+          "只想做计算机或纯互联网工作。"
+        ],
+        "candidate_fit_score": 10.0,
+        "candidate_fit_notes": "本科就业强，符合家庭要求；出口方向覆盖电网目标；出口方向覆盖国企目标"
+      },
+      "risk_profile": {
+        "risk_tags": [],
+        "adjustment_regret_risk": "low",
+        "risk_notes": "专业出口明确，调剂接受度较高。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "目标国企/能源，接受发电厂/电站场景。",
+        "not_recommended_conditions": "只想做计算机或纯互联网工作。",
+        "alternatives": [
+          "电气工程及其自动化",
+          "自动化",
+          "新能源科学与工程"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "计算机科学与技术",
+      "major_category": "计算机类",
+      "major_code": "080901",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "math_high",
+          "programming_high",
+          "stress_high"
+        ],
+        "learning_notes": "数学（高数/线代/离散/概率）、编程语言、算法、操作系统、数据库。",
+        "lab_required": false,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "internet_tech",
+          "enterprise_tech",
+          "public_sector"
+        ],
+        "representative_exits": [
+          "互联网大厂",
+          "软件企业",
+          "银行科技部门",
+          "政府信息化岗",
+          "考公（部分岗）"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "本科就业出口极广，但行情与供需波动有关；头部岗位竞争激烈。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong",
+          "school_dependency_high"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "high",
+        "city_dependency": "high",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "数学和逻辑能力较强，接受编程学习，可接受竞争激烈环境。"
+        ],
+        "not_recommended_for": [
+          "明确排斥编程",
+          "或家庭无法支持读研且普通院校竞争力不足。"
+        ],
+        "candidate_fit_score": 7.0,
+        "candidate_fit_notes": "本科就业强，符合家庭要求"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "hot_name_weak_training"
+        ],
+        "adjustment_regret_risk": "medium",
+        "risk_notes": "不同学校培养质量差异大；普通院校需关注实训条件。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "数学和逻辑能力较强，接受编程学习，可接受竞争激烈环境。",
+        "not_recommended_conditions": "明确排斥编程；或家庭无法支持读研且普通院校竞争力不足。",
+        "alternatives": [
+          "信息管理与信息系统",
+          "电子信息工程",
+          "通信工程"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "软件工程",
+      "major_category": "计算机类",
+      "major_code": "080902",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "math_high",
+          "programming_high",
+          "stress_high"
+        ],
+        "learning_notes": "数学（高数/线代/离散/概率）、编程语言、算法、操作系统、数据库。",
+        "lab_required": false,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "internet_tech",
+          "enterprise_tech",
+          "public_sector"
+        ],
+        "representative_exits": [
+          "互联网大厂",
+          "软件企业",
+          "银行科技部门",
+          "政府信息化岗",
+          "考公（部分岗）"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "本科就业出口极广，但行情与供需波动有关；头部岗位竞争激烈。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong",
+          "school_dependency_high"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "high",
+        "city_dependency": "high",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "数学和逻辑能力较强，接受编程学习，可接受竞争激烈环境。"
+        ],
+        "not_recommended_for": [
+          "明确排斥编程",
+          "或家庭无法支持读研且普通院校竞争力不足。"
+        ],
+        "candidate_fit_score": 7.0,
+        "candidate_fit_notes": "本科就业强，符合家庭要求"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "hot_name_weak_training"
+        ],
+        "adjustment_regret_risk": "medium",
+        "risk_notes": "不同学校培养质量差异大；普通院校需关注实训条件。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "数学和逻辑能力较强，接受编程学习，可接受竞争激烈环境。",
+        "not_recommended_conditions": "明确排斥编程；或家庭无法支持读研且普通院校竞争力不足。",
+        "alternatives": [
+          "信息管理与信息系统",
+          "电子信息工程",
+          "通信工程"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "材料科学与工程",
+      "major_category": "材料类",
+      "major_code": "080401",
+      "study_profile": {
+        "ability_tags": [],
+        "learning_notes": "（知识库未覆盖）"
+      },
+      "career_profile": {
+        "exit_tags": [],
+        "representative_exits": [],
+        "undergraduate_employability": "unclear",
+        "career_notes": "（知识库未覆盖，需人工补充）"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [],
+        "postgraduate_dependency": "unclear",
+        "school_dependency": "unclear",
+        "city_dependency": "unclear",
+        "family_resource_dependency": "unclear"
+      },
+      "fit_profile": {
+        "recommended_for": [],
+        "not_recommended_for": [],
+        "candidate_fit_notes": "知识库未覆盖，无法生成确定性适配判断。"
+      },
+      "risk_profile": {
+        "risk_tags": [],
+        "adjustment_regret_risk": "unclear",
+        "risk_notes": "（知识库未覆盖）"
+      },
+      "decision_notes": {
+        "recommended_conditions": "",
+        "not_recommended_conditions": "",
+        "alternatives": []
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": [
+          "专业 '材料科学与工程' 不在内置知识库中，无法生成确定性出口画像。"
+        ]
+      }
+    },
+    {
+      "major_name": "机械设计制造及其自动化",
+      "major_category": "机械类",
+      "major_code": "080202",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "physics_high",
+          "math_high",
+          "programming_high"
+        ],
+        "learning_notes": "控制理论、单片机、PLC、机器人；偏向工程实践。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "manufacturing_tech",
+          "enterprise_tech",
+          "state_owned_enterprise",
+          "power_grid"
+        ],
+        "representative_exits": [
+          "工业自动化企业",
+          "电网",
+          "机器人/智能制造",
+          "工控系统",
+          "新能源企业"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "就业面广，本科即可入行制造业技术岗，向计算机方向转型也有空间。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "medium",
+        "city_dependency": "low",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "接受工业/制造场景，有意进入电网或自动化领域。"
+        ],
+        "not_recommended_for": [
+          "明确只想做纯互联网软件开发。"
+        ],
+        "candidate_fit_score": 10.0,
+        "candidate_fit_notes": "本科就业强，符合家庭要求；出口方向覆盖电网目标；出口方向覆盖国企目标"
+      },
+      "risk_profile": {
+        "risk_tags": [],
+        "adjustment_regret_risk": "low",
+        "risk_notes": "出口与电气工程相近，调剂进入可接受度较高。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "接受工业/制造场景，有意进入电网或自动化领域。",
+        "not_recommended_conditions": "明确只想做纯互联网软件开发。",
+        "alternatives": [
+          "电气工程及其自动化",
+          "机械工程",
+          "计算机科学与技术"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "护理学",
+      "major_category": "护理学类",
+      "major_code": "101101",
+      "study_profile": {
+        "ability_tags": [],
+        "learning_notes": "（知识库未覆盖）"
+      },
+      "career_profile": {
+        "exit_tags": [],
+        "representative_exits": [],
+        "undergraduate_employability": "unclear",
+        "career_notes": "（知识库未覆盖，需人工补充）"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [],
+        "postgraduate_dependency": "unclear",
+        "school_dependency": "unclear",
+        "city_dependency": "unclear",
+        "family_resource_dependency": "unclear"
+      },
+      "fit_profile": {
+        "recommended_for": [],
+        "not_recommended_for": [],
+        "candidate_fit_notes": "知识库未覆盖，无法生成确定性适配判断。"
+      },
+      "risk_profile": {
+        "risk_tags": [],
+        "adjustment_regret_risk": "unclear",
+        "risk_notes": "（知识库未覆盖）"
+      },
+      "decision_notes": {
+        "recommended_conditions": "",
+        "not_recommended_conditions": "",
+        "alternatives": []
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": [
+          "专业 '护理学' 不在内置知识库中，无法生成确定性出口画像。"
+        ]
+      }
+    }
+  ]
+}

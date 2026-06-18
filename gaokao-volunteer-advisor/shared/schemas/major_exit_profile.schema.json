@@ -1,20 +1,107 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "major_exit_profile",
+  "$id": "https://gaokao-volunteer-advisor.local/schemas/major_exit_profile.schema.json",
+  "title": "MajorExitProfile",
+  "description": "Rule-based major exit and fit analysis for a given major name or category.",
   "type": "object",
+  "additionalProperties": false,
   "properties": {
-    "major_code": {"type": "string"},
-    "major_name": {"type": "string"},
-    "major_category": {"type": "string"},
-    "discipline_gate": {"type": "string"},
-    "degree_type": {"type": "string"},
-    "study_profile": {"type": "object"},
-    "career_profile": {"type": "object"},
-    "dependency_profile": {"type": "object"},
-    "fit_profile": {"type": "object"},
-    "risk_profile": {"type": "object"},
-    "decision_notes": {"type": "object"},
-    "evidence": {"type": "object"}
+    "major_name": { "type": "string" },
+    "major_category": { "type": "string" },
+    "major_code": { "type": "string" },
+    "discipline_gate": { "type": "string", "description": "理工 / 文史 / 艺体 / 综合" },
+    "degree_type": { "type": "string" },
+    "study_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ability_tags": { "type": "array", "items": { "type": "string" } },
+        "learning_notes": { "type": "string" },
+        "lab_required": { "type": "boolean" },
+        "internship_required": { "type": "boolean" }
+      }
+    },
+    "career_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "exit_tags": { "type": "array", "items": { "type": "string" } },
+        "representative_exits": { "type": "array", "items": { "type": "string" } },
+        "undergraduate_employability": {
+          "type": "string",
+          "enum": ["strong", "medium", "weak", "unclear"]
+        },
+        "career_notes": { "type": "string" }
+      }
+    },
+    "dependency_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "education_dependency_tags": { "type": "array", "items": { "type": "string" } },
+        "postgraduate_dependency": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "unclear"]
+        },
+        "school_dependency": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "unclear"]
+        },
+        "city_dependency": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "unclear"]
+        },
+        "family_resource_dependency": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "unclear"]
+        }
+      }
+    },
+    "fit_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "recommended_for": { "type": "array", "items": { "type": "string" } },
+        "not_recommended_for": { "type": "array", "items": { "type": "string" } },
+        "candidate_fit_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Fit score vs the provided candidate_profile. Absent if no candidate provided."
+        },
+        "candidate_fit_notes": { "type": "string" }
+      }
+    },
+    "risk_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "risk_tags": { "type": "array", "items": { "type": "string" } },
+        "adjustment_regret_risk": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "unclear"]
+        },
+        "risk_notes": { "type": "string" }
+      }
+    },
+    "decision_notes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "recommended_conditions": { "type": "string" },
+        "not_recommended_conditions": { "type": "string" },
+        "alternatives": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_ids": { "type": "array", "items": { "type": "string" } },
+        "rule_based": { "type": "boolean", "description": "True if produced by deterministic rules, not LLM." },
+        "gaps": { "type": "array", "items": { "type": "string" } }
+      }
+    }
   },
   "required": ["major_name"]
 }

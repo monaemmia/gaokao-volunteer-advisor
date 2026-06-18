@@ -1,0 +1,71 @@
+{
+  "major_name": "矿业工程类",
+  "major_category": "矿业工程类",
+  "major_code": "",
+  "discipline_gate": "理工",
+  "study_profile": {
+    "ability_tags": [
+      "physics_high",
+      "chemistry_high"
+    ],
+    "learning_notes": "矿山地质、爆破技术、采矿方法、选矿工艺；现场实习为主。",
+    "lab_required": true,
+    "internship_required": true
+  },
+  "career_profile": {
+    "exit_tags": [
+      "manufacturing_tech",
+      "state_owned_enterprise"
+    ],
+    "representative_exits": [
+      "矿山国企央企",
+      "有色金属集团",
+      "煤炭集团",
+      "设计院",
+      "政府矿产资源部门"
+    ],
+    "undergraduate_employability": "strong",
+    "career_notes": "在资源型地区就业率高，行业受大宗商品周期影响。昆明理工大学等矿业特色院校认可度高。"
+  },
+  "dependency_profile": {
+    "education_dependency_tags": [
+      "undergraduate_employment_strong"
+    ],
+    "postgraduate_dependency": "low",
+    "school_dependency": "high",
+    "city_dependency": "low",
+    "family_resource_dependency": "low"
+  },
+  "fit_profile": {
+    "recommended_for": [
+      "家庭有矿业资源，接受矿山/野外工作环境，目标资源型国企。"
+    ],
+    "not_recommended_for": [
+      "排斥野外/矿山现场",
+      "无矿业背景且位于非矿业资源省份。"
+    ],
+    "candidate_fit_score": 8.0,
+    "candidate_fit_notes": "本科就业强，符合家庭要求；出口方向覆盖国企目标"
+  },
+  "risk_profile": {
+    "risk_tags": [
+      "hot_name_weak_training"
+    ],
+    "adjustment_regret_risk": "medium",
+    "risk_notes": "需关注所在院校矿业特色是否突出；非矿业特色院校竞争力较弱。"
+  },
+  "decision_notes": {
+    "recommended_conditions": "家庭有矿业资源，接受矿山/野外工作环境，目标资源型国企。",
+    "not_recommended_conditions": "排斥野外/矿山现场；无矿业背景且位于非矿业资源省份。",
+    "alternatives": [
+      "资源勘查工程",
+      "地质工程",
+      "冶金工程"
+    ]
+  },
+  "evidence": {
+    "source_ids": [],
+    "rule_based": true,
+    "gaps": []
+  }
+}

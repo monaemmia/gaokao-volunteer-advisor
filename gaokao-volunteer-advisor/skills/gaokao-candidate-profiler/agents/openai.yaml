@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao Candidate Profiler"
+  short_description: "Structures candidate profiles and strategy tags."
+  default_prompt: "Use $gaokao-candidate-profiler to turn candidate details into a structured profile."

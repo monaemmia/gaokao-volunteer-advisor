@@ -1,0 +1,33 @@
+{
+  "name": "gaokao-volunteer-advisor",
+  "version": "0.1.0",
+  "description": "Multi-skill Gaokao volunteer planning assistant for evidence-based candidate profiling, source governance, admission risk review, plan generation, and report writing.",
+  "author": {
+    "name": "Monae"
+  },
+  "keywords": [
+    "gaokao",
+    "volunteer-planning",
+    "admissions",
+    "education",
+    "decision-support"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "高考志愿填报辅助决策",
+    "shortDescription": "多 Skill 高考志愿填报辅助决策插件。",
+    "longDescription": "A local multi-skill Codex plugin for Gaokao volunteer planning workflows. It separates source governance, annual data building, province rules, candidate profiling, major exits, university profiles, city industry fit, career paths, admission units, hard filters, risk ranking, fit scoring, plan generation, explanations, final review, and report writing.",
+    "developerName": "Monae",
+    "category": "Productivity",
+    "capabilities": [
+      "Write",
+      "Research",
+      "DataAnalysis"
+    ],
+    "defaultPrompt": [
+      "按完整流程生成一份高考志愿填报辅助方案。",
+      "检查这份志愿方案是否存在硬伤和资料风险。",
+      "分析某个专业、学校或城市是否适合该考生。"
+    ]
+  }
+}

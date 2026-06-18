@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao Explanation Builder"
+  short_description: "Builds recommendation and risk explanations."
+  default_prompt: "Use $gaokao-explanation-builder to explain a Gaokao recommendation clearly."

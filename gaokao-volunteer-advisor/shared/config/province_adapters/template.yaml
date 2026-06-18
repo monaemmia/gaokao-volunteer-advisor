@@ -1,0 +1,123 @@
+version: "0.2.0"
+province: "__PROVINCE__"
+year: 2026
+adapter_status: "template"
+source_ids: []
+
+exam_model:
+  model_type: "unknown"
+  notes: "Must be filled from current-year provincial examination authority sources."
+  subject_categories:
+    - code: "unknown"
+      label: "待核对"
+      included_subjects: []
+      score_unit: "score"
+
+score_model:
+  total_score:
+    value: null
+    source_id: null
+  rank_basis:
+    type: "unknown"
+    notes: "Examples: province-wide rank, subject-category rank, segment table rank."
+  same_score_sorting_rule:
+    status: "unverified"
+    rule_text: ""
+    source_id: null
+
+batches:
+  - batch_code: "__BATCH_CODE__"
+    batch_name: "待核对批次"
+    batch_type: "ordinary"
+    source_id: null
+    volunteer_unit_type: "unknown"
+    parallel_volunteer: null
+    volunteer_count: null
+    major_count_per_unit: null
+    has_major_adjustment: null
+    filing_rule:
+      status: "unverified"
+      rule_text: ""
+      source_id: null
+    admission_rule:
+      status: "unverified"
+      rule_text: ""
+      source_id: null
+    collection_rule:
+      status: "unverified"
+      rule_text: ""
+      source_id: null
+    plan_source_requirements:
+      required_fields:
+        - "institution_code"
+        - "institution_name"
+        - "major_group_or_major_code"
+        - "major_name"
+        - "plan_count"
+        - "tuition"
+        - "schooling_years"
+      optional_fields:
+        - "campus"
+        - "language_requirement"
+        - "single_subject_requirement"
+        - "physical_exam_requirement"
+        - "major_adjustment_scope"
+
+default_volunteer_unit:
+  unit_type: "unknown"
+  grain_options:
+    - "institution"
+    - "institution_major_group"
+    - "major"
+    - "major_class"
+  active_grain: "unknown"
+  notes: "Must match province and batch policy."
+
+withdrawal_policy:
+  status: "unverified"
+  common_reasons: []
+  source_id: null
+  notes: ""
+
+adjustment_policy:
+  status: "unverified"
+  scope: "unknown"
+  source_id: null
+  notes: ""
+
+special_plan_notes:
+  rural_special_plan:
+    enabled: null
+    source_id: null
+    notes: ""
+  ethnic_policy:
+    enabled: null
+    source_id: null
+    notes: ""
+  military_public_security_medical:
+    enabled: null
+    source_id: null
+    notes: ""
+  art_sports:
+    enabled: null
+    source_id: null
+    notes: ""
+
+data_requirements:
+  current_year_required:
+    - "province_policy"
+    - "admission_plan"
+    - "score_distribution"
+  historical_required:
+    - "filing_line"
+    - "major_admission_line"
+  recommended:
+    - "admission_charter"
+    - "university_profile"
+    - "employment_report"
+
+final_review_required:
+  - "adapter_status must be verified before final plan output."
+  - "Every active batch must have source_id for filing_rule and admission_rule."
+  - "Volunteer unit grain must match admission plan table grain."
+  - "Adjustment and withdrawal rules must be cited when candidate-facing risk is explained."

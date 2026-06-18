@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao Plan Generator"
+  short_description: "Generates multi-strategy volunteer plans."
+  default_prompt: "Use $gaokao-plan-generator to assemble multiple Gaokao volunteer plans."

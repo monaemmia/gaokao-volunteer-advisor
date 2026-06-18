@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "university_profile",
+  "type": "object",
+  "properties": {
+    "university_code": {"type": "string"},
+    "university_name": {"type": "string"},
+    "province": {"type": "string"},
+    "city": {"type": "string"},
+    "school_type": {"type": "string"},
+    "ownership": {"type": "string"},
+    "authority": {"type": "string"},
+    "school_level_tags": {"type": "array", "items": {"type": "string"}},
+    "industry_background": {"type": "array", "items": {"type": "string"}},
+    "strong_disciplines": {"type": "array", "items": {"type": "string"}},
+    "strong_undergraduate_majors": {"type": "array", "items": {"type": "string"}},
+    "employment_regions": {"type": "array", "items": {"type": "string"}},
+    "employment_industries": {"type": "array", "items": {"type": "string"}},
+    "risk_tags": {"type": "array", "items": {"type": "string"}},
+    "evidence_sources": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["university_name"]
+}

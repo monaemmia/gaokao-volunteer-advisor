@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao Risk Ranker"
+  short_description: "Ranks admission and adjustment risk."
+  default_prompt: "Use $gaokao-risk-ranker to classify Gaokao choices into risk bands."

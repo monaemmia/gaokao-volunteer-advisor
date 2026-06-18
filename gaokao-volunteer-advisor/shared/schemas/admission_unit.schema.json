@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "admission_unit",
+  "description": "招生单元。用于表示院校、院校专业组、专业+院校等真实志愿单位。",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "unit_id": {"type": "string"},
+    "province": {"type": "string"},
+    "year": {"type": "integer"},
+    "batch": {"type": "string"},
+    "subject_group": {"type": "string"},
+    "university_code": {"type": "string"},
+    "university_name": {"type": "string"},
+    "unit_type": {"type": "string", "enum": ["院校", "院校专业组", "专业+院校", "未知"]},
+    "group_code": {"type": "string"},
+    "group_name": {"type": "string"},
+    "major_code": {"type": "string"},
+    "major_name": {"type": "string"},
+    "majors": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {"type": "string"},
+          {
+            "type": "object",
+            "properties": {
+              "major_code": {"type": "string"},
+              "major_name": {"type": "string"},
+              "major_category": {"type": "string"},
+              "is_target_major": {"type": "boolean"},
+              "is_high_fee": {"type": "boolean"},
+              "campus": {"type": "string"},
+              "risk_tags": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        ]
+      }
+    },
+    "plan_count": {"type": ["integer", "null"], "minimum": 0},
+    "last_year_plan_count": {"type": ["integer", "null"], "minimum": 0},
+    "tuition": {"type": ["number", "null"], "minimum": 0},
+    "estimated_total_cost_per_year": {"type": ["number", "null"], "minimum": 0},
+    "campus": {"type": "string"},
+    "duration": {"type": "string"},
+    "selected_subject_requirement": {"type": ["array", "null"], "items": {"type": "string"}},
+    "single_subject_requirements": {"type": ["array", "null"], "items": {"type": "string"}},
+    "single_subject_min_score": {"type": ["number", "null"]},
+    "foreign_language_requirement": {"type": ["string", "null"]},
+    "oral_test_required": {"type": ["boolean", "null"]},
+    "physical_exam_requirements": {"type": ["array", "null"], "items": {"type": "string"}},
+    "restricts_color_blindness": {"type": ["boolean", "null"]},
+    "restricts_color_weakness": {"type": ["boolean", "null"]},
+    "vision_requirement": {"type": ["string", "null"]},
+    "adjustment_scope": {"type": ["string", "null"]},
+    "has_adjustment": {"type": ["boolean", "null"]},
+    "is_sino_foreign": {"type": ["boolean", "null"]},
+    "is_private": {"type": ["boolean", "null"]},
+    "is_large_category": {"type": ["boolean", "null"]},
+    "is_new_major": {"type": ["boolean", "null"]},
+    "special_attribute": {"type": "array", "items": {"type": "string"}},
+    "historical_admission": {"type": "array", "items": {"type": "object"}},
+    "source_level": {"type": "string", "enum": ["A0", "A1", "B1", "B2", "C", "unknown", ""]},
+    "official_plan_source": {"type": ["string", "null"]},
+    "charter_source": {"type": ["string", "null"]},
+    "source_ids": {"type": "array", "items": {"type": "string"}},
+    "source_conflict": {"type": ["boolean", "null"]},
+    "tags": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["unit_id", "province", "year", "university_name", "unit_type"]
+}

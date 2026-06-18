@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao Report Writer"
+  short_description: "Writes consultant and family reports."
+  default_prompt: "Use $gaokao-report-writer to produce a Gaokao volunteer planning report."

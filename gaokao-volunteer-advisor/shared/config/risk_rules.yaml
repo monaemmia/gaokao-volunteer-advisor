@@ -1,0 +1,297 @@
+version: "2026.1"
+description: "高考志愿填报录取风险、调剂风险、来源置信度和方案可用性规则。"
+
+risk_levels:
+  admission:
+    S0: "禁止填报"
+    S1: "极高风险"
+    S2: "冲刺"
+    S3: "偏冲"
+    S4: "稳妥"
+    S5: "保底"
+    S6: "过度保守"
+  adjustment:
+    T0: "无调剂风险"
+    T1: "低调剂风险"
+    T2: "中调剂风险"
+    T3: "高调剂风险"
+    T4: "不可接受"
+
+confidence_levels:
+  high: "官方数据充分，招生单元、章程、计划、历史位次完整。"
+  medium: "关键数据基本完整，但专业线、专业组变化或计划变化存在不确定。"
+  low: "缺少关键官方数据或主要依赖非官方数据。"
+  unknown: "数据不足，必须人工复核。"
+
+global_principles:
+  - "录取风险和调剂风险分开评估。"
+  - "学校最低投档线不能直接代表目标专业录取线。"
+  - "专业组最低位次只能说明进组风险，不能保证进入目标专业。"
+  - "计划减少、专业组变化、新专业无历史数据时，风险上调。"
+  - "专业组内有绝对排斥专业时，不得作为保底。"
+  - "保底必须同时满足录取安全和专业可接受。"
+  - "风险下调不能越过硬过滤和官方数据缺失限制。"
+
+level_order:
+  safer_to_riskier: ["S6", "S5", "S4", "S3", "S2", "S1", "S0"]
+  raise_one_level:
+    S6: "S5"
+    S5: "S4"
+    S4: "S3"
+    S3: "S2"
+    S2: "S1"
+    S1: "S1"
+    S0: "S0"
+  lower_one_level:
+    S1: "S2"
+    S2: "S3"
+    S3: "S4"
+    S4: "S5"
+    S5: "S6"
+    S6: "S6"
+    S0: "S0"
+
+base_admission_risk:
+  rank_based_rules:
+    better_than_strictest_rank:
+      condition: "candidate.rank < historical.strictest_min_rank"
+      base_level: "S4"
+      explanation: "考生位次优于近年最严录取位次，基础风险较低。"
+    far_better_than_strictest_rank:
+      condition: "candidate.rank <= historical.strictest_min_rank * 0.85"
+      base_level: "S5"
+      explanation: "考生位次明显优于近年最严录取位次，具备保底候选基础。"
+    better_than_median_rank:
+      condition: "candidate.rank < historical.median_min_rank and candidate.rank >= historical.strictest_min_rank"
+      base_level: "S3"
+      explanation: "考生位次优于近年中位录取位次，但未优于最严年份，存在一定波动风险。"
+    near_median_rank:
+      condition: "abs(candidate.rank - historical.median_min_rank) <= historical.rank_tolerance"
+      base_level: "S3"
+      explanation: "考生位次接近近年中位录取位次，适合作为偏冲或稳中有风险候选。"
+    worse_than_median_but_near_loosest:
+      condition: "candidate.rank > historical.median_min_rank and candidate.rank <= historical.loosest_min_rank"
+      base_level: "S2"
+      explanation: "考生位次弱于近年中位录取位次，但接近宽松年份，可作为冲刺候选。"
+    worse_than_loosest_rank:
+      condition: "candidate.rank > historical.loosest_min_rank"
+      base_level: "S1"
+      explanation: "考生位次弱于近年最宽松录取位次，录取风险较高。"
+    no_historical_data:
+      condition: "historical.records_count == 0"
+      base_level: "S2"
+      confidence: "low"
+      explanation: "缺少历史录取数据，不能低风险处理。"
+
+raise_admission_risk:
+  plan_decrease_mild:
+    condition: "admission_change.plan_change_rate <= -0.1 and admission_change.plan_change_rate > -0.2"
+    adjustment: "+0.5_level"
+    risk_tag: "plan_decreased"
+    explanation: "招生计划小幅减少，录取风险略上调。"
+  plan_decrease_significant:
+    condition: "admission_change.plan_change_rate <= -0.2 and admission_change.plan_change_rate > -0.5"
+    adjustment: "+1_level"
+    risk_tag: "plan_decreased"
+    explanation: "招生计划明显减少，历史位次参考价值下降，录取风险上调。"
+  plan_decrease_severe:
+    condition: "admission_change.plan_change_rate <= -0.5"
+    adjustment: "+2_levels"
+    risk_tag: "plan_decreased_severe"
+    explanation: "招生计划大幅减少，录取风险显著上调。"
+  group_structure_changed:
+    condition: "admission_change.group_structure_changed == true"
+    adjustment: "+1_level"
+    risk_tag: "group_structure_changed"
+    explanation: "专业组结构较往年发生变化，历史投档位次可比性下降。"
+  hot_major_added:
+    condition: "admission_change.hot_majors_added_count > 0"
+    adjustment: "+1_level"
+    risk_tag: "hot_major_added"
+    explanation: "专业组新增热门专业，报考热度可能上升，风险上调。"
+  cold_major_added:
+    condition: "admission_change.cold_majors_added_count > 0"
+    adjustment: "adjustment_risk +1"
+    risk_tag: "cold_major_added"
+    explanation: "专业组新增冷门或低接受度专业，调剂后悔风险上升。"
+  target_major_hotter_than_group_line:
+    condition: "target_major.popularity > group.average_popularity and historical.data_level == 'group_line'"
+    adjustment: "+1_level"
+    risk_tag: "target_major_above_group_line"
+    explanation: "目标专业热度高于专业组平均水平，专业组最低线不能代表目标专业录取线。"
+  only_school_line_available:
+    condition: "historical.data_level == 'school_line'"
+    adjustment: "+1_level"
+    confidence_delta: "-1"
+    risk_tag: "only_school_line"
+    explanation: "当前只有学校最低投档线，不能准确判断目标专业或专业组风险。"
+  no_major_line_for_hot_major:
+    condition: "historical.major_line_missing == true and target_major.is_hot == true"
+    adjustment: "+1_level"
+    risk_tag: "no_major_line"
+    explanation: "缺少热门目标专业录取线，录取风险需上调。"
+  candidate_refuses_adjustment:
+    condition: "candidate.can_accept_adjustment == false and admission_unit.has_adjustment == true"
+    adjustment: "+1_level"
+    risk_tag: "refuses_adjustment"
+    explanation: "考生不服从调剂，进档后退档风险上升。"
+  charter_missing:
+    condition: "admission_unit.charter_source is null"
+    adjustment: "+1_level"
+    confidence_delta: "-1"
+    risk_tag: "charter_missing"
+    explanation: "缺少招生章程，单科、体检、调剂等规则未充分核实。"
+  new_major_no_history:
+    condition: "admission_unit.is_new_major == true or historical.records_count == 0"
+    adjustment: "+1_level"
+    confidence_delta: "-1"
+    risk_tag: "new_major_no_history"
+    explanation: "新专业或无历史录取数据，不能按稳妥志愿处理。"
+  historical_volatility_high:
+    condition: "historical.rank_volatility == 'high'"
+    adjustment: "+1_level"
+    risk_tag: "historical_volatility_high"
+    explanation: "近年录取位次波动较大，风险上调。"
+  subject_requirement_changed:
+    condition: "admission_change.subject_requirement_changed == true"
+    adjustment: "+1_level"
+    confidence_delta: "-1"
+    risk_tag: "subject_requirement_changed"
+    explanation: "选科要求变化导致历史数据可比性下降。"
+
+lower_admission_risk:
+  plan_increase_mild:
+    condition: "admission_change.plan_change_rate >= 0.1 and admission_change.plan_change_rate < 0.3"
+    adjustment: "-0.5_level"
+    risk_tag: "plan_increased"
+    explanation: "招生计划小幅增加，录取风险可略微下调，但仍需结合报考热度。"
+  plan_increase_significant:
+    condition: "admission_change.plan_change_rate >= 0.3"
+    adjustment: "-1_level"
+    risk_tag: "plan_increased_significant"
+    explanation: "招生计划明显增加，录取风险可适度下调。"
+  candidate_rank_far_better_than_strictest:
+    condition: "candidate.rank <= historical.strictest_min_rank * 0.85"
+    adjustment: "-1_level"
+    risk_tag: "rank_far_better"
+    explanation: "考生位次明显优于近年最严录取位次，录取安全性提高。"
+  official_major_line_available:
+    condition: "historical.data_level == 'major_line' and historical.records_count >= 3"
+    adjustment: "confidence +1"
+    risk_tag: "official_major_line_available"
+    explanation: "已有目标专业层面的历史录取数据，判断置信度提高。"
+  all_group_majors_acceptable:
+    condition: "admission_unit.unit_type == '院校专业组' and group.all_majors_acceptable == true"
+    adjustment: "adjustment_risk -1"
+    risk_tag: "all_group_majors_acceptable"
+    explanation: "专业组内专业均可接受，调剂后悔风险下降。"
+
+adjustment_risk_rules:
+  no_adjustment:
+    condition: "admission_unit.has_adjustment == false or admission_unit.unit_type == '专业+院校'"
+    adjustment_level: "T0"
+    explanation: "该招生单元专业确定性较高，基本无专业调剂风险。"
+  all_majors_acceptable:
+    condition: "admission_unit.unit_type == '院校专业组' and group.all_majors_acceptable == true"
+    adjustment_level: "T1"
+    explanation: "专业组内专业整体可接受，调剂风险较低。"
+  some_majors_less_preferred:
+    condition: "group.contains_less_preferred_major == true and not group.contains_absolutely_rejected_major"
+    adjustment_level: "T2"
+    explanation: "专业组内存在非首选但仍可接受专业，调剂风险中等。"
+  group_contains_unwanted_major:
+    condition: "group.contains_rejected_major == true and not group.contains_absolutely_rejected_major"
+    adjustment_level: "T3"
+    explanation: "专业组内存在明显不愿意读的专业，调剂风险较高。"
+  group_contains_absolutely_rejected_major:
+    condition: "group.contains_absolutely_rejected_major == true"
+    adjustment_level: "T4"
+    action: "not_as_safety"
+    explanation: "专业组内存在考生绝对不能接受专业，不得作为保底。"
+  adjustment_scope_unknown:
+    condition: "admission_unit.adjustment_scope is null or admission_unit.adjustment_scope == 'unknown'"
+    adjustment_level: "T3"
+    action: "manual_review_required"
+    explanation: "调剂范围不明，必须人工核对。"
+  mixed_major_group:
+    condition: "group.major_category_span >= 3"
+    adjustment_delta: "+1"
+    explanation: "专业组内专业类别跨度较大，调剂后不确定性上升。"
+  includes_high_fee_major:
+    condition: "group.contains_high_fee_major == true"
+    adjustment_delta: "+1"
+    explanation: "专业组内包含高收费专业，需确认调剂后是否可能进入高收费方向。"
+  includes_campus_difference:
+    condition: "group.contains_multiple_campuses == true"
+    adjustment_delta: "+1"
+    explanation: "专业组内涉及不同校区，需确认调剂后校区是否可接受。"
+
+large_category_risk_rules:
+  large_category_with_clear_division:
+    condition: "admission_unit.is_large_category == true and large_category.division_rule_clear == true"
+    risk_level: "medium"
+    risk_tag: "large_category_division_risk"
+    explanation: "该招生单元为大类招生，分流规则较明确，但目标专业仍需看后续分流结果。"
+  large_category_division_unknown:
+    condition: "admission_unit.is_large_category == true and large_category.division_rule_clear == false"
+    risk_level: "high"
+    risk_tag: "large_category_division_unknown"
+    action: "manual_review_required"
+    explanation: "该大类招生分流规则不明，不能等同于目标专业录取。"
+  large_category_contains_rejected_major:
+    condition: "admission_unit.is_large_category == true and large_category.contains_absolutely_rejected_major == true"
+    risk_level: "high"
+    action: "not_as_safety"
+    explanation: "该大类内包含考生绝对排斥专业，不得作为保底。"
+  popular_major_quota_limited:
+    condition: "large_category.target_major_quota_limited == true"
+    risk_level: "medium_high"
+    explanation: "目标专业分流名额有限，入学后仍存在竞争。"
+  division_by_gpa:
+    condition: "large_category.division_rule contains ['成绩','绩点','排名']"
+    risk_level: "medium_high"
+    explanation: "该大类分流可能按成绩竞争，不能保证进入目标专业。"
+
+source_confidence_rules:
+  full_official_sources:
+    condition: "official_plan and charter and province_rule and historical.records_count >= 3"
+    confidence: "high"
+  missing_major_line:
+    condition: "historical.major_line_missing == true"
+    confidence_delta: "-1"
+  third_party_only:
+    condition: "source.level in ['B2','C'] and no A0 source"
+    confidence: "low"
+    action: "manual_review_required"
+  stale_year_data:
+    condition: "source.year < candidate.year and source.used_as_current_year == true"
+    confidence: "low"
+    action: "manual_review_required"
+
+plan_eligibility_rules:
+  can_be_safety:
+    required:
+      - "admission_risk in ['S5','S4']"
+      - "adjustment_risk in ['T0','T1']"
+      - "official_plan_source exists"
+      - "charter_source exists"
+      - "no hard filter blocking action"
+      - "no absolutely rejected major in group"
+      - "tuition and campus acceptable"
+  cannot_be_safety:
+    conditions:
+      - "adjustment_risk in ['T3','T4']"
+      - "charter_source is null"
+      - "official_plan_source is null"
+      - "group_contains_absolutely_rejected_major == true"
+      - "historical.data_level == 'school_line' and target_major.is_hot == true"
+  can_be_rush:
+    allowed_risks: ["S2", "S3"]
+    forbidden:
+      - "S0"
+      - "official_plan_source is null"
+  can_be_stable:
+    allowed_risks: ["S3", "S4"]
+    requires:
+      - "no S0 hard filter"
+      - "manual review items are disclosed"

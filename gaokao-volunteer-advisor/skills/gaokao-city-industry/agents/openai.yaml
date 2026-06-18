@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao City Industry"
+  short_description: "Matches cities with majors and careers."
+  default_prompt: "Use $gaokao-city-industry to judge city fit for a major or career path."

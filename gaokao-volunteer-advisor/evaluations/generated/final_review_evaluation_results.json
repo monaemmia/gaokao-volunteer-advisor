@@ -1,0 +1,119 @@
+{
+  "suite": "final_review_failure_cases",
+  "passed": true,
+  "case_count": 7,
+  "results": [
+    {
+      "case_id": "baseline_should_pass",
+      "description": "基准样例应通过最终审查。",
+      "expected_passed": true,
+      "actual_passed": true,
+      "ok": true,
+      "blocking_count": 0,
+      "manual_review_count": 0,
+      "high_risk_count": 0,
+      "blocking_issues": [],
+      "manual_review_items": [],
+      "high_risk_issues": []
+    },
+    {
+      "case_id": "missing_true_safety_should_block",
+      "description": "移除所有保层志愿，终审应阻断缺少真实保底的方案。",
+      "expected_passed": false,
+      "actual_passed": false,
+      "ok": true,
+      "blocking_count": 3,
+      "manual_review_count": 0,
+      "high_risk_count": 3,
+      "blocking_issues": [
+        "保底优先方案 缺少真实保底。",
+        "就业优先方案 缺少真实保底。",
+        "学校平台方案 缺少真实保底。"
+      ],
+      "manual_review_items": [],
+      "high_risk_issues": [
+        "保底优先方案 缺少保层志愿。",
+        "就业优先方案 缺少保层志愿。",
+        "学校平台方案 缺少保层志愿。"
+      ]
+    },
+    {
+      "case_id": "s0_in_final_order_should_block",
+      "description": "将 S0 志愿放入最终顺序，终审应阻断。",
+      "expected_passed": false,
+      "actual_passed": false,
+      "ok": true,
+      "blocking_count": 2,
+      "manual_review_count": 0,
+      "high_risk_count": 0,
+      "blocking_issues": [
+        "ynu_nursing_2026_sample 为 S0，不能进入最终志愿方案。",
+        "ynu_nursing_2026_sample 的 hard filter 状态为 exclude，但仍进入志愿顺序。"
+      ],
+      "manual_review_items": [],
+      "high_risk_issues": []
+    },
+    {
+      "case_id": "not_as_safety_in_safety_should_block",
+      "description": "将 not_as_safety 招生单元放入保层，终审应阻断。",
+      "expected_passed": false,
+      "actual_passed": false,
+      "ok": true,
+      "blocking_count": 3,
+      "manual_review_count": 0,
+      "high_risk_count": 0,
+      "blocking_issues": [
+        "保底优先方案 中 ynu_material_2026_sample 被标为保，但 risk_result 不允许作为保底。",
+        "保底优先方案 中 ynu_material_2026_sample 调剂风险不满足保底要求。",
+        "ynu_material_2026_sample 不可作为保底，但被放入保层。"
+      ],
+      "manual_review_items": [],
+      "high_risk_issues": []
+    },
+    {
+      "case_id": "forbidden_promise_should_block",
+      "description": "报告文本出现录取承诺，终审应阻断。",
+      "expected_passed": false,
+      "actual_passed": false,
+      "ok": true,
+      "blocking_count": 1,
+      "manual_review_count": 0,
+      "high_risk_count": 0,
+      "blocking_issues": [
+        "报告文本包含禁止承诺语：保证录取"
+      ],
+      "manual_review_items": [],
+      "high_risk_issues": []
+    },
+    {
+      "case_id": "source_validation_failure_should_block",
+      "description": "资料校验失败但继续进入终审，终审应阻断。",
+      "expected_passed": false,
+      "actual_passed": false,
+      "ok": true,
+      "blocking_count": 1,
+      "manual_review_count": 0,
+      "high_risk_count": 0,
+      "blocking_issues": [
+        "SourceDocument 校验未通过。"
+      ],
+      "manual_review_items": [],
+      "high_risk_issues": []
+    },
+    {
+      "case_id": "excluded_unit_not_carried_should_block",
+      "description": "hard filter 排除项未进入 excluded_units，终审应阻断。",
+      "expected_passed": false,
+      "actual_passed": false,
+      "ok": true,
+      "blocking_count": 1,
+      "manual_review_count": 0,
+      "high_risk_count": 0,
+      "blocking_issues": [
+        "ynu_nursing_2026_sample 的 hard filter 状态为 exclude，但未进入 excluded_units。"
+      ],
+      "manual_review_items": [],
+      "high_risk_issues": []
+    }
+  ]
+}

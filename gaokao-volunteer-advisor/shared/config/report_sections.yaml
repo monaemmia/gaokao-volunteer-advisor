@@ -1,0 +1,13 @@
+version: "2026.1"
+sections:
+  - candidate_summary
+  - province_rule_summary
+  - strategy_judgment
+  - major_directions
+  - city_scope
+  - school_pool
+  - excluded_units
+  - risk_bands
+  - multi_plan_options
+  - key_risk_warnings
+  - final_review_checklist

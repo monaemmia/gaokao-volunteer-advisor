@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao University Profile"
+  short_description: "Profiles university value and risks."
+  default_prompt: "Use $gaokao-university-profile to analyze a university for Gaokao planning."

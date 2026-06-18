@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao Admission Unit"
+  short_description: "Maps choices to real admission units."
+  default_prompt: "Use $gaokao-admission-unit to convert school and major choices into admission units."

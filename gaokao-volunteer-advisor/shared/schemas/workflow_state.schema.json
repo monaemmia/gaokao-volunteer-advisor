@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "workflow_state",
+  "type": "object",
+  "properties": {
+    "workflow_id": {"type": "string"},
+    "year": {"type": "integer"},
+    "province": {"type": "string"},
+    "stage": {"type": "string"},
+    "completed_skills": {"type": "array", "items": {"type": "string"}},
+    "pending_skills": {"type": "array", "items": {"type": "string"}},
+    "blocking_issues": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["stage"]
+}

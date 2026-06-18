@@ -1,0 +1,56 @@
+version: "2026.1"
+strategies:
+  safety_first:
+    label: "稳妥录取型"
+    weights:
+      admission_safety: 0.35
+      adjustment_safety: 0.25
+      major_acceptability: 0.15
+      family_fit: 0.10
+      school_platform: 0.10
+      city_industry_fit: 0.05
+  employment_first:
+    label: "就业优先型"
+    weights:
+      major_exit_fit: 0.30
+      admission_safety: 0.20
+      school_major_strength: 0.15
+      city_industry_fit: 0.15
+      family_fit: 0.10
+      school_platform: 0.10
+  school_platform:
+    label: "学校平台型"
+    weights:
+      school_platform: 0.35
+      school_major_strength: 0.15
+      admission_safety: 0.15
+      family_fit: 0.15
+      major_exit_fit: 0.10
+      city_industry_fit: 0.10
+  major_first:
+    label: "专业优先型"
+    weights:
+      major_exit_fit: 0.35
+      school_major_strength: 0.20
+      adjustment_safety: 0.15
+      admission_safety: 0.15
+      city_industry_fit: 0.10
+      school_platform: 0.05
+  city_first:
+    label: "城市优先型"
+    weights:
+      city_industry_fit: 0.35
+      employment_resource: 0.20
+      regional_fit: 0.15
+      major_exit_fit: 0.15
+      admission_safety: 0.10
+      school_platform: 0.05
+  public_sector:
+    label: "考公考编型"
+    weights:
+      public_sector_fit: 0.25
+      major_exit_fit: 0.25
+      admission_safety: 0.20
+      regional_fit: 0.15
+      school_platform: 0.10
+      city_industry_fit: 0.05

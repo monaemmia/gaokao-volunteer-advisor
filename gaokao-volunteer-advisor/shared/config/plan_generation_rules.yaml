@@ -1,0 +1,14 @@
+version: "2026.1"
+required_plans: ["safety_first", "employment_first", "school_platform"]
+optional_plans: ["major_first", "city_first", "postgraduate", "public_sector", "industry_path"]
+constraints:
+  - "每套方案必须有冲、稳、保梯度。"
+  - "每套方案必须至少有一个真实保底。"
+  - "专业组内含绝对排斥专业的志愿不得作为保底。"
+  - "缺少官方招生计划的志愿不得进入最终顺序。"
+  - "缺少招生章程的志愿不得标记为稳妥或保底。"
+  - "每个志愿必须有风险说明和人工复核事项。"
+ratios:
+  balanced: {rush: 0.20, stable: 0.50, safety: 0.30}
+  aggressive: {rush: 0.35, stable: 0.45, safety: 0.20}
+  conservative: {rush: 0.10, stable: 0.50, safety: 0.40}

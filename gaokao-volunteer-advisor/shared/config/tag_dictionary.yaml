@@ -1,0 +1,312 @@
+version: "2026.1"
+description: "高考志愿填报辅助决策系统统一标签字典。标签用于统一专业出口库、学校画像库、城市产业库、风险校验库和考生画像之间的语言。"
+
+tag_schema:
+  tag_id: "唯一标签 ID，英文小写加下划线"
+  label: "中文展示名"
+  group: "major_tags | university_tags | city_tags | risk_tags | candidate_tags"
+  category: "二级分类"
+  applies_to: "适用对象"
+  meaning: "标签含义"
+  scoring_effect: "对评分或风险的影响"
+  explanation_template: "报告中可复用的解释话术"
+  examples: []
+  conflicts_with: []
+  related_tags: []
+
+tag_groups:
+  major_tags:
+    description: "描述专业学习要求、就业出口、路径适配、依赖关系和专业风险。"
+  university_tags:
+    description: "描述学校层级、行业背景、区域认可度、专业实力、就业画像和隐性风险。"
+  city_tags:
+    description: "描述城市产业、就业资源、成本压力、区域路径和考生适配。"
+  risk_tags:
+    description: "描述招生、录取、调剂、资格、数据来源和个案匹配风险。"
+  candidate_tags:
+    description: "描述考生家庭、能力、目标、地域、专业偏好和风险承受能力。"
+
+major_tags:
+  ability_requirement:
+    math_high:
+      label: "数学要求高"
+      meaning: "该专业对数学、逻辑推导、建模或抽象能力要求较高。"
+      scoring_effect: {math_strong: 2, math_weak: -3}
+      examples: ["计算机类", "人工智能", "统计学", "金融工程", "电子信息类", "自动化类"]
+      explanation_template: "该专业对数学和逻辑能力要求较高，若考生数学基础较弱，后续学习压力可能较大。"
+    physics_high:
+      label: "物理要求高"
+      meaning: "该专业涉及电路、力学、电磁、机械、工程系统等物理基础。"
+      scoring_effect: {physics_strong: 2, physics_weak: -3}
+      examples: ["电气类", "电子信息类", "机械类", "土木类", "能源动力类", "航空航天类"]
+    chemistry_high:
+      label: "化学要求高"
+      meaning: "该专业涉及化学实验、物质结构、反应过程、材料或药物。"
+      scoring_effect: {chemistry_strong: 2, rejects_lab: -3}
+      examples: ["化学", "化工", "材料", "药学", "食品科学", "环境工程"]
+    biology_high:
+      label: "生物要求高"
+      meaning: "该专业涉及生命科学、医学、农业、动物、植物或生物实验。"
+      scoring_effect: {biology_strong: 2, rejects_biology: -2}
+      examples: ["医学类", "生物科学类", "农学类", "动物医学", "药学类"]
+    programming_high:
+      label: "编程要求高"
+      meaning: "该专业需要较强编程、算法、软件开发或数据处理能力。"
+      scoring_effect: {accepts_programming: 2, rejects_programming: -4}
+      examples: ["计算机科学与技术", "软件工程", "人工智能", "数据科学与大数据技术", "信息安全"]
+    expression_high:
+      label: "文字表达要求高"
+      meaning: "该专业对写作、阅读、论证、表达和沟通能力要求较高。"
+      scoring_effect: {expression_strong: 2, expression_weak: -2}
+      examples: ["法学", "汉语言文学", "新闻传播", "行政管理", "教育学"]
+    communication_high:
+      label: "人际沟通要求高"
+      meaning: "未来职业高度依赖沟通、协调、服务或面对人群。"
+      scoring_effect: {likes_people_work: 2, rejects_people_work: -3}
+      examples: ["教育学", "临床医学", "护理学", "市场营销", "法学实务", "新闻传播"]
+    stress_high:
+      label: "抗压要求高"
+      meaning: "学习或职业竞争强度较高，需要长期考试、项目、临床、实习或高强度工作。"
+      scoring_effect: {stress_strong: 1, stress_weak: -3}
+      examples: ["临床医学", "计算机类", "法学", "金融类", "新闻传播"]
+
+  employment_exit:
+    enterprise_tech:
+      label: "企业技术岗"
+      meaning: "主要出口为企业研发、工程、开发、测试、运维、技术支持等岗位。"
+      scoring_effect: {technical_employment_goal: 3}
+      examples: ["计算机类", "电子信息类", "机械类", "自动化类", "电气类"]
+    internet_tech:
+      label: "互联网技术岗"
+      meaning: "主要出口包括软件开发、算法、数据、测试开发、信息安全、平台技术等。"
+      scoring_effect: {internet_goal: 3, computer_city_strong: 2}
+    manufacturing_tech:
+      label: "制造业技术岗"
+      meaning: "主要出口为装备制造、汽车、新能源、机械、电气、自动化、工艺、质量等岗位。"
+      scoring_effect: {manufacturing_goal: 3, rejects_factory: -3}
+    public_sector:
+      label: "公务员/事业单位岗"
+      meaning: "与公务员、事业单位部分岗位存在较多匹配机会。"
+      scoring_effect: {public_sector_goal: 3}
+      examples: ["法学", "汉语言文学", "会计学", "财政学", "税收学", "计算机类", "统计学"]
+    teacher:
+      label: "教师岗"
+      meaning: "与中小学、幼儿园或教育机构教师路径相关。"
+      scoring_effect: {teacher_goal: 3}
+      examples: ["汉语言文学师范", "数学与应用数学师范", "英语师范", "小学教育", "学前教育"]
+    hospital_clinical:
+      label: "医院临床岗"
+      meaning: "对应医生临床路径，通常涉及执业资格、规培和长期培养。"
+      scoring_effect: {doctor_goal: 4, rejects_hospital: -5}
+      examples: ["临床医学", "口腔医学", "麻醉学", "医学影像学"]
+    hospital_tech:
+      label: "医院医技岗"
+      meaning: "偏检验、影像技术、康复、眼视光、卫生检验等医技岗位。"
+      scoring_effect: {medical_tech_goal: 3}
+      examples: ["医学检验技术", "医学影像技术", "康复治疗学"]
+    state_owned_enterprise:
+      label: "国企央企岗"
+      meaning: "与国企央企、地方国企、行业系统单位有较多对应岗位。"
+      scoring_effect: {soe_goal: 3}
+      examples: ["电气", "机械", "自动化", "土木", "水利", "交通", "能源动力", "会计"]
+    power_grid:
+      label: "电网能源岗"
+      meaning: "与电网、发电集团、电力设计院、新能源企业等能源系统相关。"
+      scoring_effect: {power_grid_goal: 4}
+      examples: ["电气工程及其自动化", "能源与动力工程", "自动化", "通信工程", "计算机类"]
+
+  education_dependency:
+    undergraduate_employment_strong:
+      label: "本科就业强"
+      meaning: "本科毕业后相对容易形成对口就业路径。"
+      scoring_effect: {must_undergraduate_employment: 3}
+    undergraduate_employment_weak:
+      label: "本科就业弱"
+      meaning: "本科阶段就业出口较窄或竞争力不足，通常需要继续深造提升。"
+      scoring_effect: {must_undergraduate_employment: -4, can_support_postgraduate: 1}
+    postgraduate_dependency_high:
+      label: "强读研依赖"
+      meaning: "通常需要读研甚至读博才能获得较好发展空间。"
+      scoring_effect: {can_support_postgraduate: 2, unwilling_postgraduate: -4}
+      examples: ["生物科学", "基础数学", "物理学", "部分材料类", "环境科学", "心理学"]
+    postgraduate_value_high:
+      label: "读研收益高"
+      meaning: "读研后平台、岗位质量或专业竞争力提升明显。"
+      scoring_effect: {postgraduate_goal: 3}
+    license_dependent:
+      label: "执业资格依赖型"
+      meaning: "职业发展高度依赖执业资格考试或准入资格。"
+      scoring_effect: {accepts_exam_path: 2, rejects_long_exam_path: -3}
+      examples: ["临床医学", "口腔医学", "法学", "教师类专业"]
+
+  dependency:
+    school_dependency_high:
+      label: "强学校依赖"
+      meaning: "就业、升学或社会认可明显受学校层级影响。"
+      scoring_effect: {strong_platform: 3, weak_platform: -3}
+      examples: ["金融学", "法学", "新闻传播", "经济学", "部分管理类"]
+    city_dependency_high:
+      label: "强城市依赖"
+      meaning: "就业质量高度依赖城市产业、实习资源和校招机会。"
+      scoring_effect: {city_industry_matched: 3, city_industry_weak: -3}
+    ordinary_family_friendly:
+      label: "普通家庭友好"
+      meaning: "投入产出相对清晰，对家庭资源依赖不强。"
+      scoring_effect: {ordinary_family: 3}
+    ordinary_family_caution:
+      label: "普通家庭慎选"
+      meaning: "可能存在强读研、强资源、强学校或强城市依赖。"
+      scoring_effect: {ordinary_family: -3}
+    long_investment:
+      label: "长期投入型"
+      meaning: "培养周期长，通常需要读研、规培、资格考试或长期积累。"
+      scoring_effect: {can_support_postgraduate: 2, must_early_employment: -3}
+
+  major_risk:
+    hot_name_weak_training:
+      label: "名称热门但培养差异大"
+      meaning: "专业名热门，但不同学校培养条件、师资和出口差异明显。"
+    adjustment_regret_high:
+      label: "调剂后悔风险高"
+      meaning: "若被调剂进入该专业，考生后悔风险高。"
+    similar_major_confusion:
+      label: "专业名称相似风险"
+      meaning: "名称相近但培养内容和职业路径不同。"
+    ordinary_university_caution:
+      label: "普通院校慎选"
+      meaning: "普通院校该专业平台或就业壁垒不足，需要谨慎。"
+
+university_tags:
+  level:
+    top_platform: {label: "顶尖平台", scoring_effect: {school_platform_strategy: 5, postgraduate_goal: 3}}
+    project_985: {label: "985平台", scoring_effect: {school_platform_strategy: 4}}
+    project_211: {label: "211平台", scoring_effect: {school_platform_strategy: 3}}
+    double_first_class: {label: "双一流相关", scoring_effect: {target_discipline_matched: 3}}
+    provincial_strong: {label: "省属强校", scoring_effect: {home_province_goal: 3}}
+    ordinary_public: {label: "普通公办本科", scoring_effect: {base: 0}}
+    private_undergraduate: {label: "民办本科", scoring_effect: {budget_limited: -4, keep_undergraduate_degree_goal: 1}}
+
+  industry_background:
+    power_industry: {label: "电力行业背景", scoring_effect: {electrical_major: 4, power_grid_goal: 4}}
+    post_telecom: {label: "邮电通信背景", scoring_effect: {electronic_or_computer_major: 3}}
+    finance_background: {label: "财经背景", scoring_effect: {finance_accounting_major: 3}}
+    law_politics_background: {label: "政法背景", scoring_effect: {law_major: 3}}
+    normal_university_background: {label: "师范背景", scoring_effect: {teacher_goal: 3}}
+    medical_background: {label: "医学背景", scoring_effect: {medical_goal: 3}}
+    railway_transport: {label: "交通铁道背景", scoring_effect: {transportation_or_civil_major: 3}}
+
+  regional_value:
+    national_mobility: {label: "全国流动友好", scoring_effect: {national_mobility_goal: 3}}
+    home_province_strong: {label: "本省就业强", scoring_effect: {home_province_goal: 3}}
+    regional_stronger_than_national: {label: "区域性强于全国性", scoring_effect: {local_region_goal: 2, national_mobility_goal: -1}}
+    local_teacher_friendly: {label: "本省教师系统友好", scoring_effect: {teacher_goal: 3}}
+    local_medical_friendly: {label: "本省医院系统友好", scoring_effect: {medical_goal: 3}}
+
+  major_strength:
+    major_stronger_than_school_name: {label: "专业强于校名", scoring_effect: {major_or_employment_strategy: 3}}
+    school_name_stronger_than_major: {label: "校名强于专业", scoring_effect: {school_platform_strategy: 1, employment_strategy: -2}}
+    national_first_class_major: {label: "国家级一流本科专业", scoring_effect: {major_matched: 3}}
+    doctoral_support: {label: "博士点支撑", scoring_effect: {postgraduate_goal: 3}}
+    new_major_caution: {label: "新设专业需谨慎", scoring_effect: {risk: 2}}
+
+  risk:
+    campus_risk: {label: "校区风险"}
+    high_fee_risk: {label: "高收费风险"}
+    transfer_policy_strict: {label: "转专业政策严格"}
+    adjustment_scope_risk: {label: "调剂范围风险"}
+    employment_quality_unclear: {label: "就业质量需谨慎"}
+
+city_tags:
+  industry_strength:
+    computer_industry_strong: {label: "计算机产业强", scoring_effect: {computer_major: 4}}
+    electronic_information_strong: {label: "电子信息产业强", scoring_effect: {electronic_information_major: 4}}
+    manufacturing_strong: {label: "制造业强", scoring_effect: {mechanical_automation_major: 4}}
+    finance_resource_strong: {label: "金融资源强", scoring_effect: {finance_accounting_major: 3}}
+    medical_resource_strong: {label: "医疗资源强", scoring_effect: {medical_major: 3}}
+    education_resource_strong: {label: "教育资源强", scoring_effect: {teacher_goal: 3}}
+    energy_power_strong: {label: "电力能源强", scoring_effect: {electrical_energy_major: 3}}
+
+  cost:
+    high_cost: {label: "生活成本高", scoring_effect: {budget_limited: -3}}
+    medium_cost: {label: "生活成本中", scoring_effect: {base: 0}}
+    low_cost: {label: "生活成本低", scoring_effect: {budget_limited: 2}}
+    high_opportunity_high_cost: {label: "高机会高成本", scoring_effect: {stress_strong: 1, budget_limited: -2}}
+
+  regional_path:
+    home_province_employment: {label: "本省就业强", scoring_effect: {home_province_goal: 3}}
+    suitable_for_retention: {label: "适合留城", scoring_effect: {stay_in_city_goal: 2}}
+    suitable_for_return_home: {label: "适合回流", scoring_effect: {return_home_goal: 2}}
+    regional_center: {label: "区域中心城市", scoring_effect: {regional_employment_goal: 2}}
+
+risk_tags:
+  hard_constraint:
+    subject_not_match: {label: "选科不符", severity: "fatal", risk_level: "S0", action: "exclude"}
+    physical_exam_not_match: {label: "体检受限", severity: "fatal_or_review", risk_level: "S0/S1", action: "exclude_or_manual_review"}
+    single_subject_not_match: {label: "单科成绩不符", severity: "fatal", risk_level: "S0", action: "exclude"}
+    foreign_language_not_match: {label: "外语语种不符", severity: "fatal", risk_level: "S0", action: "exclude"}
+    qualification_not_match: {label: "专项资格不符", severity: "fatal", risk_level: "S0", action: "exclude"}
+
+  adjustment:
+    group_contains_rejected_major: {label: "专业组内含绝对排斥专业", severity: "high", adjustment_risk: "T4", action: "not_as_safety"}
+    adjustment_scope_unknown: {label: "调剂范围不明", severity: "medium_high", adjustment_risk: "T3", action: "manual_review"}
+    refuses_adjustment: {label: "不服从调剂退档风险", severity: "high", action: "raise_risk"}
+    mixed_major_group: {label: "专业组跨度大", severity: "medium", adjustment_risk: "T2/T3"}
+    high_fee_in_group: {label: "专业组内含高收费专业", severity: "medium_high"}
+    multi_campus_group: {label: "专业组涉及不同校区", severity: "medium_high"}
+
+  historical_data:
+    plan_decreased: {label: "招生计划减少", severity: "medium_high", action: "raise_admission_risk"}
+    plan_increased: {label: "招生计划增加", severity: "low", action: "may_lower_admission_risk"}
+    group_structure_changed: {label: "专业组结构变化", severity: "medium_high", action: "raise_admission_risk"}
+    only_school_line: {label: "只有学校投档线", severity: "medium", action: "lower_confidence"}
+    no_major_line: {label: "缺少专业录取线", severity: "medium", action: "raise_if_hot_major"}
+    no_historical_data: {label: "无历史录取数据", severity: "medium_high", action: "low_confidence"}
+    historical_volatility_high: {label: "历史位次波动大", severity: "medium_high", action: "raise_admission_risk"}
+
+  source_quality:
+    official_plan_missing: {label: "缺少官方招生计划", severity: "fatal_for_final_plan", action: "not_final_plan"}
+    charter_missing: {label: "缺少招生章程", severity: "high", action: "not_low_risk"}
+    only_third_party_data: {label: "仅有第三方数据", severity: "high", action: "manual_review"}
+    source_conflict: {label: "不同来源冲突", severity: "high", action: "manual_review"}
+    stale_year_data: {label: "旧年数据风险", severity: "high", action: "manual_review"}
+
+  major_understanding:
+    medical_major_confusion: {label: "医学类误报风险", severity: "high"}
+    teacher_training_confusion: {label: "师范/非师范混淆风险", severity: "medium_high"}
+    large_category_division_risk: {label: "大类招生分流风险", severity: "medium_high"}
+    hot_major_name_risk: {label: "热门专业名称风险", severity: "medium"}
+
+candidate_tags:
+  family:
+    ordinary_family_employment_first: {label: "普通家庭就业优先型"}
+    can_support_postgraduate: {label: "家庭可支持读研"}
+    budget_limited: {label: "预算有限"}
+    can_accept_sino_foreign: {label: "可接受中外合作"}
+    rejects_private_college: {label: "不接受民办本科"}
+
+  career_goal:
+    public_sector_goal: {label: "考公考编目标"}
+    technology_employment_goal: {label: "技术就业目标"}
+    power_grid_goal: {label: "电网目标"}
+    teacher_goal: {label: "教师目标"}
+    medical_goal: {label: "医学目标"}
+    internet_goal: {label: "互联网目标"}
+    manufacturing_goal: {label: "制造业目标"}
+    postgraduate_goal: {label: "考研提升目标"}
+
+  risk_style:
+    conservative_risk_style: {label: "保守风险偏好"}
+    balanced_risk_style: {label: "均衡风险偏好"}
+    aggressive_risk_style: {label: "激进风险偏好"}
+    cannot_accept_adjustment: {label: "不能接受调剂"}
+    major_obsession: {label: "专业执念强"}
+
+  ability:
+    math_strong: {label: "数学强"}
+    math_weak: {label: "数学弱"}
+    physics_strong: {label: "物理强"}
+    expression_strong: {label: "表达强"}
+    stress_tolerance_weak: {label: "抗压弱"}
+    rejects_programming: {label: "排斥编程"}
+    rejects_hospital: {label: "排斥医院环境"}
+    rejects_factory: {label: "排斥工厂/现场环境"}

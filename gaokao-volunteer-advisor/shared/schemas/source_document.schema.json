@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gaokao-volunteer-advisor.local/schemas/source_document.schema.json",
+  "title": "SourceDocument",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^src_[a-z0-9_\\-]+$"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "ministry_policy",
+        "province_policy",
+        "admission_plan",
+        "admission_charter",
+        "score_distribution",
+        "filing_line",
+        "major_admission_line",
+        "university_profile",
+        "employment_report",
+        "major_catalog",
+        "training_plan",
+        "discipline_eval",
+        "city_stats",
+        "industry_plan",
+        "recruitment_catalog",
+        "third_party_platform",
+        "forum_social",
+        "other"
+      ]
+    },
+    "source_title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "publisher_level": {
+      "type": "string",
+      "enum": ["national", "provincial", "university", "municipal", "institution", "third_party", "unknown"]
+    },
+    "publish_date": {
+      "type": "string",
+      "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+    },
+    "crawl_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 2000,
+      "maximum": 2100
+    },
+    "valid_years": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 2000,
+        "maximum": 2100
+      },
+      "uniqueItems": true
+    },
+    "province": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string"
+    },
+    "university_code": {
+      "type": "string"
+    },
+    "university_name": {
+      "type": "string"
+    },
+    "major_code": {
+      "type": "string"
+    },
+    "major_name": {
+      "type": "string"
+    },
+    "batch": {
+      "type": "string"
+    },
+    "subject_category": {
+      "type": "string"
+    },
+    "authority_level": {
+      "type": "string",
+      "enum": ["A0", "A1", "B1", "B2", "C"]
+    },
+    "allowed_uses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "hard_constraints",
+          "final_plan",
+          "low_risk",
+          "major_exit",
+          "university_profile",
+          "city_industry",
+          "career_path",
+          "candidate_explanation",
+          "collection_lead"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "forbidden_uses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "source_status": {
+      "type": "string",
+      "enum": ["current", "verified_historical", "stale", "conflicted", "unverified", "archived"]
+    },
+    "checksum": {
+      "type": "string"
+    },
+    "raw_file_path": {
+      "type": "string"
+    },
+    "parsed_text_path": {
+      "type": "string"
+    },
+    "chunk_index_path": {
+      "type": "string"
+    },
+    "extracted_tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "table_id": {
+            "type": "string"
+          },
+          "table_type": {
+            "type": "string",
+            "enum": ["admission_plan", "score_distribution", "filing_line", "major_line", "employment", "other"]
+          },
+          "file_path": {
+            "type": "string"
+          },
+          "row_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verification_status": {
+            "type": "string",
+            "enum": ["verified", "needs_review", "rejected"]
+          }
+        },
+        "required": ["table_id", "table_type", "file_path"]
+      }
+    },
+    "confidence_level": {
+      "type": "string",
+      "enum": ["high", "medium", "low", "unknown"]
+    },
+    "verification_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conflict_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "related_source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "citation_text": {
+      "type": "string",
+      "maxLength": 300
+    }
+  },
+  "required": ["source_id", "source_type", "source_title", "authority_level", "source_status"]
+}

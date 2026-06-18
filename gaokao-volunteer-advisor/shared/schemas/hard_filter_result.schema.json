@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hard_filter_result",
+  "type": "object",
+  "properties": {
+    "unit_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["pass", "exclude", "not_final_plan", "not_as_safety", "manual_review_required"]},
+    "failed_reasons": {"type": "array", "items": {"type": "string"}},
+    "review_required": {"type": "array", "items": {"type": "string"}},
+    "matched_rules": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["unit_id", "status"]
+}

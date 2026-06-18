@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao Source Governance"
+  short_description: "Grades sources and manages evidence records."
+  default_prompt: "Use $gaokao-source-governance to verify sources for a Gaokao admission decision."

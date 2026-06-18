@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao Fit Scorer"
+  short_description: "Scores multidimensional candidate fit."
+  default_prompt: "Use $gaokao-fit-scorer to compare candidate fit across Gaokao options."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao Major Exit"
+  short_description: "Analyzes major outcomes and fit."
+  default_prompt: "Use $gaokao-major-exit to analyze whether a major fits a candidate goal."

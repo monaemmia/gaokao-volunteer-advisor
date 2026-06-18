@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao Hard Filter"
+  short_description: "Applies hard eligibility exclusions."
+  default_prompt: "Use $gaokao-hard-filter to filter invalid Gaokao admission units."

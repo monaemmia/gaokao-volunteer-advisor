@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "final_review_result",
+  "type": "object",
+  "properties": {
+    "passed": {"type": "boolean"},
+    "blocking_issues": {"type": "array", "items": {"type": "string"}},
+    "high_risk_issues": {"type": "array", "items": {"type": "string"}},
+    "data_gaps": {"type": "array", "items": {"type": "string"}},
+    "manual_review_items": {"type": "array", "items": {"type": "string"}},
+    "revision_suggestions": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["passed"]
+}

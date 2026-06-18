@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao Master Controller"
+  short_description: "Orchestrates complete Gaokao volunteer workflows."
+  default_prompt: "Use $gaokao-master-controller to run a complete Gaokao volunteer planning workflow."

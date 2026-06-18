@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao Career Path"
+  short_description: "Maps career goals to majors and schools."
+  default_prompt: "Use $gaokao-career-path to work backward from a career goal to major choices."

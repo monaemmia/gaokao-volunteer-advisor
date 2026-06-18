@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao Annual Data Builder"
+  short_description: "Builds yearly admission data resources."
+  default_prompt: "Use $gaokao-annual-data-builder to organize annual Gaokao admission data."

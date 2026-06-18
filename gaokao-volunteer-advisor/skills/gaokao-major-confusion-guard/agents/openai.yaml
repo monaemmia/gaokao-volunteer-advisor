@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao Major Confusion Guard"
+  short_description: "Prevents similar-major misinterpretation."
+  default_prompt: "Use $gaokao-major-confusion-guard to distinguish similar Gaokao majors."

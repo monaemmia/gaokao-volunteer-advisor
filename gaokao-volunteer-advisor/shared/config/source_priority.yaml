@@ -1,0 +1,222 @@
+version: "0.2.0"
+purpose: "Define source authority, allowed uses, conflict handling, and storage requirements for Gaokao volunteer planning skills."
+
+authority_levels:
+  A0:
+    label: "national authoritative policy"
+    examples:
+      - "Ministry of Education policy documents"
+      - "Sunshine Gaokao official catalog pages"
+      - "National standard major catalog"
+    allowed_for:
+      - "national policy constraints"
+      - "major catalog normalization"
+      - "discipline/category naming"
+    forbidden_for:
+      - "province-specific batch count unless explicitly stated"
+      - "current-year local admission plan if a provincial source exists"
+    validation_required:
+      - "publisher must be official"
+      - "publication date must be recorded"
+      - "source URL or local raw file path must be retained"
+  A1:
+    label: "provincial or university official current-year source"
+    examples:
+      - "provincial education examination authority policy"
+      - "provincial admission plan book or official database"
+      - "university current-year admission charter"
+      - "university official major plan page"
+    allowed_for:
+      - "hard constraints"
+      - "final volunteer plan"
+      - "province adapter"
+      - "admission unit construction"
+      - "withdrawal and adjustment rules"
+    forbidden_for:
+      - "unsupported career outcome claims"
+    validation_required:
+      - "year must match the candidate planning year unless explicitly historical"
+      - "province, batch, subject category, and plan unit must be captured when applicable"
+      - "conflicts with same-year A1 sources require manual review"
+  B1:
+    label: "official historical admission and score data"
+    examples:
+      - "provincial filing lines"
+      - "university official historical major admission lines"
+      - "official score distribution tables"
+    allowed_for:
+      - "risk ranking"
+      - "low-risk band estimation"
+      - "historical trend comparison"
+    forbidden_for:
+      - "current-year hard constraints"
+      - "claiming guaranteed admission"
+    validation_required:
+      - "data year must be explicit"
+      - "source must distinguish filing line, admission line, and major line"
+      - "rank/position fields must be preserved when available"
+  B2:
+    label: "official descriptive material and validated structured references"
+    examples:
+      - "university official undergraduate education pages"
+      - "official employment quality reports"
+      - "official city statistics"
+      - "government industry plans"
+      - "recognized discipline evaluation or professional certification references"
+    allowed_for:
+      - "university profiling"
+      - "major exit analysis"
+      - "city and industry analysis"
+      - "career path explanation"
+    forbidden_for:
+      - "hard admission constraints"
+      - "replacing current-year A1 admission plan"
+    validation_required:
+      - "publisher and year must be retained"
+      - "qualitative claims must be linked to citation text"
+  C:
+    label: "third-party or non-authoritative auxiliary material"
+    examples:
+      - "commercial volunteer planning platform pages"
+      - "media summaries"
+      - "forum or social media discussions"
+      - "unverified scraped tables"
+    allowed_for:
+      - "lead generation for further verification"
+      - "candidate-facing caveats only after official confirmation"
+    forbidden_for:
+      - "hard constraints"
+      - "final plan inclusion"
+      - "risk conclusion without official corroboration"
+      - "major suitability conclusion without official or structured support"
+    validation_required:
+      - "must be marked unverified unless corroborated by A0/A1/B1/B2"
+      - "cannot be the sole source for a recommendation"
+
+source_types:
+  ministry_policy:
+    default_authority: "A0"
+    required_fields: ["source_title", "publisher", "publish_date", "source_url"]
+  province_policy:
+    default_authority: "A1"
+    required_fields: ["province", "year", "source_title", "publisher", "publish_date"]
+  admission_plan:
+    default_authority: "A1"
+    required_fields: ["province", "year", "batch", "subject_category"]
+  admission_charter:
+    default_authority: "A1"
+    required_fields: ["university_name", "year", "publisher", "publish_date"]
+  score_distribution:
+    default_authority: "B1"
+    required_fields: ["province", "year", "subject_category"]
+  filing_line:
+    default_authority: "B1"
+    required_fields: ["province", "year", "batch", "subject_category"]
+  major_admission_line:
+    default_authority: "B1"
+    required_fields: ["province", "year", "university_name", "major_name"]
+  university_profile:
+    default_authority: "B2"
+    required_fields: ["university_name", "publisher"]
+  employment_report:
+    default_authority: "B2"
+    required_fields: ["university_name", "year", "publisher"]
+  major_catalog:
+    default_authority: "A0"
+    required_fields: ["year", "publisher"]
+  training_plan:
+    default_authority: "B2"
+    required_fields: ["university_name", "major_name", "publisher"]
+  discipline_eval:
+    default_authority: "B2"
+    required_fields: ["publisher", "year"]
+  city_stats:
+    default_authority: "B2"
+    required_fields: ["city", "year", "publisher"]
+  industry_plan:
+    default_authority: "B2"
+    required_fields: ["region", "year", "publisher"]
+  recruitment_catalog:
+    default_authority: "B2"
+    required_fields: ["publisher", "year"]
+  third_party_platform:
+    default_authority: "C"
+    required_fields: ["source_title", "source_url"]
+  forum_social:
+    default_authority: "C"
+    required_fields: ["source_title", "source_url"]
+
+usage_matrix:
+  hard_constraints:
+    accepted_authority: ["A0", "A1"]
+    required_status: ["current"]
+    notes: "Final hard filters must use current official sources only."
+  final_plan:
+    accepted_authority: ["A1", "B1", "B2"]
+    required_status: ["current", "verified_historical"]
+    notes: "A1 controls availability; B1 supports risk; B2 supports explanation."
+  low_risk:
+    accepted_authority: ["B1"]
+    required_status: ["verified_historical"]
+    notes: "Risk bands must preserve year, score/rank basis, and admission unit grain."
+  major_exit:
+    accepted_authority: ["A0", "B2"]
+    required_status: ["current", "verified_historical"]
+    notes: "Major exit analysis may use catalog, curriculum, certifications, and employment reports."
+  university_profile:
+    accepted_authority: ["A1", "B2"]
+    required_status: ["current", "verified_historical"]
+    notes: "Do not infer quality from marketing language without structured support."
+  city_industry:
+    accepted_authority: ["B2"]
+    required_status: ["current", "verified_historical"]
+    notes: "City and industry claims require government statistics or official plans."
+  career_path:
+    accepted_authority: ["A0", "B2"]
+    required_status: ["current", "verified_historical"]
+    notes: "Career path claims must distinguish eligibility, typical route, and uncertainty."
+
+conflict_rules:
+  precedence:
+    - "A1 current-year province or university source overrides B1/B2/C for admission availability."
+    - "A0 overrides lower-level sources for national catalog and policy definitions."
+    - "For province-specific execution, A1 provincial authority overrides A0 general guidance when the A0 document leaves local implementation open."
+  same_level_conflict:
+    action: "manual_review"
+    required_output:
+      - "conflict_sources"
+      - "conflict_summary"
+      - "blocked_downstream_uses"
+  stale_current_year_rule:
+    action: "block_final_plan_use"
+    notes: "If a source should be current-year but only historical data is available, the source may support risk context but not final availability."
+  third_party_rule:
+    action: "require_official_corroboration"
+    notes: "C-level sources can only create collection leads; they cannot directly support conclusions."
+
+storage_rules:
+  source_id:
+    required: true
+    format: "src_{source_type}_{province_or_scope}_{year}_{slug}"
+  raw_file_path:
+    required_when_available: true
+    notes: "Keep original PDF, HTML, image, workbook, or downloaded text."
+  parsed_text_path:
+    required_when_parsed: true
+    notes: "Parsed text must not replace raw file retention."
+  checksum:
+    required_for_local_files: true
+    algorithm: "sha256"
+  extracted_tables:
+    required_when_used_for_structured_decision: true
+    notes: "Tables used by admission units, risk ranking, or filters must be stored separately."
+  citation_text:
+    required_for_candidate_facing_claims: true
+    max_length: 300
+  audit_log:
+    required_events:
+      - "source_collected"
+      - "source_parsed"
+      - "source_verified"
+      - "source_conflict_found"
+      - "source_archived"

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "career_path",
+  "type": "object",
+  "properties": {
+    "career_goal": {"type": "string"},
+    "matched_majors": {"type": "array", "items": {"type": "string"}},
+    "matched_university_types": {"type": "array", "items": {"type": "string"}},
+    "matched_city_types": {"type": "array", "items": {"type": "string"}},
+    "annual_catalog_review_required": {"type": "boolean"},
+    "risk_notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["career_goal"]
+}

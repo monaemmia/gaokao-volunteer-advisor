@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "candidate_profile",
+  "description": "考生画像。正式方案至少需要 year、province、subject_category、score、rank、target_batch。",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "candidate_id": {"type": "string"},
+    "year": {"type": "integer", "minimum": 2020},
+    "province": {"type": "string", "minLength": 1},
+    "exam_model": {
+      "type": "string",
+      "enum": ["传统文理", "3+1+2", "3+3", "综合改革", "待核对"]
+    },
+    "subject_category": {
+      "type": "string",
+      "description": "物理类、历史类、理科、文科、综合改革等。"
+    },
+    "selected_subjects": {
+      "type": "array",
+      "items": {"type": "string"},
+      "uniqueItems": true
+    },
+    "score": {"type": ["number", "null"], "minimum": 0},
+    "rank": {"type": ["integer", "null"], "minimum": 1},
+    "target_batch": {"type": "string"},
+    "batch_lines": {
+      "type": "object",
+      "properties": {
+        "special_control_line": {"type": ["number", "null"]},
+        "undergraduate_line": {"type": ["number", "null"]},
+        "vocational_line": {"type": ["number", "null"]}
+      }
+    },
+    "single_subject_scores": {
+      "type": "object",
+      "properties": {
+        "chinese": {"type": ["number", "null"]},
+        "math": {"type": ["number", "null"]},
+        "foreign_language": {"type": ["number", "null"]},
+        "physics": {"type": ["number", "null"]},
+        "chemistry": {"type": ["number", "null"]},
+        "biology": {"type": ["number", "null"]},
+        "history": {"type": ["number", "null"]},
+        "politics": {"type": ["number", "null"]},
+        "geography": {"type": ["number", "null"]}
+      }
+    },
+    "foreign_language_type": {"type": "string"},
+    "oral_test_status": {"type": "string", "enum": ["passed", "failed", "unknown", "not_applicable", ""]},
+    "physical_exam_limits": {"type": "array", "items": {"type": "string"}},
+    "can_accept_adjustment": {"type": ["boolean", "null"]},
+    "budget_per_year": {"type": ["number", "null"], "minimum": 0},
+    "budget_type": {"type": "string", "enum": ["hard", "soft", "unknown", ""]},
+    "preferred_regions": {"type": "array", "items": {"type": "string"}},
+    "rejected_regions": {"type": "array", "items": {"type": "string"}},
+    "preferred_cities": {"type": "array", "items": {"type": "string"}},
+    "rejected_cities": {"type": "array", "items": {"type": "string"}},
+    "rejected_campuses": {"type": "array", "items": {"type": "string"}},
+    "preferred_majors": {"type": "array", "items": {"type": "string"}},
+    "acceptable_majors": {"type": "array", "items": {"type": "string"}},
+    "rejected_majors": {"type": "array", "items": {"type": "string"}},
+    "absolutely_rejected_majors": {"type": "array", "items": {"type": "string"}},
+    "career_goals": {"type": "array", "items": {"type": "string"}},
+    "risk_preference": {"type": "string", "enum": ["激进", "均衡", "保守", "均衡偏稳", "未知", ""]},
+    "family_constraints": {
+      "type": "object",
+      "properties": {
+        "must_undergraduate_employment": {"type": ["boolean", "null"]},
+        "can_support_postgraduate": {"type": ["boolean", "null"]},
+        "can_accept_private_college": {"type": ["boolean", "null"]},
+        "can_accept_sino_foreign": {"type": ["boolean", "null"]},
+        "must_near_home": {"type": ["boolean", "null"]},
+        "has_industry_resources": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "ability_profile": {
+      "type": "object",
+      "properties": {
+        "math": {"type": "string"},
+        "physics": {"type": "string"},
+        "chemistry": {"type": "string"},
+        "biology": {"type": "string"},
+        "english": {"type": "string"},
+        "expression": {"type": "string"},
+        "hands_on": {"type": "string"},
+        "stress_tolerance": {"type": "string"}
+      }
+    },
+    "negative_constraints": {
+      "type": "object",
+      "properties": {
+        "rejects_programming": {"type": ["boolean", "null"]},
+        "rejects_hospital": {"type": ["boolean", "null"]},
+        "rejects_factory": {"type": ["boolean", "null"]},
+        "rejects_lab": {"type": ["boolean", "null"]},
+        "rejects_people_facing_work": {"type": ["boolean", "null"]},
+        "rejects_remote_campus": {"type": ["boolean", "null"]}
+      }
+    },
+    "tags": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["year", "province", "subject_category", "score", "rank", "target_batch"]
+}

@@ -1,0 +1,269 @@
+version: "2026.1"
+description: "高考志愿填报硬性过滤规则。命中后不进入普通评分排序流程，或被限制进入最终方案/保底方案。"
+
+actions:
+  exclude:
+    meaning: "直接排除，不进入候选志愿。"
+  exclude_unless_manual_override:
+    meaning: "默认排除，除非人工确认政策例外或官方解释。"
+  not_final_plan:
+    meaning: "不能进入最终志愿顺序，但可作为待补资料候选。"
+  not_as_safety:
+    meaning: "不能作为保底志愿，但可作为冲刺或讨论候选。"
+  manual_review_required:
+    meaning: "必须人工复核，不能自动标记为低风险。"
+
+global_principles:
+  - "先硬过滤，再风险分层，再适配评分。"
+  - "硬性资格不符合时，不得因学校、专业、城市价值高而保留。"
+  - "官方招生计划缺失时，不得生成最终志愿顺序。"
+  - "招生章程缺失时，不得标记为稳妥或保底。"
+  - "院校专业组内含考生绝对排斥专业时，不得作为保底。"
+  - "任何规则存在来源冲突时，以省考试院、阳光高考和高校官方招生章程为准。"
+
+rules:
+  missing_candidate_information:
+    no_province:
+      condition: "candidate.province is null or candidate.province == ''"
+      action: "manual_review_required"
+      severity: "fatal_for_analysis"
+      message: "缺少考生省份，无法加载本省志愿规则和招生计划。"
+    no_subject_category:
+      condition: "candidate.subject_category is null or candidate.subject_category == ''"
+      action: "manual_review_required"
+      severity: "fatal_for_analysis"
+      message: "缺少科类或选科信息，无法判断专业报考资格。"
+    no_selected_subjects_for_new_gaokao:
+      condition: "candidate.exam_model in ['3+1+2','3+3'] and candidate.selected_subjects is empty"
+      action: "manual_review_required"
+      severity: "fatal_for_analysis"
+      message: "新高考模式下缺少选科组合，无法进行专业匹配。"
+    no_score:
+      condition: "candidate.score is null"
+      action: "manual_review_required"
+      severity: "fatal_for_formal_plan"
+      message: "缺少总分，不能生成正式方案。"
+    no_rank:
+      condition: "candidate.rank is null"
+      action: "manual_review_required"
+      severity: "fatal_for_formal_plan"
+      message: "缺少全省位次，不能生成正式志愿方案。"
+    no_target_batch:
+      condition: "candidate.target_batch is null or candidate.target_batch == ''"
+      action: "manual_review_required"
+      severity: "high"
+      message: "缺少目标批次，无法匹配招生单元。"
+    no_adjustment_preference:
+      condition: "candidate.can_accept_adjustment is null"
+      action: "manual_review_required"
+      severity: "medium_high"
+      message: "缺少是否服从调剂信息，无法评估退档和调剂后悔风险。"
+
+  missing_official_data:
+    province_rule_missing:
+      condition: "province_rule.current_year_source is null and province_rule.official_policy_sources is empty"
+      action: "manual_review_required"
+      severity: "fatal_for_plan"
+      risk_tag: "province_rule_missing"
+      message: "缺少本省当年志愿规则，不能生成正式方案。"
+    official_admission_plan_missing:
+      condition: "admission_unit.official_plan_source is null and not admission_unit.source_ids contains A0 plan source"
+      action: "not_final_plan"
+      severity: "fatal_for_final_plan"
+      risk_tag: "official_plan_missing"
+      message: "缺少当年官方招生计划，不能进入最终志愿顺序。"
+    admission_charter_missing:
+      condition: "admission_unit.charter_source is null"
+      action: "not_as_safety"
+      severity: "high"
+      risk_tag: "charter_missing"
+      message: "缺少当年招生章程，不得标记为稳妥或保底。"
+    group_major_list_missing:
+      condition: "admission_unit.unit_type == '院校专业组' and admission_unit.majors is empty"
+      action: "not_final_plan"
+      severity: "fatal_for_group_plan"
+      risk_tag: "group_major_list_missing"
+      message: "缺少专业组内专业明细，不能进入最终方案。"
+    only_third_party_data:
+      condition: "admission_unit.source_level in ['B2','C']"
+      action: "manual_review_required"
+      severity: "high"
+      risk_tag: "only_third_party_data"
+      message: "当前仅有第三方或低可信来源，不能作为最终填报依据。"
+    source_conflict:
+      condition: "admission_unit.source_conflict == true"
+      action: "manual_review_required"
+      severity: "high"
+      risk_tag: "source_conflict"
+      message: "不同来源存在冲突，必须以官方来源核对。"
+
+  subject_requirement:
+    selected_subject_not_match:
+      condition: "not candidate.selected_subjects satisfies admission_unit.selected_subject_requirement"
+      action: "exclude"
+      severity: "fatal"
+      risk_tag: "subject_not_match"
+      message: "选科不符合招生要求，排除该招生单元。"
+    subject_requirement_unknown:
+      condition: "admission_unit.selected_subject_requirement is null"
+      action: "manual_review_required"
+      severity: "high"
+      risk_tag: "subject_requirement_unknown"
+      message: "选科要求未知，必须人工核对。"
+    subject_requirement_changed:
+      condition: "admission_change.subject_requirement_changed == true"
+      action: "manual_review_required"
+      severity: "medium_high"
+      risk_tag: "subject_requirement_changed"
+      message: "选科要求较往年发生变化，历史录取数据可比性下降。"
+
+  physical_exam:
+    physical_exam_not_match:
+      condition: "candidate.physical_exam_limits conflicts with admission_unit.physical_exam_requirements"
+      action: "exclude_unless_manual_override"
+      severity: "fatal_or_high"
+      risk_tag: "physical_exam_not_match"
+      message: "体检结论可能与专业限制冲突，默认排除或人工复核。"
+    color_blindness_conflict:
+      condition: "candidate.physical_exam_limits contains '色盲' and admission_unit.restricts_color_blindness == true"
+      action: "exclude_unless_manual_override"
+      severity: "fatal_or_high"
+      risk_tag: "color_blindness_limit"
+      message: "色盲限制可能影响该专业录取，必须核对招生章程。"
+    color_weakness_conflict:
+      condition: "candidate.physical_exam_limits contains '色弱' and admission_unit.restricts_color_weakness == true"
+      action: "exclude_unless_manual_override"
+      severity: "fatal_or_high"
+      risk_tag: "color_weakness_limit"
+      message: "色弱限制可能影响该专业录取，必须核对招生章程。"
+    vision_requirement_unknown:
+      condition: "admission_unit.major_category in ['医学类','公安类','航空航天类','航海类'] and admission_unit.vision_requirement is null"
+      action: "manual_review_required"
+      severity: "medium_high"
+      risk_tag: "vision_requirement_unknown"
+      message: "该专业可能涉及视力限制，需人工核对招生章程。"
+
+  single_subject_and_language:
+    single_subject_below_required:
+      condition: "candidate.single_subject_scores[required_subject] < admission_unit.single_subject_min_score"
+      action: "exclude"
+      severity: "fatal"
+      risk_tag: "single_subject_not_match"
+      message: "单科成绩未达到招生要求，排除该招生单元。"
+    single_subject_requirement_unknown:
+      condition: "admission_unit.has_possible_single_subject_requirement == true and admission_unit.single_subject_requirements is null"
+      action: "manual_review_required"
+      severity: "medium_high"
+      risk_tag: "single_subject_requirement_unknown"
+      message: "该专业可能存在单科要求，需核对招生章程。"
+    foreign_language_not_match:
+      condition: "admission_unit.foreign_language_requirement is not null and candidate.foreign_language_type not in admission_unit.foreign_language_requirement"
+      action: "exclude"
+      severity: "fatal"
+      risk_tag: "foreign_language_not_match"
+      message: "外语语种不符合要求，排除该招生单元。"
+    oral_test_required_but_missing:
+      condition: "admission_unit.oral_test_required == true and candidate.oral_test_status != 'passed'"
+      action: "exclude_unless_manual_override"
+      severity: "high"
+      risk_tag: "oral_test_requirement"
+      message: "该专业要求外语口试，考生口试状态不符合或未知，需人工复核。"
+
+  cost_and_budget:
+    tuition_exceeds_hard_budget:
+      condition: "candidate.budget_type == 'hard' and admission_unit.estimated_total_cost_per_year > candidate.budget_per_year"
+      action: "exclude"
+      severity: "fatal_for_candidate"
+      risk_tag: "tuition_exceeds_budget"
+      message: "费用超过家庭硬预算，排除该招生单元。"
+    tuition_exceeds_soft_budget:
+      condition: "candidate.budget_type == 'soft' and admission_unit.estimated_total_cost_per_year > candidate.budget_per_year"
+      action: "manual_review_required"
+      severity: "medium_high"
+      risk_tag: "tuition_pressure"
+      message: "费用超过家庭预期预算，需人工确认是否可接受。"
+    sino_foreign_without_acceptance:
+      condition: "admission_unit.is_sino_foreign == true and candidate.can_accept_sino_foreign == false"
+      action: "exclude"
+      severity: "fatal_for_candidate"
+      risk_tag: "sino_foreign_not_accepted"
+      message: "考生家庭不接受中外合作，排除该招生单元。"
+    private_college_without_acceptance:
+      condition: "admission_unit.is_private == true and candidate.can_accept_private_college == false"
+      action: "exclude"
+      severity: "fatal_for_candidate"
+      risk_tag: "private_not_accepted"
+      message: "考生家庭不接受民办本科，排除该招生单元。"
+    high_city_cost_with_limited_budget:
+      condition: "candidate.tags contains 'budget_limited' and city.tags contains 'high_cost'"
+      action: "manual_review_required"
+      severity: "medium"
+      risk_tag: "city_cost_pressure"
+      message: "城市生活成本较高，预算有限家庭需谨慎。"
+
+  campus_rules:
+    rejected_campus:
+      condition: "admission_unit.campus in candidate.rejected_campuses"
+      action: "exclude"
+      severity: "fatal_for_candidate"
+      risk_tag: "campus_not_accepted"
+      message: "该专业所在校区为考生明确不接受校区，排除。"
+    campus_unknown:
+      condition: "admission_unit.campus is null or admission_unit.campus == ''"
+      action: "manual_review_required"
+      severity: "medium"
+      risk_tag: "campus_unknown"
+      message: "该专业校区未知，正式填报前需核对招生计划和学校说明。"
+    remote_campus_with_rejection:
+      condition: "admission_unit.tags contains 'remote_campus' and candidate.rejects_remote_campus == true"
+      action: "exclude_unless_manual_override"
+      severity: "medium_high"
+      risk_tag: "remote_campus_risk"
+      message: "该专业可能在偏远或异地校区，考生不接受时应排除。"
+    campus_changed:
+      condition: "admission_change.campus_changed == true"
+      action: "manual_review_required"
+      severity: "medium"
+      risk_tag: "campus_changed"
+      message: "该专业校区较往年发生变化，需核对。"
+
+  major_group_acceptability:
+    group_contains_absolutely_rejected_major:
+      condition: "admission_unit.unit_type == '院校专业组' and any(admission_unit.majors in candidate.absolutely_rejected_majors)"
+      action: "not_as_safety"
+      severity: "high"
+      risk_tag: "group_contains_rejected_major"
+      adjustment_risk: "T4"
+      message: "专业组内包含考生绝对不能接受专业，不得作为保底。"
+    group_all_majors_unacceptable:
+      condition: "admission_unit.unit_type == '院校专业组' and all(admission_unit.majors in candidate.rejected_majors)"
+      action: "exclude"
+      severity: "fatal_for_candidate"
+      risk_tag: "group_unacceptable"
+      message: "专业组内专业整体不符合考生偏好，排除该专业组。"
+    group_major_list_unknown:
+      condition: "admission_unit.unit_type == '院校专业组' and admission_unit.majors is empty"
+      action: "not_final_plan"
+      severity: "fatal_for_group_plan"
+      risk_tag: "group_major_list_missing"
+      message: "专业组内专业明细缺失，不能进入最终方案。"
+    target_major_not_in_current_plan:
+      condition: "candidate.preferred_majors not intersects admission_unit.majors and strategy == '专业优先型'"
+      action: "manual_review_required"
+      severity: "medium_high"
+      risk_tag: "target_major_not_found"
+      message: "该招生单元不包含目标专业，不适合作为专业优先方案。"
+
+  special_attributes:
+    special_plan_qualification_missing:
+      condition: "admission_unit.special_attribute is not empty and candidate.qualified_special_plans does not include admission_unit.special_attribute"
+      action: "exclude"
+      severity: "fatal"
+      risk_tag: "qualification_not_match"
+      message: "该招生类型存在资格限制，考生不符合资格时不得作为有效志愿。"
+    directed_or_precontract_unknown:
+      condition: "admission_unit.special_attribute contains ['定向','委培','公费','免费'] and candidate.accepts_directed_plan is null"
+      action: "manual_review_required"
+      severity: "high"
+      risk_tag: "directed_plan_review"
+      message: "定向、公费、免费等属性涉及履约和就业限制，必须人工确认。"

@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gaokao-volunteer-advisor.local/schemas/province_rule.schema.json",
+  "title": "ProvinceRuleAdapter",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "province": {
+      "type": "string",
+      "minLength": 1
+    },
+    "year": {
+      "type": "integer",
+      "minimum": 2000,
+      "maximum": 2100
+    },
+    "adapter_status": {
+      "type": "string",
+      "enum": ["template", "draft_unverified", "partial_verified", "verified", "archived"]
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "exam_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model_type": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "subject_categories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "included_subjects": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "score_unit": {
+                "type": "string"
+              }
+            },
+            "required": ["code", "label"]
+          }
+        }
+      },
+      "required": ["model_type", "subject_categories"]
+    },
+    "score_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "total_score": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": ["integer", "null"]
+            },
+            "source_id": {
+              "type": ["string", "null"]
+            }
+          }
+        },
+        "rank_basis": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            }
+          },
+          "required": ["type"]
+        },
+        "same_score_sorting_rule": {
+          "$ref": "#/$defs/ruleText"
+        }
+      },
+      "required": ["rank_basis"]
+    },
+    "batches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "batch_code": {
+            "type": "string"
+          },
+          "batch_name": {
+            "type": "string"
+          },
+          "batch_type": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": ["string", "null"]
+          },
+          "volunteer_unit_type": {
+            "type": "string"
+          },
+          "parallel_volunteer": {
+            "type": ["boolean", "null"]
+          },
+          "volunteer_count": {
+            "type": ["integer", "null"],
+            "minimum": 0
+          },
+          "major_count_per_unit": {
+            "type": ["integer", "null"],
+            "minimum": 0
+          },
+          "has_major_adjustment": {
+            "type": ["boolean", "null"]
+          },
+          "filing_rule": {
+            "$ref": "#/$defs/ruleText"
+          },
+          "admission_rule": {
+            "$ref": "#/$defs/ruleText"
+          },
+          "collection_rule": {
+            "$ref": "#/$defs/ruleText"
+          },
+          "plan_source_requirements": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "required_fields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "optional_fields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": ["required_fields"]
+          }
+        },
+        "required": ["batch_code", "batch_name", "batch_type", "volunteer_unit_type"]
+      }
+    },
+    "default_volunteer_unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "unit_type": {
+          "type": "string"
+        },
+        "grain_options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "active_grain": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": ["unit_type", "active_grain"]
+    },
+    "withdrawal_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "common_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_id": {
+          "type": ["string", "null"]
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": ["status"]
+    },
+    "adjustment_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": ["string", "null"]
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": ["status", "scope"]
+    },
+    "special_plan_notes": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "data_requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "current_year_required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "historical_required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recommended": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "final_review_required": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "ruleText": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["unverified", "verified", "conflicted", "not_applicable"]
+        },
+        "rule_text": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": ["string", "null"]
+        }
+      },
+      "required": ["status"]
+    }
+  },
+  "required": ["version", "province", "year", "adapter_status", "exam_model", "batches", "default_volunteer_unit"]
+}

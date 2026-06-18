@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fit_score",
+  "type": "object",
+  "properties": {
+    "unit_id": {"type": "string"},
+    "strategy_type": {"type": "string"},
+    "scores": {"type": "object"},
+    "total_score": {"type": "number"},
+    "positive_factors": {"type": "array", "items": {"type": "string"}},
+    "negative_factors": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["unit_id", "strategy_type", "total_score"]
+}

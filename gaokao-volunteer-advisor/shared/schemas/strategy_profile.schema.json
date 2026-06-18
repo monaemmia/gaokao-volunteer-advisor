@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "strategy_profile",
+  "type": "object",
+  "properties": {
+    "family_type": {"type": "string"},
+    "main_strategy": {"type": "string"},
+    "secondary_strategies": {"type": "array", "items": {"type": "string"}},
+    "major_direction": {"type": "array", "items": {"type": "string"}},
+    "city_direction": {"type": "array", "items": {"type": "string"}},
+    "school_direction": {"type": "array", "items": {"type": "string"}},
+    "hard_exclusions": {"type": "array", "items": {"type": "string"}},
+    "risk_control": {"type": "string"}
+  },
+  "required": ["main_strategy"]
+}

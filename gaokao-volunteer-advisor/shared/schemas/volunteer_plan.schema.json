@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "volunteer_plan",
+  "description": "多策略高考志愿方案输出。",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "candidate_summary": {"type": "object"},
+    "rule_summary": {"type": "object"},
+    "strategy_summary": {"type": "object"},
+    "major_directions": {"type": "array", "items": {"type": "object"}},
+    "city_directions": {"type": "array", "items": {"type": "object"}},
+    "school_pool": {"type": "array", "items": {"type": "object"}},
+    "excluded_units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "unit_id": {"type": "string"},
+          "university_name": {"type": "string"},
+          "major_or_group": {"type": "string"},
+          "action": {"type": "string"},
+          "reason": {"type": "string"},
+          "rule_id": {"type": "string"},
+          "manual_review_possible": {"type": "boolean"}
+        }
+      }
+    },
+    "plans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "plan_name": {"type": "string"},
+          "strategy_type": {"type": "string"},
+          "strategy_description": {"type": "string"},
+          "volunteers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "order": {"type": "integer", "minimum": 1},
+                "unit_id": {"type": "string"},
+                "university_name": {"type": "string"},
+                "admission_unit": {"type": "string"},
+                "city": {"type": "string"},
+                "major_or_group": {"type": "string"},
+                "category": {"type": "string", "enum": ["冲", "稳", "保", "备选", "待复核"]},
+                "admission_risk": {"type": "string"},
+                "adjustment_risk": {"type": "string"},
+                "recommendation_reason": {"type": "string"},
+                "risk_warning": {"type": "string"},
+                "manual_review_items": {"type": "array", "items": {"type": "string"}},
+                "source_ids": {"type": "array", "items": {"type": "string"}}
+              },
+              "required": ["order", "unit_id", "category", "admission_risk", "adjustment_risk"]
+            }
+          },
+          "overall_warning": {"type": "array", "items": {"type": "string"}},
+          "suitable_for": {"type": "array", "items": {"type": "string"}},
+          "not_suitable_for": {"type": "array", "items": {"type": "string"}}
+        },
+        "required": ["plan_name", "strategy_type", "volunteers"]
+      }
+    },
+    "key_risk_warnings": {"type": "array", "items": {"type": "string"}},
+    "final_review_checklist": {"type": "array", "items": {"type": "string"}},
+    "source_ids": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["candidate_summary", "rule_summary", "plans", "final_review_checklist"]
+}

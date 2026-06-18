@@ -1,0 +1,51 @@
+{
+  "results": [
+    {
+      "unit_id": "ynu_electric_2026_sample",
+      "status": "pass",
+      "failed_reasons": [],
+      "review_required": [],
+      "matched_rules": []
+    },
+    {
+      "unit_id": "ynu_computer_2026_sample",
+      "status": "pass",
+      "failed_reasons": [],
+      "review_required": [],
+      "matched_rules": []
+    },
+    {
+      "unit_id": "ynu_energy_2026_sample",
+      "status": "pass",
+      "failed_reasons": [],
+      "review_required": [],
+      "matched_rules": []
+    },
+    {
+      "unit_id": "ynu_material_2026_sample",
+      "status": "not_as_safety",
+      "failed_reasons": [
+        "专业组或招生单元包含考生绝对排斥专业，不得作为保底。"
+      ],
+      "review_required": [],
+      "matched_rules": [
+        "group_contains_absolutely_rejected_major"
+      ]
+    },
+    {
+      "unit_id": "ynu_nursing_2026_sample",
+      "status": "exclude",
+      "failed_reasons": [
+        "考生选科不满足招生单元选科要求。",
+        "专业组或招生单元包含考生绝对排斥专业，不得作为保底。",
+        "招生单元内专业整体不符合考生偏好。"
+      ],
+      "review_required": [],
+      "matched_rules": [
+        "selected_subject_not_match",
+        "group_contains_absolutely_rejected_major",
+        "group_all_majors_unacceptable"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao Final Reviewer"
+  short_description: "Reviews final plans for hard errors."
+  default_prompt: "Use $gaokao-final-reviewer to audit a Gaokao volunteer plan before reporting."

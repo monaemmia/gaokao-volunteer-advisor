@@ -1,0 +1,367 @@
+{
+  "candidate_summary": {
+    "province": "云南",
+    "year": 2026,
+    "subject_category": "物理类",
+    "score": 612,
+    "rank": 12500,
+    "target_batch": "本科批",
+    "risk_preference": "均衡偏稳"
+  },
+  "rule_summary": {
+    "generated_by": "decision_engine.plan_generator",
+    "hard_filter_result_count": 5,
+    "risk_result_count": 5
+  },
+  "strategy_summary": {
+    "preferred_majors": [
+      "电气类",
+      "计算机类",
+      "自动化类"
+    ],
+    "career_goals": [
+      "本科就业",
+      "国企",
+      "电网"
+    ],
+    "budget_per_year": 30000
+  },
+  "major_directions": [
+    {
+      "name": "电气类"
+    },
+    {
+      "name": "计算机类"
+    },
+    {
+      "name": "自动化类"
+    }
+  ],
+  "city_directions": [],
+  "school_pool": [
+    {
+      "unit_id": "ynu_electric_2026_sample",
+      "university_name": "云南样例工业大学",
+      "major_or_group": "电气自动化组"
+    },
+    {
+      "unit_id": "ynu_computer_2026_sample",
+      "university_name": "西南样例科技大学",
+      "major_or_group": "计算机组"
+    },
+    {
+      "unit_id": "ynu_energy_2026_sample",
+      "university_name": "云南样例能源大学",
+      "major_or_group": "能源电气组"
+    },
+    {
+      "unit_id": "ynu_material_2026_sample",
+      "university_name": "云南样例理工学院",
+      "major_or_group": "材料机械混合组"
+    }
+  ],
+  "excluded_units": [
+    {
+      "unit_id": "ynu_material_2026_sample",
+      "university_name": "云南样例理工学院",
+      "major_or_group": "材料机械混合组",
+      "action": "not_as_safety",
+      "reason": "专业组或招生单元包含考生绝对排斥专业，不得作为保底。",
+      "rule_id": "group_contains_absolutely_rejected_major",
+      "manual_review_possible": true
+    },
+    {
+      "unit_id": "ynu_nursing_2026_sample",
+      "university_name": "云南样例医学院",
+      "major_or_group": "护理组",
+      "action": "exclude",
+      "reason": "考生选科不满足招生单元选科要求。；专业组或招生单元包含考生绝对排斥专业，不得作为保底。；招生单元内专业整体不符合考生偏好。",
+      "rule_id": "selected_subject_not_match、group_contains_absolutely_rejected_major、group_all_majors_unacceptable",
+      "manual_review_possible": false
+    }
+  ],
+  "plans": [
+    {
+      "plan_name": "保底优先方案",
+      "strategy_type": "safety_first",
+      "strategy_description": "优先确保存在真实保底，再配置稳妥和冲刺候选。",
+      "volunteers": [
+        {
+          "order": 1,
+          "unit_id": "ynu_electric_2026_sample",
+          "university_name": "云南样例工业大学",
+          "admission_unit": "电气自动化组",
+          "city": "",
+          "major_or_group": "电气自动化组",
+          "category": "保",
+          "admission_risk": "S4",
+          "adjustment_risk": "T1",
+          "recommendation_reason": "考生位次优于近年中位录取位次，但未优于最严年份。",
+          "risk_warning": "",
+          "manual_review_items": [],
+          "source_ids": [
+            "src_admission_plan_yunnan_2026_plan_sample",
+            "src_province_policy_yunnan_2026_policy_sample",
+            "src_major_admission_line_yunnan_2023_2025_sample"
+          ]
+        },
+        {
+          "order": 2,
+          "unit_id": "ynu_energy_2026_sample",
+          "university_name": "云南样例能源大学",
+          "admission_unit": "能源电气组",
+          "city": "",
+          "major_or_group": "能源电气组",
+          "category": "稳",
+          "admission_risk": "S3",
+          "adjustment_risk": "T1",
+          "recommendation_reason": "考生位次优于近年中位录取位次，但未优于最严年份。",
+          "risk_warning": "",
+          "manual_review_items": [],
+          "source_ids": [
+            "src_admission_plan_yunnan_2026_plan_sample",
+            "src_province_policy_yunnan_2026_policy_sample",
+            "src_major_admission_line_yunnan_2023_2025_sample"
+          ]
+        },
+        {
+          "order": 3,
+          "unit_id": "ynu_computer_2026_sample",
+          "university_name": "西南样例科技大学",
+          "admission_unit": "计算机组",
+          "city": "",
+          "major_or_group": "计算机组",
+          "category": "冲",
+          "admission_risk": "S2",
+          "adjustment_risk": "T1",
+          "recommendation_reason": "考生位次弱于近年中位录取位次，但仍在宽松年份范围内。",
+          "risk_warning": "",
+          "manual_review_items": [],
+          "source_ids": [
+            "src_admission_plan_yunnan_2026_plan_sample",
+            "src_province_policy_yunnan_2026_policy_sample",
+            "src_major_admission_line_yunnan_2023_2025_sample"
+          ]
+        },
+        {
+          "order": 4,
+          "unit_id": "ynu_material_2026_sample",
+          "university_name": "云南样例理工学院",
+          "admission_unit": "材料机械混合组",
+          "city": "",
+          "major_or_group": "材料机械混合组",
+          "category": "备选",
+          "admission_risk": "S5",
+          "adjustment_risk": "T4",
+          "recommendation_reason": "考生位次明显优于近年最严录取位次，具备保底候选基础。硬过滤命中：group_contains_absolutely_rejected_major",
+          "risk_warning": "不可作为保底：专业组或招生单元包含考生绝对排斥专业，不得作为保底。；招生单元包含考生绝对排斥专业。；调剂风险不满足保底要求。；硬过滤结果不允许作为保底。",
+          "manual_review_items": [],
+          "source_ids": [
+            "src_admission_plan_yunnan_2026_plan_sample",
+            "src_province_policy_yunnan_2026_policy_sample",
+            "src_major_admission_line_yunnan_2023_2025_sample"
+          ]
+        }
+      ],
+      "overall_warning": [],
+      "suitable_for": [
+        "风险偏好保守或家庭容错低"
+      ],
+      "not_suitable_for": [
+        "需要保证录取或规避所有不确定性的家庭"
+      ]
+    },
+    {
+      "plan_name": "就业优先方案",
+      "strategy_type": "employment_first",
+      "strategy_description": "优先保留就业路径清晰、专业出口较明确的候选。",
+      "volunteers": [
+        {
+          "order": 1,
+          "unit_id": "ynu_electric_2026_sample",
+          "university_name": "云南样例工业大学",
+          "admission_unit": "电气自动化组",
+          "city": "",
+          "major_or_group": "电气自动化组",
+          "category": "保",
+          "admission_risk": "S4",
+          "adjustment_risk": "T1",
+          "recommendation_reason": "与就业优先、电网或国企路径相关。考生位次优于近年中位录取位次，但未优于最严年份。",
+          "risk_warning": "",
+          "manual_review_items": [],
+          "source_ids": [
+            "src_admission_plan_yunnan_2026_plan_sample",
+            "src_province_policy_yunnan_2026_policy_sample",
+            "src_major_admission_line_yunnan_2023_2025_sample"
+          ]
+        },
+        {
+          "order": 2,
+          "unit_id": "ynu_energy_2026_sample",
+          "university_name": "云南样例能源大学",
+          "admission_unit": "能源电气组",
+          "city": "",
+          "major_or_group": "能源电气组",
+          "category": "稳",
+          "admission_risk": "S3",
+          "adjustment_risk": "T1",
+          "recommendation_reason": "与就业优先、电网或国企路径相关。考生位次优于近年中位录取位次，但未优于最严年份。",
+          "risk_warning": "",
+          "manual_review_items": [],
+          "source_ids": [
+            "src_admission_plan_yunnan_2026_plan_sample",
+            "src_province_policy_yunnan_2026_policy_sample",
+            "src_major_admission_line_yunnan_2023_2025_sample"
+          ]
+        },
+        {
+          "order": 3,
+          "unit_id": "ynu_computer_2026_sample",
+          "university_name": "西南样例科技大学",
+          "admission_unit": "计算机组",
+          "city": "",
+          "major_or_group": "计算机组",
+          "category": "冲",
+          "admission_risk": "S2",
+          "adjustment_risk": "T1",
+          "recommendation_reason": "考生位次弱于近年中位录取位次，但仍在宽松年份范围内。",
+          "risk_warning": "",
+          "manual_review_items": [],
+          "source_ids": [
+            "src_admission_plan_yunnan_2026_plan_sample",
+            "src_province_policy_yunnan_2026_policy_sample",
+            "src_major_admission_line_yunnan_2023_2025_sample"
+          ]
+        },
+        {
+          "order": 4,
+          "unit_id": "ynu_material_2026_sample",
+          "university_name": "云南样例理工学院",
+          "admission_unit": "材料机械混合组",
+          "city": "",
+          "major_or_group": "材料机械混合组",
+          "category": "备选",
+          "admission_risk": "S5",
+          "adjustment_risk": "T4",
+          "recommendation_reason": "考生位次明显优于近年最严录取位次，具备保底候选基础。硬过滤命中：group_contains_absolutely_rejected_major",
+          "risk_warning": "不可作为保底：专业组或招生单元包含考生绝对排斥专业，不得作为保底。；招生单元包含考生绝对排斥专业。；调剂风险不满足保底要求。；硬过滤结果不允许作为保底。",
+          "manual_review_items": [],
+          "source_ids": [
+            "src_admission_plan_yunnan_2026_plan_sample",
+            "src_province_policy_yunnan_2026_policy_sample",
+            "src_major_admission_line_yunnan_2023_2025_sample"
+          ]
+        }
+      ],
+      "overall_warning": [],
+      "suitable_for": [
+        "本科就业优先、重视国企或行业路径"
+      ],
+      "not_suitable_for": [
+        "需要保证录取或规避所有不确定性的家庭"
+      ]
+    },
+    {
+      "plan_name": "学校平台方案",
+      "strategy_type": "school_platform",
+      "strategy_description": "在风险可控基础上优先考虑学校平台和上探空间。",
+      "volunteers": [
+        {
+          "order": 1,
+          "unit_id": "ynu_material_2026_sample",
+          "university_name": "云南样例理工学院",
+          "admission_unit": "材料机械混合组",
+          "city": "",
+          "major_or_group": "材料机械混合组",
+          "category": "备选",
+          "admission_risk": "S5",
+          "adjustment_risk": "T4",
+          "recommendation_reason": "考生位次明显优于近年最严录取位次，具备保底候选基础。硬过滤命中：group_contains_absolutely_rejected_major",
+          "risk_warning": "不可作为保底：专业组或招生单元包含考生绝对排斥专业，不得作为保底。；招生单元包含考生绝对排斥专业。；调剂风险不满足保底要求。；硬过滤结果不允许作为保底。",
+          "manual_review_items": [],
+          "source_ids": [
+            "src_admission_plan_yunnan_2026_plan_sample",
+            "src_province_policy_yunnan_2026_policy_sample",
+            "src_major_admission_line_yunnan_2023_2025_sample"
+          ]
+        },
+        {
+          "order": 2,
+          "unit_id": "ynu_electric_2026_sample",
+          "university_name": "云南样例工业大学",
+          "admission_unit": "电气自动化组",
+          "city": "",
+          "major_or_group": "电气自动化组",
+          "category": "保",
+          "admission_risk": "S4",
+          "adjustment_risk": "T1",
+          "recommendation_reason": "考生位次优于近年中位录取位次，但未优于最严年份。",
+          "risk_warning": "",
+          "manual_review_items": [],
+          "source_ids": [
+            "src_admission_plan_yunnan_2026_plan_sample",
+            "src_province_policy_yunnan_2026_policy_sample",
+            "src_major_admission_line_yunnan_2023_2025_sample"
+          ]
+        },
+        {
+          "order": 3,
+          "unit_id": "ynu_energy_2026_sample",
+          "university_name": "云南样例能源大学",
+          "admission_unit": "能源电气组",
+          "city": "",
+          "major_or_group": "能源电气组",
+          "category": "稳",
+          "admission_risk": "S3",
+          "adjustment_risk": "T1",
+          "recommendation_reason": "考生位次优于近年中位录取位次，但未优于最严年份。",
+          "risk_warning": "",
+          "manual_review_items": [],
+          "source_ids": [
+            "src_admission_plan_yunnan_2026_plan_sample",
+            "src_province_policy_yunnan_2026_policy_sample",
+            "src_major_admission_line_yunnan_2023_2025_sample"
+          ]
+        },
+        {
+          "order": 4,
+          "unit_id": "ynu_computer_2026_sample",
+          "university_name": "西南样例科技大学",
+          "admission_unit": "计算机组",
+          "city": "",
+          "major_or_group": "计算机组",
+          "category": "冲",
+          "admission_risk": "S2",
+          "adjustment_risk": "T1",
+          "recommendation_reason": "考生位次弱于近年中位录取位次，但仍在宽松年份范围内。",
+          "risk_warning": "",
+          "manual_review_items": [],
+          "source_ids": [
+            "src_admission_plan_yunnan_2026_plan_sample",
+            "src_province_policy_yunnan_2026_policy_sample",
+            "src_major_admission_line_yunnan_2023_2025_sample"
+          ]
+        }
+      ],
+      "overall_warning": [],
+      "suitable_for": [
+        "愿意接受适度风险以换取学校平台"
+      ],
+      "not_suitable_for": [
+        "需要保证录取或规避所有不确定性的家庭"
+      ]
+    }
+  ],
+  "key_risk_warnings": [],
+  "final_review_checklist": [
+    "核对所有招生单元是否绑定当年官方招生计划。",
+    "核对所有保底项是否同时满足录取风险和调剂风险要求。",
+    "核对专业组内是否存在考生绝对排斥专业。",
+    "核对报告文本不得出现录取承诺。"
+  ],
+  "source_ids": [
+    "src_admission_plan_yunnan_2026_plan_sample",
+    "src_major_admission_line_yunnan_2023_2025_sample",
+    "src_province_policy_yunnan_2026_policy_sample"
+  ]
+}

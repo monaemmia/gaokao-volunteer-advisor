@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "major_exit_profile",
+  "type": "object",
+  "properties": {
+    "major_code": {"type": "string"},
+    "major_name": {"type": "string"},
+    "major_category": {"type": "string"},
+    "discipline_gate": {"type": "string"},
+    "degree_type": {"type": "string"},
+    "study_profile": {"type": "object"},
+    "career_profile": {"type": "object"},
+    "dependency_profile": {"type": "object"},
+    "fit_profile": {"type": "object"},
+    "risk_profile": {"type": "object"},
+    "decision_notes": {"type": "object"},
+    "evidence": {"type": "object"}
+  },
+  "required": ["major_name"]
+}

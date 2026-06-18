@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gaokao Province Rules"
+  short_description: "Interprets provincial volunteer rules."
+  default_prompt: "Use $gaokao-province-rules to explain a province-specific Gaokao filing rule."

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "city_profile",
+  "type": "object",
+  "properties": {
+    "city_name": {"type": "string"},
+    "province": {"type": "string"},
+    "city_level": {"type": "string"},
+    "dominant_industries": {"type": "array", "items": {"type": "string"}},
+    "emerging_industries": {"type": "array", "items": {"type": "string"}},
+    "strong_major_clusters": {"type": "array", "items": {"type": "string"}},
+    "major_city_fit": {"type": "object"},
+    "internship_opportunity": {"type": "string"},
+    "local_employer_density": {"type": "string"},
+    "cost_of_living": {"type": "string"},
+    "risk_tags": {"type": "array", "items": {"type": "string"}},
+    "evidence_sources": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["city_name"]
+}

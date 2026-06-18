@@ -1,0 +1,122 @@
+version: "0.2.0"
+province: "云南"
+year: 2026
+adapter_status: "draft_unverified"
+source_ids: []
+
+exam_model:
+  model_type: "待核对"
+  notes: "当前文件仅为云南省适配器结构样例；所有政策、批次和数量字段必须以后续采集的云南省官方当年资料为准。"
+  subject_categories:
+    - code: "ordinary_unknown"
+      label: "普通类待核对"
+      included_subjects: []
+      score_unit: "score"
+
+score_model:
+  total_score:
+    value: null
+    source_id: null
+  rank_basis:
+    type: "待核对"
+    notes: "需依据云南省当年一分一段表、投档规则或省招考院说明确认。"
+  same_score_sorting_rule:
+    status: "unverified"
+    rule_text: ""
+    source_id: null
+
+batches:
+  - batch_code: "ordinary_primary_unverified"
+    batch_name: "普通类主要批次待核对"
+    batch_type: "ordinary"
+    source_id: null
+    volunteer_unit_type: "待核对"
+    parallel_volunteer: null
+    volunteer_count: null
+    major_count_per_unit: null
+    has_major_adjustment: null
+    filing_rule:
+      status: "unverified"
+      rule_text: ""
+      source_id: null
+    admission_rule:
+      status: "unverified"
+      rule_text: ""
+      source_id: null
+    collection_rule:
+      status: "unverified"
+      rule_text: ""
+      source_id: null
+    plan_source_requirements:
+      required_fields:
+        - "institution_code"
+        - "institution_name"
+        - "major_group_or_major_code"
+        - "major_name"
+        - "plan_count"
+        - "tuition"
+        - "schooling_years"
+      optional_fields:
+        - "campus"
+        - "language_requirement"
+        - "single_subject_requirement"
+        - "physical_exam_requirement"
+        - "major_adjustment_scope"
+
+default_volunteer_unit:
+  unit_type: "待核对"
+  grain_options:
+    - "institution"
+    - "institution_major_group"
+    - "major"
+    - "major_class"
+  active_grain: "待核对"
+  notes: "需以后续云南省官方志愿设置和招生计划表字段为准。"
+
+withdrawal_policy:
+  status: "unverified"
+  common_reasons: []
+  source_id: null
+  notes: "不得在未采集官方章程和省级规则前输出具体退档原因判断。"
+
+adjustment_policy:
+  status: "unverified"
+  scope: "待核对"
+  source_id: null
+  notes: "专业调剂是否存在、调剂范围和表述必须以当年官方资料确认。"
+
+special_plan_notes:
+  rural_special_plan:
+    enabled: null
+    source_id: null
+    notes: "待核对"
+  ethnic_policy:
+    enabled: null
+    source_id: null
+    notes: "待核对"
+  military_public_security_medical:
+    enabled: null
+    source_id: null
+    notes: "待核对"
+  art_sports:
+    enabled: null
+    source_id: null
+    notes: "待核对"
+
+data_requirements:
+  current_year_required:
+    - "province_policy"
+    - "admission_plan"
+    - "score_distribution"
+  historical_required:
+    - "filing_line"
+    - "major_admission_line"
+  recommended:
+    - "admission_charter"
+    - "university_profile"
+    - "employment_report"
+
+final_review_required:
+  - "云南适配器必须从 draft_unverified 升级为 verified 后，才能被最终方案技能用于候选人报告。"
+  - "普通类批次、志愿单位、投档规则、录取规则和调剂规则必须逐项绑定 source_id。"
+  - "任何未核验字段只能作为采集清单，不得进入最终推荐。"

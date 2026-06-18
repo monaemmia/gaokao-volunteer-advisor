@@ -1,0 +1,44 @@
+{
+  "source_id": "src_major_line_yunnan_2025_kust_mining",
+  "source_type": "major_admission_line",
+  "source_title": "昆明理工大学2025年在滇理工类矿业工程专业录取最低分",
+  "publisher": "昆明理工大学招生办公室",
+  "publisher_level": "university",
+  "publish_date": "2025-08",
+  "crawl_date": "2025-08-20",
+  "year": 2025,
+  "province": "yunnan",
+  "batch": "本科一批",
+  "subject_category": "li",
+  "university_code": "10674",
+  "university_name": "昆明理工大学",
+  "major_code": "081900",
+  "major_name": "矿业工程类",
+  "authority_level": "B1",
+  "source_status": "current",
+  "allowed_uses": ["low_risk", "final_plan"],
+  "forbidden_uses": ["hard_constraints"],
+  "raw_file_path": "data/2025/yunnan/raw/kust_major_lines_2025_yunnan_li.pdf",
+  "parsed_text_path": "data/2025/yunnan/parsed/kust_major_lines_2025_yunnan_li.json",
+  "checksum": "sha256:placeholder_checksum_kust_major_line_2025",
+  "confidence_level": "medium",
+  "verification_notes": [
+    "录取线于录取结束后由院校官方公布，当前为院校招生信息网预告数据",
+    "矿业工程类包含采矿工程、矿物加工工程两个专业，按大类招生后入学分流",
+    "本资料仅含云南省内投档数据，外省需独立采集"
+  ],
+  "extracted_tables": [
+    {
+      "table_id": "tbl_kust_2025_yunnan_li_major_lines",
+      "table_type": "major_line",
+      "file_path": "data/2025/yunnan/parsed/tables/kust_major_lines_2025_yunnan_li.csv",
+      "row_count": 12,
+      "verification_status": "needs_review"
+    }
+  ],
+  "citation_text": "昆明理工大学招办《2025年昆明理工大学在云南省各专业录取情况》，2025年8月",
+  "related_source_ids": [
+    "src_admission_plan_yunnan_2025_batch1_li",
+    "src_filing_line_yunnan_2025_batch1_li"
+  ]
+}

@@ -65,7 +65,24 @@
     "charter_source": {"type": ["string", "null"]},
     "source_ids": {"type": "array", "items": {"type": "string"}},
     "source_conflict": {"type": ["boolean", "null"]},
-    "tags": {"type": "array", "items": {"type": "string"}}
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "school_province": {"type": ["string", "null"], "description": "学校所在省份（用于识别省外院校，区别于投档省份）"},
+    "postgraduate_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "本校保研率（0~1，如0.15表示15%）"},
+    "transfer_major_policy": {
+      "type": ["string", "null"],
+      "enum": ["open", "restricted", "closed", "unknown", null],
+      "description": "转专业政策：open=相对宽松；restricted=有条件限制；closed=基本不允许；unknown=未知"
+    },
+    "transfer_major_difficulty": {
+      "type": ["string", "null"],
+      "enum": ["easy", "medium", "hard", "unknown", null],
+      "description": "转专业实际执行难度（独立于政策文本）"
+    },
+    "adjustment_major_list": {
+      "type": ["array", "null"],
+      "items": {"type": "string"},
+      "description": "服从调剂时可能被分配到的专业列表（来自招生章程或历史数据）"
+    }
   },
   "required": ["unit_id", "province", "year", "university_name", "unit_type"]
 }

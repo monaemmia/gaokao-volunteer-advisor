@@ -1,0 +1,74 @@
+{
+  "major_name": "软件工程",
+  "major_category": "软件工程",
+  "major_code": "",
+  "discipline_gate": "理工",
+  "study_profile": {
+    "ability_tags": [
+      "math_high",
+      "programming_high",
+      "stress_high"
+    ],
+    "learning_notes": "数学（高数/线代/离散/概率）、编程语言、算法、操作系统、数据库。",
+    "lab_required": false,
+    "internship_required": true
+  },
+  "career_profile": {
+    "exit_tags": [
+      "internet_tech",
+      "enterprise_tech",
+      "public_sector"
+    ],
+    "representative_exits": [
+      "互联网大厂",
+      "软件企业",
+      "银行科技部门",
+      "政府信息化岗",
+      "考公（部分岗）"
+    ],
+    "undergraduate_employability": "strong",
+    "career_notes": "本科就业出口极广，但行情与供需波动有关；头部岗位竞争激烈。"
+  },
+  "dependency_profile": {
+    "education_dependency_tags": [
+      "undergraduate_employment_strong",
+      "school_dependency_high"
+    ],
+    "postgraduate_dependency": "low",
+    "school_dependency": "high",
+    "city_dependency": "high",
+    "family_resource_dependency": "low"
+  },
+  "fit_profile": {
+    "recommended_for": [
+      "数学和逻辑能力较强，接受编程学习，可接受竞争激烈环境。"
+    ],
+    "not_recommended_for": [
+      "明确排斥编程",
+      "或家庭无法支持读研且普通院校竞争力不足。"
+    ],
+    "candidate_fit_score": 7.0,
+    "candidate_fit_notes": "本科就业强，符合家庭要求"
+  },
+  "risk_profile": {
+    "risk_tags": [
+      "hot_name_weak_training"
+    ],
+    "adjustment_regret_risk": "medium",
+    "risk_notes": "不同学校培养质量差异大；普通院校需关注实训条件。"
+  },
+  "decision_notes": {
+    "recommended_conditions": "数学和逻辑能力较强，接受编程学习，可接受竞争激烈环境。",
+    "not_recommended_conditions": "明确排斥编程；或家庭无法支持读研且普通院校竞争力不足。",
+    "alternatives": [
+      "信息管理与信息系统",
+      "电子信息工程",
+      "通信工程"
+    ]
+  },
+  "evidence": {
+    "source_ids": [],
+    "rule_based": true,
+    "gaps": []
+  }
+}

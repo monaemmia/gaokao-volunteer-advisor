@@ -137,14 +137,18 @@
       ],
       "source_level": "A1",
       "official_plan_source": "src_admission_plan_yunnan_2026_plan_sample",
-      "charter_source": "src_province_policy_yunnan_2026_policy_sample",
+      "charter_source": null,
       "source_ids": [
         "src_admission_plan_yunnan_2026_plan_sample",
         "src_province_policy_yunnan_2026_policy_sample",
         "src_major_admission_line_yunnan_2023_2025_sample"
       ],
       "source_conflict": false,
-      "tags": ["employment_friendly", "state_grid_related"]
+      "tags": ["employment_friendly", "state_grid_related"],
+      "school_province": "云南",
+      "postgraduate_rate": 0.22,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium"
     },
     {
       "unit_id": "ynu_computer_2026_sample",
@@ -186,14 +190,17 @@
       ],
       "source_level": "A1",
       "official_plan_source": "src_admission_plan_yunnan_2026_plan_sample",
-      "charter_source": "src_province_policy_yunnan_2026_policy_sample",
+      "charter_source": null,
       "source_ids": [
         "src_admission_plan_yunnan_2026_plan_sample",
         "src_province_policy_yunnan_2026_policy_sample",
         "src_major_admission_line_yunnan_2023_2025_sample"
       ],
       "source_conflict": false,
-      "tags": ["hot_major"]
+      "tags": ["hot_major"],
+      "school_province": "云南",
+      "transfer_major_policy": "open",
+      "transfer_major_difficulty": "medium"
     },
     {
       "unit_id": "ynu_energy_2026_sample",
@@ -235,14 +242,17 @@
       ],
       "source_level": "A1",
       "official_plan_source": "src_admission_plan_yunnan_2026_plan_sample",
-      "charter_source": "src_province_policy_yunnan_2026_policy_sample",
+      "charter_source": null,
       "source_ids": [
         "src_admission_plan_yunnan_2026_plan_sample",
         "src_province_policy_yunnan_2026_policy_sample",
         "src_major_admission_line_yunnan_2023_2025_sample"
       ],
       "source_conflict": false,
-      "tags": ["employment_friendly", "energy_industry"]
+      "tags": ["employment_friendly", "energy_industry"],
+      "school_province": "云南",
+      "postgraduate_rate": 0.04,
+      "transfer_major_policy": "closed"
     },
     {
       "unit_id": "ynu_material_2026_sample",
@@ -284,14 +294,17 @@
       ],
       "source_level": "A1",
       "official_plan_source": "src_admission_plan_yunnan_2026_plan_sample",
-      "charter_source": "src_province_policy_yunnan_2026_policy_sample",
+      "charter_source": null,
       "source_ids": [
         "src_admission_plan_yunnan_2026_plan_sample",
         "src_province_policy_yunnan_2026_policy_sample",
         "src_major_admission_line_yunnan_2023_2025_sample"
       ],
       "source_conflict": false,
-      "tags": ["contains_rejected_major"]
+      "tags": ["contains_rejected_major"],
+      "school_province": "云南",
+      "transfer_major_policy": "restricted",
+      "adjustment_major_list": ["护理学", "临床医学"]
     },
     {
       "unit_id": "ynu_nursing_2026_sample",
@@ -332,14 +345,15 @@
       ],
       "source_level": "A1",
       "official_plan_source": "src_admission_plan_yunnan_2026_plan_sample",
-      "charter_source": "src_province_policy_yunnan_2026_policy_sample",
+      "charter_source": null,
       "source_ids": [
         "src_admission_plan_yunnan_2026_plan_sample",
         "src_province_policy_yunnan_2026_policy_sample",
         "src_major_admission_line_yunnan_2023_2025_sample"
       ],
       "source_conflict": false,
-      "tags": ["rejected_major"]
+      "tags": ["rejected_major"],
+      "school_province": "云南"
     }
   ],
   "expected_focus": [

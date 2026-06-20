@@ -1,0 +1,44 @@
+{
+  "source_id": "src_score_dist_yunnan_2025_physics_300_450",
+  "source_type": "score_distribution",
+  "source_title": "云南省2025年高考物理类一分一段表（300-450分段）",
+  "publisher": "云南省招生考试院",
+  "publisher_level": "provincial",
+  "publish_date": "2025-06-28",
+  "crawl_date": "2025-06-18",
+  "year": 2025,
+  "province": "yunnan",
+  "subject_category": "physics",
+  "authority_level": "B1",
+  "source_status": "current",
+  "allowed_uses": [
+    "low_risk",
+    "final_plan"
+  ],
+  "forbidden_uses": [
+    "hard_constraints"
+  ],
+  "raw_file_path": "data/2025/yunnan/raw/yunnan_score_dist_2025_physics.pdf",
+  "parsed_text_path": "data/2025/yunnan/parsed/tables/score_dist_2025_physics_300_450.csv",
+  "checksum": "sha256:placeholder_score_dist_300_450",
+  "confidence_level": "medium",
+  "verification_notes": [
+    "409-450分段数据来自官方已公布一分一段表（exact）",
+    "300-408分段为基于趋势估算（estimated），需等待官方完整版核实",
+    "总分满分750：语文150、数学150、英语150、物理100、再选科目2门各100（等级赋分）",
+    "2025年为云南新高考首年，一分一段分类别为物理类/历史类"
+  ],
+  "extracted_tables": [
+    {
+      "table_id": "tbl_yunnan_2025_physics_score_dist_300_450",
+      "table_type": "score_distribution",
+      "file_path": "parsed/tables/score_dist_2025_physics_300_450.csv",
+      "row_count": 151,
+      "verification_status": "needs_review"
+    }
+  ],
+  "citation_text": "云南省招生考试院《2025年云南省高考物理类成绩分段统计表》，2025年6月28日",
+  "related_source_ids": [
+    "src_score_dist_yunnan_2025_li"
+  ]
+}

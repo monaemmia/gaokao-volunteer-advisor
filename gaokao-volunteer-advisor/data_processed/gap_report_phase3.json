@@ -1,0 +1,263 @@
+{
+  "phase": "phase3_gap_report",
+  "total_schools": 90,
+  "tier_counts": {
+    "A": 9,
+    "B": 17,
+    "C": 64
+  },
+  "complete_schools_layer1": 2,
+  "completeness_pct": 2.2,
+  "ab_tier_gaps": {
+    "university_code": {
+      "missing": 3,
+      "total": 26,
+      "pct": 11.5
+    },
+    "official_website": {
+      "missing": 3,
+      "total": 26,
+      "pct": 11.5
+    },
+    "admission_website": {
+      "missing": 24,
+      "total": 26,
+      "pct": 92.3
+    },
+    "founded_year": {
+      "missing": 0,
+      "total": 26,
+      "pct": 0.0
+    },
+    "district": {
+      "missing": 1,
+      "total": 26,
+      "pct": 3.8
+    },
+    "contact_phone": {
+      "missing": 26,
+      "total": 26,
+      "pct": 100.0
+    },
+    "postgraduate_rate": {
+      "missing": 26,
+      "total": 26,
+      "pct": 100.0
+    },
+    "discipline_ranking": {
+      "missing": 26,
+      "total": 26,
+      "pct": 100.0
+    },
+    "strong_disciplines": {
+      "missing": 21,
+      "total": 26,
+      "pct": 80.8
+    },
+    "strong_undergraduate_majors": {
+      "missing": 26,
+      "total": 26,
+      "pct": 100.0
+    },
+    "national_feature_majors": {
+      "missing": 26,
+      "total": 26,
+      "pct": 100.0
+    },
+    "employment_rate_recent": {
+      "missing": 26,
+      "total": 26,
+      "pct": 100.0
+    },
+    "employment_regions": {
+      "missing": 26,
+      "total": 26,
+      "pct": 100.0
+    },
+    "employment_industries": {
+      "missing": 26,
+      "total": 26,
+      "pct": 100.0
+    },
+    "key_employers": {
+      "missing": 26,
+      "total": 26,
+      "pct": 100.0
+    },
+    "average_starting_salary": {
+      "missing": 26,
+      "total": 26,
+      "pct": 100.0
+    },
+    "transfer_major_policy": {
+      "missing": 26,
+      "total": 26,
+      "pct": 100.0
+    }
+  },
+  "c_tier_gaps": {
+    "university_code": {
+      "missing": 61,
+      "total": 64,
+      "pct": 95.3
+    },
+    "official_website": {
+      "missing": 63,
+      "total": 64,
+      "pct": 98.4
+    },
+    "admission_website": {
+      "missing": 64,
+      "total": 64,
+      "pct": 100.0
+    },
+    "founded_year": {
+      "missing": 63,
+      "total": 64,
+      "pct": 98.4
+    },
+    "district": {
+      "missing": 51,
+      "total": 64,
+      "pct": 79.7
+    },
+    "contact_phone": {
+      "missing": 64,
+      "total": 64,
+      "pct": 100.0
+    }
+  },
+  "urgent_schools": [
+    {
+      "school_name": "曲靖健康医学院",
+      "university_code": "TBD",
+      "data_tier": "B",
+      "missing_fields_count": 16
+    },
+    {
+      "school_name": "丽江师范学院",
+      "university_code": "TBD",
+      "data_tier": "B",
+      "missing_fields_count": 15
+    },
+    {
+      "school_name": "德宏师范学院",
+      "university_code": "TBD",
+      "data_tier": "B",
+      "missing_fields_count": 15
+    },
+    {
+      "school_name": "云南农业大学",
+      "university_code": "10676",
+      "data_tier": "A",
+      "missing_fields_count": 13
+    },
+    {
+      "school_name": "西南林业大学",
+      "university_code": "10677",
+      "data_tier": "A",
+      "missing_fields_count": 13
+    },
+    {
+      "school_name": "大理大学",
+      "university_code": "10679",
+      "data_tier": "B",
+      "missing_fields_count": 13
+    },
+    {
+      "school_name": "昭通学院",
+      "university_code": "11392",
+      "data_tier": "B",
+      "missing_fields_count": 13
+    },
+    {
+      "school_name": "曲靖师范学院",
+      "university_code": "10684",
+      "data_tier": "B",
+      "missing_fields_count": 13
+    },
+    {
+      "school_name": "普洱学院",
+      "university_code": "10685",
+      "data_tier": "B",
+      "missing_fields_count": 13
+    },
+    {
+      "school_name": "保山学院",
+      "university_code": "11391",
+      "data_tier": "B",
+      "missing_fields_count": 13
+    },
+    {
+      "school_name": "红河学院",
+      "university_code": "10687",
+      "data_tier": "B",
+      "missing_fields_count": 13
+    },
+    {
+      "school_name": "云南艺术学院",
+      "university_code": "10690",
+      "data_tier": "B",
+      "missing_fields_count": 13
+    },
+    {
+      "school_name": "玉溪师范学院",
+      "university_code": "11390",
+      "data_tier": "B",
+      "missing_fields_count": 13
+    },
+    {
+      "school_name": "楚雄师范学院",
+      "university_code": "11389",
+      "data_tier": "B",
+      "missing_fields_count": 13
+    },
+    {
+      "school_name": "云南警官学院",
+      "university_code": "11388",
+      "data_tier": "B",
+      "missing_fields_count": 13
+    },
+    {
+      "school_name": "昆明学院",
+      "university_code": "11393",
+      "data_tier": "B",
+      "missing_fields_count": 13
+    },
+    {
+      "school_name": "文山学院",
+      "university_code": "11390",
+      "data_tier": "B",
+      "missing_fields_count": 13
+    },
+    {
+      "school_name": "滇西科技师范学院",
+      "university_code": "14090",
+      "data_tier": "B",
+      "missing_fields_count": 13
+    },
+    {
+      "school_name": "滇西应用技术大学",
+      "university_code": "14623",
+      "data_tier": "B",
+      "missing_fields_count": 13
+    },
+    {
+      "school_name": "云南大学",
+      "university_code": "10673",
+      "data_tier": "A",
+      "missing_fields_count": 12
+    }
+  ],
+  "codes_still_missing": 64,
+  "websites_still_missing": 66,
+  "admission_sites_still_missing": 88,
+  "next_steps": [
+    "1. 教育部官网下载《全国高等学校名单》最新版，补齐全部院校代码",
+    "2. 对A档9所学校，逐校打开招生网验证admission_website",
+    "3. 下载A/B档学校2024届毕业生就业质量报告PDF",
+    "4. 从就业报告中提取：就业率、去向地区、主要雇主、升学率、平均薪资",
+    "5. 查询教育部学科评估结果，填入discipline_ranking",
+    "6. 从学校教务处网站获取转专业政策"
+  ]
+}

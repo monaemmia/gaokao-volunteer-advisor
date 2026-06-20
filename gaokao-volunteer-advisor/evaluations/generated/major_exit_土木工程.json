@@ -1,0 +1,71 @@
+{
+  "major_name": "土木工程",
+  "major_category": "土木工程",
+  "major_code": "",
+  "discipline_gate": "理工",
+  "study_profile": {
+    "ability_tags": [
+      "physics_high",
+      "math_high",
+      "stress_high"
+    ],
+    "learning_notes": "结构力学、材料力学、建筑制图、施工组织；实习和现场工作量大。",
+    "lab_required": true,
+    "internship_required": true
+  },
+  "career_profile": {
+    "exit_tags": [
+      "manufacturing_tech",
+      "state_owned_enterprise"
+    ],
+    "representative_exits": [
+      "施工企业（八大央企）",
+      "设计院",
+      "监理单位",
+      "政府工程管理部门"
+    ],
+    "undergraduate_employability": "medium",
+    "career_notes": "本科就业可入行，但行业周期性明显，头部国企竞争力强，地产下行对民企影响大。"
+  },
+  "dependency_profile": {
+    "education_dependency_tags": [
+      "undergraduate_employment_strong"
+    ],
+    "postgraduate_dependency": "low",
+    "school_dependency": "medium",
+    "city_dependency": "medium",
+    "family_resource_dependency": "low"
+  },
+  "fit_profile": {
+    "recommended_for": [
+      "接受工地现场，目标施工国企或政府部门。"
+    ],
+    "not_recommended_for": [
+      "明确排斥工地/现场",
+      "家庭有较强排斥。"
+    ],
+    "candidate_fit_score": 5.0,
+    "candidate_fit_notes": "与考生目标基本匹配"
+  },
+  "risk_profile": {
+    "risk_tags": [
+      "ordinary_university_caution"
+    ],
+    "adjustment_regret_risk": "medium",
+    "risk_notes": "行业景气度需关注；需确认考生接受现场/工地环境。"
+  },
+  "decision_notes": {
+    "recommended_conditions": "接受工地现场，目标施工国企或政府部门。",
+    "not_recommended_conditions": "明确排斥工地/现场；家庭有较强排斥。",
+    "alternatives": [
+      "电气工程及其自动化",
+      "机械工程",
+      "工程管理（改方向）"
+    ]
+  },
+  "evidence": {
+    "source_ids": [],
+    "rule_based": true,
+    "gaps": []
+  }
+}

@@ -10,6 +10,7 @@ __all__ = [
     "fit_scorer",
     "major_exit_analyzer",
     "plan_generator",
+    "explanation_builder",
     "report_writer",
     "final_reviewer",
     "demo_pipeline",

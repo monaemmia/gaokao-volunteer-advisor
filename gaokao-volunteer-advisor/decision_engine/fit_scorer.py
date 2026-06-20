@@ -54,14 +54,34 @@ ADJUSTMENT_RISK_SCORES: dict[str, float] = {
 
 # Career goal keywords → major name/category keywords that benefit the goal.
 _CAREER_GOAL_MAJOR_PATTERNS: dict[str, list[str]] = {
-    "电网":   ["电气工程及其自动化", "能源与动力工程", "自动化", "通信工程", "电气类", "能源动力类"],
-    "国企":   ["电气", "机械", "自动化", "土木", "水利", "能源动力", "会计", "财务", "工商管理"],
+    "电网":   ["电气工程及其自动化", "能源与动力工程", "自动化", "通信工程", "电气类", "能源动力类",
+               "发电厂及电力系统", "供用电技术", "电力系统自动化", "电力系统继电保护",
+               "输配电工程技术", "新能源装备技术"],
+    "国企":   ["电气", "机械", "自动化", "土木", "水利", "能源动力", "会计", "财务", "工商管理",
+               "数控技术", "机电一体化", "智能制造装备技术"],
     "考公":   ["法学", "行政管理", "汉语言文学", "会计", "统计", "计算机", "管理类"],
     "考编":   ["法学", "行政管理", "汉语言文学", "教育", "师范", "管理类"],
     "教师":   ["师范", "教育学", "汉语言文学", "数学与应用数学", "英语"],
     "互联网": ["计算机科学与技术", "软件工程", "人工智能", "数据科学", "信息安全", "计算机类"],
-    "医院":   ["临床医学", "口腔医学", "护理学", "医学检验技术", "医学影像", "医学类"],
+    "医院":   ["临床医学", "口腔医学", "护理学", "医学检验技术", "医学影像", "医学类",
+               "针灸推拿", "中药学", "药学", "康复治疗技术", "助产"],
     "本科就业": [],  # checked via undergraduate_employability tags instead
+    # Vocational / 专科就业 targets
+    "技术岗位": ["数控技术", "机电一体化", "智能制造装备技术", "新能源汽车技术",
+                "汽车检测与维修", "发电厂及电力系统", "供用电技术",
+                "电力系统自动化", "工程测量技术", "测绘地理信息技术"],
+    "电力运维": ["发电厂及电力系统", "供用电技术", "电力系统自动化",
+                "电力系统继电保护", "输配电工程技术", "新能源装备技术",
+                "水电站机电设备与自动化", "电气自动化技术"],
+    "医护岗位": ["临床医学", "口腔医学", "护理学", "护理", "助产",
+                "针灸推拿", "中药学", "药学", "康复治疗技术", "医学检验技术",
+                "医学影像技术", "预防医学"],
+    "制造岗位": ["数控技术", "机电一体化", "智能制造装备技术", "新能源汽车技术",
+                "汽车检测与维修", "机械设计与制造", "电气自动化技术"],
+    "专科就业": ["发电厂及电力系统", "供用电技术", "电力系统自动化", "数控技术",
+                "机电一体化", "新能源汽车技术", "护理", "针灸推拿",
+                "中药学", "工程测量技术", "烹饪工艺与营养", "铁道交通运营管理",
+                "学前教育", "市场营销", "现代物流管理"],
 }
 
 # Candidate career_goals keywords → detected strategy name.
@@ -76,14 +96,22 @@ _STRATEGY_SIGNAL_MAP: list[tuple[list[str], str]] = [
 
 # University-level-string → school_platform score.
 _SCHOOL_LEVEL_SCORES: dict[str, float] = {
-    "顶尖":   10.0,
-    "985":    9.0,
-    "211":    8.0,
-    "双一流": 7.5,
-    "省属强": 6.0,
-    "普通公办": 5.0,
-    "民办":   2.0,
-    "专科":   1.0,
+    "顶尖":       10.0,
+    "985":         9.0,
+    "211":         8.0,
+    "双一流":      7.5,
+    "省属强":      6.0,
+    "普通公办":     5.0,
+    "国家双高A档":  7.0,
+    "国家双高B档":  6.0,
+    "国家双高C档":  5.0,
+    "国家示范高职":  5.5,
+    "国家骨干高职":  4.5,
+    "省属重点高职":  4.0,
+    "省示范高职":    3.5,
+    "普通公办专科":  3.0,
+    "民办":         2.0,
+    "专科":         1.0,    # fallback when no further detail
 }
 
 
@@ -106,13 +134,29 @@ def _detect_strategy(candidate: dict[str, Any]) -> str:
     for keywords, strategy in _STRATEGY_SIGNAL_MAP:
         if any(kw in text for text in signal_pool for kw in keywords if kw in text):
             return strategy
-    return "employment_first"
+    # Default based on risk_preference; fallback to safety_first (not employment_first)
+    risk_pref = str(candidate.get("risk_preference") or "")
+    if any(kw in risk_pref for kw in ("进取", "冲", "激进", "博")):
+        return "school_platform"
+    return "safety_first"
 
 
 def _score_admission_safety(risk_result: dict[str, Any]) -> tuple[float, str]:
     level = risk_result.get("admission_risk", "S2")
+    confidence = risk_result.get("confidence", "medium")
     score = ADMISSION_RISK_SCORES.get(level, 4.0)
-    return score, f"录取风险 {level}"
+    if confidence == "none":
+        score = 0.0
+        note = f"录取风险 {level}（无历史位次数据，本维度无效）"
+    elif confidence == "low":
+        score = max(0.0, score - 2.0)
+        note = f"录取风险 {level}（低置信度：数据或章程不足，-2分惩罚）"
+    elif confidence == "medium":
+        score = max(0.0, score - 0.5)
+        note = f"录取风险 {level}（中等置信度，-0.5分）"
+    else:
+        note = f"录取风险 {level}（高置信度）"
+    return score, note
 
 
 def _score_adjustment_safety(risk_result: dict[str, Any]) -> tuple[float, str]:
@@ -226,7 +270,19 @@ def _score_school_platform(candidate: dict[str, Any], unit: dict[str, Any]) -> t
     fc = candidate.get("family_constraints") or {}
     if fc.get("can_accept_private_college") is False and score <= 2.0:
         score = 1.0
-    return score, f"学校平台层级：{level_str or '未知'}"
+    note = f"学校平台层级：{level_str or '未知'}"
+    postgrad_rate = unit.get("postgraduate_rate")
+    if postgrad_rate is not None:
+        if postgrad_rate >= 0.30:
+            score = min(10.0, score + 1.5)
+            note += f"；保研率{postgrad_rate:.0%}（高保研池）"
+        elif postgrad_rate >= 0.15:
+            score = min(10.0, score + 0.8)
+            note += f"；保研率{postgrad_rate:.0%}（中等保研池）"
+        elif postgrad_rate < 0.05:
+            score = max(0.0, score - 0.5)
+            note += f"；保研率{postgrad_rate:.0%}（保研率偏低）"
+    return score, note
 
 
 def _score_school_major_strength(candidate: dict[str, Any], unit: dict[str, Any]) -> tuple[float, str]:
@@ -271,12 +327,30 @@ def _score_city_industry_fit(candidate: dict[str, Any], unit: dict[str, Any]) ->
     score = 5.0
     notes: list[str] = []
 
-    city_goal_kws = {
-        "昆明": ["云南", "昆明", "本地", "省内"],
-        "成都": ["四川", "成都"],
-        "广州": ["广东", "广州"],
-        "深圳": ["广东", "深圳"],
+    # ── City-industry tags on the unit (primary differentiator) ──
+    city_tags = unit.get("city_industry_tags") or []
+    unit_tags = unit.get("tags") or []
+    all_tags = [str(t) for t in (*city_tags, *unit_tags)]
+
+    industry_score_map = {
+        "电力产业":       7.5,
+        "能源产业":       7.0,
+        "制造业":         7.0,
+        "交通物流":       6.5,
+        "医疗健康":       7.0,
+        "信息技术":       8.0,
+        "矿业冶金":       6.5,
+        "旅游服务":       5.5,
+        "现代农业":       5.5,
+        "教育":           6.0,
+        "财经商贸":       6.5,
     }
+    for tag, boost in industry_score_map.items():
+        if tag in all_tags:
+            score = max(score, boost)
+            notes.append(f"城市产业标签：{tag}")
+
+    # ── near-home requirement ──
     fc = candidate.get("family_constraints") or {}
     if fc.get("must_near_home"):
         candidate_province = candidate.get("province") or ""
@@ -288,8 +362,9 @@ def _score_city_industry_fit(candidate: dict[str, Any], unit: dict[str, Any]) ->
             score = max(0.0, score - 2.0)
             notes.append("考生要求近家，但院校不在本省")
 
+    # ── goal-based adjustments ──
     for goal in goals:
-        if "电网" in goal:
+        if "电网" in goal and "电力产业" not in all_tags:
             score = min(10.0, score + 1.0)
             notes.append("电网岗位城市分布广，城市依赖度中等")
         if "国企" in goal:

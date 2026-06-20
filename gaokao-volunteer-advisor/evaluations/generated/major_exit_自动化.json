@@ -1,0 +1,71 @@
+{
+  "major_name": "自动化",
+  "major_category": "自动化",
+  "major_code": "",
+  "discipline_gate": "理工",
+  "study_profile": {
+    "ability_tags": [
+      "physics_high",
+      "math_high",
+      "programming_high"
+    ],
+    "learning_notes": "控制理论、单片机、PLC、机器人；偏向工程实践。",
+    "lab_required": true,
+    "internship_required": true
+  },
+  "career_profile": {
+    "exit_tags": [
+      "manufacturing_tech",
+      "enterprise_tech",
+      "state_owned_enterprise",
+      "power_grid"
+    ],
+    "representative_exits": [
+      "工业自动化企业",
+      "电网",
+      "机器人/智能制造",
+      "工控系统",
+      "新能源企业"
+    ],
+    "undergraduate_employability": "strong",
+    "career_notes": "就业面广，本科即可入行制造业技术岗，向计算机方向转型也有空间。"
+  },
+  "dependency_profile": {
+    "education_dependency_tags": [
+      "undergraduate_employment_strong"
+    ],
+    "postgraduate_dependency": "low",
+    "school_dependency": "medium",
+    "city_dependency": "low",
+    "family_resource_dependency": "low"
+  },
+  "fit_profile": {
+    "recommended_for": [
+      "接受工业/制造场景，有意进入电网或自动化领域。"
+    ],
+    "not_recommended_for": [
+      "明确只想做纯互联网软件开发。"
+    ],
+    "candidate_fit_score": 7.0,
+    "candidate_fit_notes": "本科就业强，符合家庭要求"
+  },
+  "risk_profile": {
+    "risk_tags": [],
+    "adjustment_regret_risk": "low",
+    "risk_notes": "出口与电气工程相近，调剂进入可接受度较高。"
+  },
+  "decision_notes": {
+    "recommended_conditions": "接受工业/制造场景，有意进入电网或自动化领域。",
+    "not_recommended_conditions": "明确只想做纯互联网软件开发。",
+    "alternatives": [
+      "电气工程及其自动化",
+      "机械工程",
+      "计算机科学与技术"
+    ]
+  },
+  "evidence": {
+    "source_ids": [],
+    "rule_based": true,
+    "gaps": []
+  }
+}

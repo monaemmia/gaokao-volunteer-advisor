@@ -1,75 +1,134 @@
 ---
 name: gaokao-source-governance
-description: "Source governance and evidence management for Gaokao planning. Use when Codex needs to classify official and third-party sources, decide whether data may support hard admission rules, create source_document records, bind source_ids to claims, or prevent unofficial data from being used as final evidence."
+description: "Source recording and evidence quality management for Gaokao planning. Use when Codex needs to record what data was found, where it came from, and whether it is authoritative enough to support hard admission rules or final plan decisions. In the dynamic collection model, this skill documents sources found during real-time search rather than pre-validating a static data package."
 ---
 
 # Gaokao Source Governance
 
 ## Role
 
-Decide whether a source can be used and how it should be recorded. Hard constraints require A0/A1 evidence.
-When a data package exists for the planning year, cross-validate case sources against it to detect missing IDs, authority conflicts, and use-coverage gaps.
+Record and classify the sources found during data collection. Determine whether each source is authoritative enough to support hard decisions (招生规则、录取方案). Flag sources that are too weak for hard use.
+
+In the dynamic collection model: source governance happens **alongside** data collection, not as a separate pre-step. Each time a piece of data is found, record its source and assess its authority level.
+
+---
 
 ## Workflow
 
-1. Identify source publisher, year, province, school, document type, and retrieval path.
-2. Classify authority level with `source_priority.yaml`.
-3. Decide allowed uses: hard rule, supporting context, cross-check only, or lead only.
-4. Create or update a `source_document` record.
-5. Validate source records with the deterministic script when records are available.
-6. If a data package exists for the planning year, run package cross-validation.
-7. Flag conflicts, stale year, unverifiable claims, and third-party-only evidence.
+### Step 1 — For Each Piece of Data Found, Record a Source Entry
 
-## Script Entries
-
-### Inline source validation only
-
-```powershell
-python -m decision_engine.validate_source --input <case-or-source-json> --output <validation-json>
+```
+来源记录:
+  数据类型: [省级政策 / 招生计划 / 历史位次 / 章程 / 专业信息]
+  来源URL: [实际找到的网址]
+  发布机构: [省招考院 / 学校官网 / 阳光高考 / 第三方]
+  发布时间: [年份 or 具体日期]
+  权威等级: [A0 / A1 / B1 / B2 / C]
+  允许用途: [硬约束 / 位次估算 / 参考 / 不可用于最终方案]
 ```
 
-### Inline validation + data package cross-check (recommended when a package exists)
+### Step 2 — Classify Authority Level
 
-```powershell
-python -m decision_engine.validate_source \
-  --input <case-or-source-json> \
-  --package-manifest data/{year}/{province}/manifest.json \
-  --output <validation-json>
+| Level | Description | Allowed uses |
+|-------|-------------|-------------|
+| A0 | 国家级官方当年文件（教育部、国家招办） | All uses including hard rules |
+| A1 | 省级官方当年文件 or 当年高校官方章程 | All uses including hard rules |
+| B1 | 官方历年数据（往年位次、历年计划） | Risk estimation, historical analysis |
+| B2 | 官方描述性文件（学校官网专业介绍等） | Context only, not hard rules |
+| C | 第三方平台汇总（阳光高考数据、掌上高考等） | Reference and cross-check only |
+
+**Hard rules require A0 or A1.** B1/B2/C sources cannot be the sole basis for exclude/not_as_safety decisions.
+
+### Step 3 — Flag Weak or Missing Sources
+
+| Situation | Action |
+|-----------|--------|
+| Hard rule based on B2 or C source | Flag `manual_review_required` |
+| Key data found only on third-party platform | Note as C-level; seek official confirmation |
+| No source found for a required data type | Mark field as missing; apply conservative default |
+| Source URL returns 404 or is inaccessible | Try alternate search; note "source inaccessible" |
+| Source is from a different year than the plan year | Mark as B1 (historical); flag for current-year verification |
+
+### Step 4 — Cross-Check When Multiple Sources Exist
+
+If the same data is found from multiple sources and they conflict (e.g., two different plan counts):
+- Use the higher-authority source
+- Flag the conflict explicitly
+- Set `source_conflict: true` on the affected unit
+
+---
+
+## Source Record Format
+
+```json
+{
+  "source_id": "src_[type]_[province]_[year]_[school_or_scope]",
+  "source_type": "province_policy | admission_plan | admission_charter | major_admission_line | major_info",
+  "source_title": "...",
+  "publisher": "...",
+  "publisher_level": "national | provincial | university | third_party",
+  "publish_date": "YYYY-MM or YYYY",
+  "year": 2026,
+  "authority_level": "A0 | A1 | B1 | B2 | C",
+  "source_status": "current | verified_historical | prior_year_fallback | third_party",
+  "allowed_uses": ["hard_constraints", "final_plan", "low_risk", "reference_only"],
+  "source_url": "https://...",
+  "retrieval_date": "2026-06-19",
+  "confidence_level": "high | medium | low"
+}
 ```
 
-Package cross-check additionally reports:
-- `unresolved_ids` — source_ids referenced in the case but not found in either inline records or the package
-- `verified_by_package` — inline records confirmed by the package
-- `inline_only_ids` — inline records not yet in the package
-- `package_only_ids` — package sources not referenced by the case
-- `authority_conflicts` — authority_level or source_status mismatches between inline and package
-- Per-use coverage: which downstream uses (hard_constraints, final_plan, low_risk, etc.) are covered by resolved sources
+## Per-Unit Source Summary (写入 admission_unit.source_records)
 
-Use the script before downstream skills rely on `source_id`, `authority_level`, `allowed_uses`, or `source_status`.
-Treat any `unresolved_ids` as a blocker for hard constraints and final plan evidence.
+每个招生单元在 `gaokao-admission-unit` Step 4 完成后，应在 JSON 中写入 `source_records` 字段，用于报告层引用：
 
-## Source Resolution Logic (source_linker)
+```json
+"source_records": {
+  "admission_plan": {
+    "url": "https://...",
+    "year": 2026,
+    "authority_level": "A1",
+    "note": "学校官网当年分省计划"
+  },
+  "charter": {
+    "url": "https://...",
+    "year": 2025,
+    "authority_level": "A1",
+    "note": "上年章程，当年尚未发布",
+    "status": "prior_year_fallback"
+  },
+  "historical_ranks": [
+    {"year": 2024, "url": "https://...", "authority_level": "A1"},
+    {"year": 2023, "url": "https://...", "authority_level": "B1"},
+    {"year": 2022, "url": "https://...", "authority_level": "B1"}
+  ]
+}
+```
 
-The linker resolves sources from three paths:
-- **inline + package**: source_id is in both → use inline record, confirm match with package
-- **inline only**: source_id is in case but not in package → accepted but flag as unverified against package
-- **package only**: source_id is in package but not referenced by case → informational, not an error
-- **unresolved**: source_id referenced in case but not in either → blocking
+`gaokao-explanation-builder` 和 `gaokao-report-writer` 从此字段提取引用内容。若 `source_records` 缺失，报告层只能标注"来源未记录"。
+
+---
+
+## Script Entry (Optional)
+
+For structured source validation when JSON input is available:
+
+```powershell
+python -m decision_engine.validate_source --input <case.json> --output <validation.json>
+```
+
+---
 
 ## Shared Resources
 
 | File | Purpose |
 |------|---------|
-| `../../shared/config/source_priority.yaml` | Authority levels, allowed uses, conflict rules |
-| `../../shared/schemas/source_document.schema.json` | SourceDocument schema |
-| `../../shared/schemas/data_package_manifest.schema.json` | Data package manifest schema |
-| `../../shared/references/source_governance.md` | Source governance narrative rules |
-| `../../shared/references/decision_engine_usage.md` | All script commands including package validation |
-| `../../decision_engine/validate_source.py` | Inline + package validation script |
-| `../../decision_engine/source_linker.py` | Source resolution and cross-validation logic |
-| `../../decision_engine/data_builder.py` | Data package loader |
+| `../../shared/config/source_priority.yaml` | Authority levels and allowed-use rules |
+| `../../shared/schemas/source_document.schema.json` | Source record schema |
+| `../../shared/references/data_sources.md` | Where to find data and how to assess quality |
 
 ## Boundaries
 
-Do not parse full admission plans or generate recommendations. Return source usability and evidence requirements.
-Do not modify the data package `manifest.json` or `source_index.json`; those are managed by `gaokao-annual-data-builder`.
+- Do not generate source records for data that was not actually found.
+- Do not upgrade a C-level source to A-level based on the source's self-description.
+- Source governance is not a blocker for starting analysis — record as you go, flag gaps at the end.

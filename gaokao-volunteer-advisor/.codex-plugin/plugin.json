@@ -1,4 +1,7 @@
 {
+  "_migrated": true,
+  "_migratedTo": ".claude/plugin.json",
+  "_migrationNote": "This plugin has been converted from Codex format to Claude Code native format. The .claude/ directory contains the active plugin configuration. This file is kept for historical reference only.",
   "name": "gaokao-volunteer-advisor",
   "version": "0.1.0",
   "description": "Multi-skill Gaokao volunteer planning assistant for evidence-based candidate profiling, source governance, admission risk review, plan generation, and report writing.",

@@ -1,0 +1,44 @@
+{
+  "major_name": "护理",
+  "major_category": "",
+  "major_code": "",
+  "study_profile": {
+    "ability_tags": [],
+    "learning_notes": "（知识库未覆盖）"
+  },
+  "career_profile": {
+    "exit_tags": [],
+    "representative_exits": [],
+    "undergraduate_employability": "unclear",
+    "career_notes": "（知识库未覆盖，需人工补充）"
+  },
+  "dependency_profile": {
+    "education_dependency_tags": [],
+    "postgraduate_dependency": "unclear",
+    "school_dependency": "unclear",
+    "city_dependency": "unclear",
+    "family_resource_dependency": "unclear"
+  },
+  "fit_profile": {
+    "recommended_for": [],
+    "not_recommended_for": [],
+    "candidate_fit_notes": "知识库未覆盖，无法生成确定性适配判断。"
+  },
+  "risk_profile": {
+    "risk_tags": [],
+    "adjustment_regret_risk": "unclear",
+    "risk_notes": "（知识库未覆盖）"
+  },
+  "decision_notes": {
+    "recommended_conditions": "",
+    "not_recommended_conditions": "",
+    "alternatives": []
+  },
+  "evidence": {
+    "source_ids": [],
+    "rule_based": true,
+    "gaps": [
+      "专业 '护理' 不在内置知识库中，无法生成确定性出口画像。"
+    ]
+  }
+}

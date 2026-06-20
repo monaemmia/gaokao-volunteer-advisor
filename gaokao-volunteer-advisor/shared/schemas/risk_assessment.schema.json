@@ -23,6 +23,10 @@
         "loosest_min_rank": {"type": ["integer", "null"]},
         "rank_gap_to_median": {"type": ["integer", "null"]},
         "historical_records_count": {"type": ["integer", "null"]},
+        "rank_variance_pct": {"type": ["number", "null"], "description": "位次波动系数（标准差/均值），>0.15视为大小年风险"},
+        "rank_range": {"type": ["integer", "null"], "description": "历史最宽松位次与最严位次之差"},
+        "is_volatile": {"type": ["boolean", "null"], "description": "是否存在大小年波动风险"},
+        "volatile_warning": {"type": ["string", "null"], "description": "大小年风险说明文字"},
         "data_level": {"type": "string"}
       }
     },
@@ -40,6 +44,8 @@
     "can_be_safety": {"type": "boolean"},
     "not_as_safety_reasons": {"type": "array", "items": {"type": "string"}},
     "manual_review_items": {"type": "array", "items": {"type": "string"}},
+    "out_of_province_warning": {"type": ["boolean", "null"], "description": "省外小名额警告"},
+    "out_of_province_notes": {"type": ["string", "null"], "description": "省外招生名额说明"},
     "source_ids": {"type": "array", "items": {"type": "string"}}
   },
   "required": ["unit_id", "admission_risk", "adjustment_risk", "confidence"]

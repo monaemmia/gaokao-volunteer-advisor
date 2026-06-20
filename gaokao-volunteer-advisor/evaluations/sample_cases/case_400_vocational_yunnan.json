@@ -1,0 +1,2872 @@
+{
+  "case_id": "400_vocational_yunnan_physics",
+  "description": "400分云南物理类考生，专科批为主+本科批冲刺，2025数据参考",
+  "candidate_profile": {
+    "candidate_id": "candidate_2026_yunnan_400_physics",
+    "year": 2025,
+    "province": "云南",
+    "exam_model": "3+1+2",
+    "subject_category": "物理类",
+    "selected_subjects": [
+      "物理",
+      "化学",
+      "生物"
+    ],
+    "score": 400,
+    "rank": 134360,
+    "target_batch": "专科批",
+    "single_subject_scores": {
+      "chinese": 95,
+      "math": 88,
+      "foreign_language": 92,
+      "physics": 52,
+      "chemistry": 40,
+      "biology": 33
+    },
+    "foreign_language_type": "英语",
+    "oral_test_status": "not_applicable",
+    "physical_exam_limits": [],
+    "can_accept_adjustment": true,
+    "budget_per_year": 10000,
+    "budget_type": "soft",
+    "preferred_majors": [
+      "电气类",
+      "自动化类",
+      "计算机类",
+      "机电类",
+      "医学技术类"
+    ],
+    "acceptable_majors": [
+      "电气类",
+      "自动化类",
+      "计算机类",
+      "能源动力类",
+      "交通运输类",
+      "机械类",
+      "医学类",
+      "药学类",
+      "护理学类",
+      "农业类",
+      "林业类",
+      "旅游类",
+      "轻工类"
+    ],
+    "rejected_majors": [],
+    "absolutely_rejected_majors": [],
+    "career_goals": [
+      "专科就业",
+      "技术岗位",
+      "可接受工厂/车间"
+    ],
+    "risk_preference": "均衡偏稳",
+    "family_constraints": {
+      "must_undergraduate_employment": true,
+      "can_support_postgraduate": false,
+      "can_accept_private_college": true,
+      "can_accept_sino_foreign": false,
+      "must_near_home": null,
+      "has_industry_resources": []
+    },
+    "negative_constraints": {},
+    "tags": [
+      "employment_first",
+      "vocational_focus",
+      "budget_sensitive"
+    ]
+  },
+  "source_documents": [
+    {
+      "source_id": "src_batch_lines_yunnan_2025_physics",
+      "source_type": "filing_line",
+      "source_title": "云南省2025年高考各批次录取控制分数线（物理类）",
+      "publisher": "云南省招生考试院",
+      "publisher_level": "provincial",
+      "publish_date": "2025-06-25",
+      "year": 2025,
+      "province": "yunnan",
+      "subject_category": "physics",
+      "authority_level": "B1",
+      "allowed_uses": [
+        "hard_constraints",
+        "final_plan"
+      ],
+      "source_status": "current",
+      "confidence_level": "high",
+      "batch": "本科批",
+      "citation_text": "云南省招生考试院《2025年云南省高考录取分数线公告》，2025年6月25日"
+    },
+    {
+      "source_id": "src_score_dist_yunnan_2025_physics_300_450",
+      "source_type": "score_distribution",
+      "source_title": "云南省2025年高考物理类一分一段表（300-450分段）",
+      "publisher": "云南省招生考试院",
+      "publisher_level": "provincial",
+      "publish_date": "2025-06-28",
+      "year": 2025,
+      "province": "yunnan",
+      "subject_category": "physics",
+      "authority_level": "B1",
+      "allowed_uses": [
+        "low_risk",
+        "final_plan"
+      ],
+      "source_status": "current",
+      "confidence_level": "medium",
+      "citation_text": "云南省招生考试院《2025年云南省高考物理类成绩分段统计表》，2025年6月28日"
+    },
+    {
+      "source_id": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "source_type": "admission_plan",
+      "source_title": "云南省2025年普通高校招生计划（本科批430-450分段物理类）",
+      "publisher": "云南省招生考试院",
+      "publisher_level": "provincial",
+      "publish_date": "2025-06-20",
+      "year": 2025,
+      "province": "yunnan",
+      "batch": "本科批",
+      "subject_category": "physics",
+      "authority_level": "A1",
+      "allowed_uses": [
+        "hard_constraints",
+        "final_plan"
+      ],
+      "source_status": "current",
+      "confidence_level": "medium",
+      "citation_text": "云南省招生考试院《2025年云南省普通高校招生计划》"
+    },
+    {
+      "source_id": "src_admission_plan_yunnan_2025_vocational",
+      "source_type": "admission_plan",
+      "source_title": "云南省2025年普通高校招生计划（专科批300-430分段物理类）",
+      "publisher": "云南省招生考试院",
+      "publisher_level": "provincial",
+      "publish_date": "2025-06-20",
+      "year": 2025,
+      "province": "yunnan",
+      "batch": "专科批",
+      "subject_category": "physics",
+      "authority_level": "A1",
+      "allowed_uses": [
+        "hard_constraints",
+        "final_plan"
+      ],
+      "source_status": "current",
+      "confidence_level": "medium",
+      "citation_text": "云南省招生考试院《2025年云南省普通高校招生计划》"
+    }
+  ],
+  "admission_units": [
+    {
+      "unit_id": "yunnan_2025_physics_10679_dali_univ_general",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "10679",
+      "university_name": "大理大学",
+      "unit_type": "院校专业组",
+      "group_code": "DL01",
+      "group_name": "普通类（不限选科专业组）",
+      "majors": [
+        {
+          "major_code": "080901",
+          "major_name": "计算机科学与技术",
+          "major_category": "计算机类"
+        },
+        {
+          "major_code": "070101",
+          "major_name": "数学与应用数学",
+          "major_category": "数学类"
+        }
+      ],
+      "plan_count": 120,
+      "last_year_plan_count": 120,
+      "estimated_total_cost_per_year": 4500,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 98000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 102000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 105000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "ethnic_studies",
+        "medical_education",
+        "provincial_public",
+        "undergrad_cutoff"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.03,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "省属强",
+      "city": "大理",
+      "city_industry_tags": [
+        "医疗健康",
+        "旅游服务",
+        "教育"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_10687_honghe_univ_general",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "10687",
+      "university_name": "红河学院",
+      "unit_type": "院校专业组",
+      "group_code": "HH01",
+      "group_name": "普通类（不限选科专业组）",
+      "majors": [
+        {
+          "major_code": "020401",
+          "major_name": "国际经济与贸易",
+          "major_category": "经济与贸易类"
+        },
+        {
+          "major_code": "080901",
+          "major_name": "计算机科学与技术",
+          "major_category": "计算机类"
+        }
+      ],
+      "plan_count": 180,
+      "last_year_plan_count": 180,
+      "estimated_total_cost_per_year": 4500,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 100000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 104000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 107000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "border_trade",
+        "language_studies",
+        "provincial_public",
+        "undergrad_cutoff"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.02,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "普通公办",
+      "city": "蒙自",
+      "city_industry_tags": [
+        "交通物流",
+        "旅游服务"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_10677_swfu_national_unity",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "10677",
+      "university_name": "西南林业大学",
+      "unit_type": "院校专业组",
+      "group_code": "SWFU01",
+      "group_name": "民族团结进步示范班（化学选科组）",
+      "majors": [
+        {
+          "major_code": "082501",
+          "major_name": "环境工程",
+          "major_category": "环境科学与工程类"
+        },
+        {
+          "major_code": "090502",
+          "major_name": "园林",
+          "major_category": "林学类"
+        }
+      ],
+      "plan_count": 60,
+      "last_year_plan_count": 60,
+      "estimated_total_cost_per_year": 4000,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "化学"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [
+        "少数民族考生限定"
+      ],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 95000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 100000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 103000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "agriculture",
+        "ethnic_only",
+        "forestry",
+        "provincial_public",
+        "undergrad_cutoff"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.05,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "hard",
+      "university_level": "省属强",
+      "city": "昆明",
+      "city_industry_tags": [
+        "现代农业",
+        "教育",
+        "信息技术"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14623_dianxi_voc_undergrad",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "14623",
+      "university_name": "滇西应用技术大学",
+      "unit_type": "院校专业组",
+      "group_code": "DX01",
+      "group_name": "高职本科（不限选科专业组）",
+      "majors": [
+        {
+          "major_code": "080803",
+          "major_name": "机器人工程",
+          "major_category": "自动化类"
+        },
+        {
+          "major_code": "080717",
+          "major_name": "人工智能",
+          "major_category": "计算机类"
+        }
+      ],
+      "plan_count": 200,
+      "last_year_plan_count": 180,
+      "estimated_total_cost_per_year": 5000,
+      "campus": "大理校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 108000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 110000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 112000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "applied_tech",
+        "industry_education_integration",
+        "provincial_public",
+        "undergrad_cutoff"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.0,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "普通公办",
+      "city": "大理",
+      "city_industry_tags": [
+        "旅游服务",
+        "医疗健康",
+        "现代农业"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14623_dianxi_medical_nursing",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "14623",
+      "university_name": "滇西应用技术大学",
+      "unit_type": "院校专业组",
+      "group_code": "DX02",
+      "group_name": "医学护理类（生物选科组）",
+      "majors": [
+        {
+          "major_code": "101101",
+          "major_name": "护理学",
+          "major_category": "护理学类"
+        },
+        {
+          "major_code": "101005",
+          "major_name": "康复治疗学",
+          "major_category": "医学技术类"
+        }
+      ],
+      "plan_count": 80,
+      "last_year_plan_count": 80,
+      "estimated_total_cost_per_year": 5000,
+      "campus": "大理校区",
+      "selected_subject_requirement": [
+        "生物"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": true,
+      "restricts_color_weakness": true,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 105000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 108000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 110000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "applied_tech",
+        "employment_friendly",
+        "industry_education_integration",
+        "medical",
+        "medical_industry",
+        "provincial_public",
+        "stable_demand",
+        "undergrad_cutoff"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.0,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "普通公办",
+      "city": "大理",
+      "city_industry_tags": [
+        "旅游服务",
+        "医疗健康",
+        "现代农业"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_10691_yn_minzu_national_unity",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "10691",
+      "university_name": "云南民族大学",
+      "unit_type": "院校专业组",
+      "group_code": "MZ01",
+      "group_name": "民族团结进步示范班（政治选科组）",
+      "majors": [
+        {
+          "major_code": "030301",
+          "major_name": "社会学",
+          "major_category": "社会学类"
+        },
+        {
+          "major_code": "030401",
+          "major_name": "民族学",
+          "major_category": "民族学类"
+        }
+      ],
+      "plan_count": 50,
+      "last_year_plan_count": 50,
+      "estimated_total_cost_per_year": 4000,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "政治"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [
+        "少数民族考生限定"
+      ],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 101000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 104000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 108000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "ethnic_only",
+        "ethnic_studies",
+        "language_studies",
+        "provincial_public",
+        "public_sector",
+        "undergrad_cutoff"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.04,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "省属强",
+      "city": "昆明",
+      "city_industry_tags": [
+        "教育",
+        "信息技术",
+        "旅游服务"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_10691_yn_minzu_minority_lang",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "10691",
+      "university_name": "云南民族大学",
+      "unit_type": "院校专业组",
+      "group_code": "MZ02",
+      "group_name": "少数民族语言文学（不限选科组）",
+      "majors": [
+        {
+          "major_code": "050104",
+          "major_name": "中国少数民族语言文学",
+          "major_category": "中国语言文学类"
+        }
+      ],
+      "plan_count": 40,
+      "last_year_plan_count": 40,
+      "estimated_total_cost_per_year": 3500,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": true,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [
+        "少数民族考生限定",
+        "民族语言口语测试"
+      ],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 106000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 109000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 112000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "ethnic_only",
+        "ethnic_studies",
+        "language_studies",
+        "oral_test",
+        "provincial_public",
+        "public_sector",
+        "undergrad_cutoff"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.04,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "省属强",
+      "city": "昆明",
+      "city_industry_tags": [
+        "教育",
+        "信息技术",
+        "旅游服务"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_10674_kust_sino_foreign_1",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "10674",
+      "university_name": "昆明理工大学",
+      "unit_type": "院校专业组",
+      "group_code": "KUST_SF01",
+      "group_name": "中外合作办学（不限选科组）",
+      "majors": [
+        {
+          "major_code": "080901",
+          "major_name": "计算机科学与技术(中外合作)",
+          "major_category": "计算机类",
+          "is_high_fee": true
+        },
+        {
+          "major_code": "120102",
+          "major_name": "信息管理与信息系统(中外合作)",
+          "major_category": "管理科学与工程类",
+          "is_high_fee": true
+        }
+      ],
+      "plan_count": 60,
+      "last_year_plan_count": 60,
+      "estimated_total_cost_per_year": 35000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": "英语",
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": true,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 90000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 95000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 100000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "employment_friendly",
+        "engineering",
+        "high_fee",
+        "mining_metallurgy",
+        "sino_foreign",
+        "undergrad_cutoff"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.08,
+      "transfer_major_policy": "closed",
+      "transfer_major_difficulty": "hard",
+      "university_level": "省属强",
+      "city": "昆明",
+      "city_industry_tags": [
+        "制造业",
+        "矿业冶金",
+        "信息技术"
+      ],
+      "school_industry_background": "冶金矿业"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_10674_kust_sino_foreign_2",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "10674",
+      "university_name": "昆明理工大学",
+      "unit_type": "院校专业组",
+      "group_code": "KUST_SF02",
+      "group_name": "中外合作办学（化学选科组）",
+      "majors": [
+        {
+          "major_code": "080401",
+          "major_name": "材料科学与工程(中外合作)",
+          "major_category": "材料类",
+          "is_high_fee": true
+        }
+      ],
+      "plan_count": 40,
+      "last_year_plan_count": 40,
+      "estimated_total_cost_per_year": 35000,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "化学"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": "英语",
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": true,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 95000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 100000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 105000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "employment_friendly",
+        "engineering",
+        "high_fee",
+        "mining_metallurgy",
+        "sino_foreign",
+        "undergrad_cutoff"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.08,
+      "transfer_major_policy": "closed",
+      "transfer_major_difficulty": "hard",
+      "university_level": "省属强",
+      "city": "昆明",
+      "city_industry_tags": [
+        "制造业",
+        "矿业冶金",
+        "信息技术"
+      ],
+      "school_industry_background": "冶金矿业"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14623_dianxi_ethnic",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "14623",
+      "university_name": "滇西应用技术大学",
+      "unit_type": "院校专业组",
+      "group_code": "DX03",
+      "group_name": "民族班（不限选科组）",
+      "majors": [
+        {
+          "major_code": "080803",
+          "major_name": "机器人工程",
+          "major_category": "自动化类"
+        },
+        {
+          "major_code": "080901",
+          "major_name": "计算机科学与技术",
+          "major_category": "计算机类"
+        }
+      ],
+      "plan_count": 50,
+      "last_year_plan_count": 50,
+      "estimated_total_cost_per_year": 5000,
+      "campus": "大理校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [
+        "少数民族考生限定"
+      ],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 106000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 109000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 112000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "applied_tech",
+        "ethnic_only",
+        "industry_education_integration",
+        "provincial_public",
+        "undergrad_cutoff"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.0,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "普通公办",
+      "city": "大理",
+      "city_industry_tags": [
+        "旅游服务",
+        "医疗健康",
+        "现代农业"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_11392_zhaotong_univ_general",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "11392",
+      "university_name": "昭通学院",
+      "unit_type": "院校专业组",
+      "group_code": "ZT01",
+      "group_name": "普通类（不限选科专业组）",
+      "majors": [
+        {
+          "major_code": "081001",
+          "major_name": "土木工程",
+          "major_category": "土木类"
+        },
+        {
+          "major_code": "090101",
+          "major_name": "农学",
+          "major_category": "植物生产类"
+        }
+      ],
+      "plan_count": 200,
+      "last_year_plan_count": 200,
+      "estimated_total_cost_per_year": 4500,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 92000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 97000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 101000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "agriculture",
+        "normal_education",
+        "provincial_public",
+        "undergrad_cutoff"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.01,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "普通公办",
+      "city": "昭通",
+      "city_industry_tags": [
+        "教育",
+        "现代农业"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_10685_puer_univ_general",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "10685",
+      "university_name": "普洱学院",
+      "unit_type": "院校专业组",
+      "group_code": "PE01",
+      "group_name": "普通类（不限选科专业组）",
+      "majors": [
+        {
+          "major_code": "090102",
+          "major_name": "园艺",
+          "major_category": "植物生产类"
+        },
+        {
+          "major_code": "082701",
+          "major_name": "食品科学与工程",
+          "major_category": "食品科学与工程类"
+        }
+      ],
+      "plan_count": 180,
+      "last_year_plan_count": 180,
+      "estimated_total_cost_per_year": 4500,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 94000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 99000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 103000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "agriculture",
+        "normal_education",
+        "provincial_public",
+        "tea_science",
+        "undergrad_cutoff"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.01,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "普通公办",
+      "city": "普洱",
+      "city_industry_tags": [
+        "现代农业",
+        "旅游服务",
+        "教育"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14092_dianxi_sci_tech_general",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "14092",
+      "university_name": "滇西科技师范学院",
+      "unit_type": "院校专业组",
+      "group_code": "DXKJ01",
+      "group_name": "普通类（不限选科专业组）",
+      "majors": [
+        {
+          "major_code": "070101",
+          "major_name": "数学与应用数学",
+          "major_category": "数学类"
+        },
+        {
+          "major_code": "080901",
+          "major_name": "计算机科学与技术",
+          "major_category": "计算机类"
+        }
+      ],
+      "plan_count": 150,
+      "last_year_plan_count": 150,
+      "estimated_total_cost_per_year": 4500,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 96000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 101000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 105000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "normal",
+        "normal_education",
+        "provincial_public",
+        "undergrad_cutoff"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.02,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "普通公办",
+      "city": "临沧",
+      "city_industry_tags": [
+        "教育"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_11390_wenshan_univ_prep",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "11390",
+      "university_name": "文山学院",
+      "unit_type": "院校专业组",
+      "group_code": "WS01",
+      "group_name": "预科班",
+      "majors": [
+        {
+          "major_code": "000000",
+          "major_name": "预科（一年后分流）",
+          "major_category": "preparatory"
+        }
+      ],
+      "plan_count": 60,
+      "last_year_plan_count": 60,
+      "estimated_total_cost_per_year": 4000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "不调剂",
+      "has_adjustment": false,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [
+        "少数民族考生限定",
+        "预科"
+      ],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 103000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 107000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 111000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "ethnic_only",
+        "normal_education",
+        "preparatory",
+        "provincial_public",
+        "undergrad_cutoff"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": null,
+      "transfer_major_policy": "unknown",
+      "transfer_major_difficulty": "unknown",
+      "university_level": "普通公办",
+      "city": "文山",
+      "city_industry_tags": [
+        "教育",
+        "现代农业"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_11391_baoshan_univ_prep",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "11391",
+      "university_name": "保山学院",
+      "unit_type": "院校专业组",
+      "group_code": "BS01",
+      "group_name": "预科班",
+      "majors": [
+        {
+          "major_code": "000000",
+          "major_name": "预科（一年后分流）",
+          "major_category": "preparatory"
+        }
+      ],
+      "plan_count": 60,
+      "last_year_plan_count": 60,
+      "estimated_total_cost_per_year": 4000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "不调剂",
+      "has_adjustment": false,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [
+        "少数民族考生限定",
+        "预科"
+      ],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 104000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 108000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 112000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "ethnic_only",
+        "normal_education",
+        "preparatory",
+        "provincial_public",
+        "undergrad_cutoff"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": null,
+      "transfer_major_policy": "unknown",
+      "transfer_major_difficulty": "unknown",
+      "university_level": "普通公办",
+      "city": "保山",
+      "city_industry_tags": [
+        "教育",
+        "旅游服务"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14623_dianxi_rural_prep",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "14623",
+      "university_name": "滇西应用技术大学",
+      "unit_type": "院校专业组",
+      "group_code": "DX04",
+      "group_name": "乡村振兴预科班",
+      "majors": [
+        {
+          "major_code": "000000",
+          "major_name": "预科（一年后分流）",
+          "major_category": "preparatory"
+        }
+      ],
+      "plan_count": 50,
+      "last_year_plan_count": 50,
+      "estimated_total_cost_per_year": 4000,
+      "campus": "大理校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "不调剂",
+      "has_adjustment": false,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [
+        "农村户籍考生限定",
+        "预科",
+        "乡村振兴专项"
+      ],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 107000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 110000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 114000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "applied_tech",
+        "industry_education_integration",
+        "preparatory",
+        "provincial_public",
+        "rural_only",
+        "undergrad_cutoff"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": null,
+      "transfer_major_policy": "unknown",
+      "transfer_major_difficulty": "unknown",
+      "university_level": "普通公办",
+      "city": "大理",
+      "city_industry_tags": [
+        "旅游服务",
+        "医疗健康",
+        "现代农业"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_13329_kmust_jinqiao_college",
+      "province": "云南",
+      "year": 2025,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "13329",
+      "university_name": "昆明理工大学津桥学院",
+      "unit_type": "院校专业组",
+      "group_code": "JQ01",
+      "group_name": "普通类（不限选科组）",
+      "majors": [
+        {
+          "major_code": "080901",
+          "major_name": "计算机科学与技术",
+          "major_category": "计算机类"
+        },
+        {
+          "major_code": "080601",
+          "major_name": "电气工程及其自动化",
+          "major_category": "电气类"
+        }
+      ],
+      "plan_count": 150,
+      "last_year_plan_count": 150,
+      "estimated_total_cost_per_year": 18000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": true,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 100000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 105000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 109000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "comprehensive",
+        "engineering",
+        "private",
+        "private_college",
+        "undergrad_cutoff"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.0,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "民办",
+      "city": "昆明",
+      "city_industry_tags": [
+        "信息技术",
+        "制造业"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14015_qujing_med_college",
+      "province": "云南",
+      "year": 2025,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "14015",
+      "university_name": "曲靖医学高等专科学校",
+      "unit_type": "院校专业组",
+      "group_code": "QJMED01",
+      "group_name": "临床医学/口腔医学/护理/药学类",
+      "majors": [
+        {
+          "major_code": "520101K",
+          "major_name": "临床医学",
+          "major_category": "临床医学类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "520102K",
+          "major_name": "口腔医学",
+          "major_category": "口腔医学类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "520201",
+          "major_name": "护理",
+          "major_category": "护理学类"
+        },
+        {
+          "major_code": "520301",
+          "major_name": "药学",
+          "major_category": "药学类",
+          "is_target_major": true
+        }
+      ],
+      "plan_count": 300,
+      "last_year_plan_count": 300,
+      "estimated_total_cost_per_year": 5000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": true,
+      "restricts_color_weakness": true,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 125000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 130000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 128000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_vocational",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_vocational"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "employment_friendly",
+        "high_employment",
+        "medical",
+        "medical_industry",
+        "pharmaceutical",
+        "public",
+        "stable_demand",
+        "vocational"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": null,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "省属重点高职",
+      "city": "曲靖",
+      "city_industry_tags": [
+        "医疗健康"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_11557_kunming_metallurgy_college",
+      "province": "云南",
+      "year": 2025,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "11557",
+      "university_name": "昆明冶金高等专科学校",
+      "unit_type": "院校专业组",
+      "group_code": "KMYJ01",
+      "group_name": "冶金/采矿/机电/自动化/计算机类",
+      "majors": [
+        {
+          "major_code": "460301",
+          "major_name": "机电一体化技术",
+          "major_category": "自动化类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "460306",
+          "major_name": "电气自动化技术",
+          "major_category": "电气类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "510201",
+          "major_name": "计算机应用技术",
+          "major_category": "计算机类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "420501",
+          "major_name": "矿山智能开采技术",
+          "major_category": "矿业类"
+        }
+      ],
+      "plan_count": 400,
+      "last_year_plan_count": 380,
+      "estimated_total_cost_per_year": 5000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 120000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 125000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 123000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_vocational",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_vocational"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "employment_friendly",
+        "engineering",
+        "high_employment",
+        "manufacturing",
+        "mining_industry",
+        "public",
+        "top50_vocational",
+        "vocational"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": null,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "国家示范高职",
+      "city": "昆明",
+      "city_industry_tags": [
+        "矿业冶金",
+        "制造业"
+      ],
+      "school_industry_background": "冶金矿业"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14016_chuxiong_med_college",
+      "province": "云南",
+      "year": 2025,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "14016",
+      "university_name": "楚雄医药高等专科学校",
+      "unit_type": "院校专业组",
+      "group_code": "CXYX01",
+      "group_name": "临床医学/药学/医学检验技术/护理类",
+      "majors": [
+        {
+          "major_code": "520101K",
+          "major_name": "临床医学",
+          "major_category": "临床医学类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "520301",
+          "major_name": "药学",
+          "major_category": "药学类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "520501",
+          "major_name": "医学检验技术",
+          "major_category": "医学技术类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "520201",
+          "major_name": "护理",
+          "major_category": "护理学类"
+        }
+      ],
+      "plan_count": 250,
+      "last_year_plan_count": 250,
+      "estimated_total_cost_per_year": 5000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": true,
+      "restricts_color_weakness": true,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 128000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 133000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 131000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_vocational",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_vocational"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "employment_friendly",
+        "medical",
+        "medical_industry",
+        "pharmaceutical",
+        "pharmacy_featured",
+        "public",
+        "stable_demand",
+        "vocational"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": null,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "省属重点高职",
+      "city": "楚雄",
+      "city_industry_tags": [
+        "医疗健康"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_12556_yn_judicial_police",
+      "province": "云南",
+      "year": 2025,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "12556",
+      "university_name": "云南司法警官职业学院",
+      "unit_type": "院校专业组",
+      "group_code": "SFJY01",
+      "group_name": "刑事执行/司法警务/法律事务类",
+      "majors": [
+        {
+          "major_code": "580601K",
+          "major_name": "刑事执行",
+          "major_category": "法律执行类"
+        },
+        {
+          "major_code": "580401",
+          "major_name": "法律事务",
+          "major_category": "法律实务类"
+        }
+      ],
+      "plan_count": 150,
+      "last_year_plan_count": 150,
+      "estimated_total_cost_per_year": 5000,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "政治"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [
+        "体能测试",
+        "政审"
+      ],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [
+        "需体能测试",
+        "需政审"
+      ],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 127000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 132000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 130000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_vocational",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_vocational"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "background_check",
+        "law_enforcement",
+        "law_police",
+        "physical_test",
+        "public",
+        "public_sector",
+        "vocational"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": null,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "省属重点高职",
+      "city": "昆明",
+      "city_industry_tags": [
+        "教育"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_12357_yn_transportation_college",
+      "province": "云南",
+      "year": 2025,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "12357",
+      "university_name": "云南交通职业技术学院",
+      "unit_type": "院校专业组",
+      "group_code": "JTYS01",
+      "group_name": "道路桥梁/汽车/轨道交通/物流类",
+      "majors": [
+        {
+          "major_code": "460701",
+          "major_name": "新能源汽车技术",
+          "major_category": "汽车制造类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "500201",
+          "major_name": "道路与桥梁工程技术",
+          "major_category": "交通运输类"
+        },
+        {
+          "major_code": "500601",
+          "major_name": "城市轨道交通运营管理",
+          "major_category": "城市轨道交通类"
+        }
+      ],
+      "plan_count": 350,
+      "last_year_plan_count": 350,
+      "estimated_total_cost_per_year": 5000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": true,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 126000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 131000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 129000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_vocational",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_vocational"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "employment_friendly",
+        "high_employment",
+        "manufacturing",
+        "new_energy",
+        "public",
+        "state_owned_enterprise",
+        "transportation",
+        "transportation_industry",
+        "vocational"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": null,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "国家示范高职",
+      "city": "昆明",
+      "city_industry_tags": [
+        "交通物流",
+        "制造业"
+      ],
+      "school_industry_background": "交通铁道"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14014_baoshan_tcm_college",
+      "province": "云南",
+      "year": 2025,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "14014",
+      "university_name": "保山中医药高等专科学校",
+      "unit_type": "院校专业组",
+      "group_code": "BSZYY01",
+      "group_name": "中医学/针灸推拿/中药学/护理类",
+      "majors": [
+        {
+          "major_code": "520401K",
+          "major_name": "中医学",
+          "major_category": "中医学类"
+        },
+        {
+          "major_code": "520403K",
+          "major_name": "针灸推拿",
+          "major_category": "中医学类"
+        },
+        {
+          "major_code": "520410",
+          "major_name": "中药学",
+          "major_category": "中药学类"
+        },
+        {
+          "major_code": "520201",
+          "major_name": "护理",
+          "major_category": "护理学类"
+        }
+      ],
+      "plan_count": 200,
+      "last_year_plan_count": 200,
+      "estimated_total_cost_per_year": 5000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": true,
+      "restricts_color_weakness": true,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 133000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 138000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 135000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_vocational",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_vocational"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "employment_friendly",
+        "medical_industry",
+        "medical_tcm",
+        "pharmaceutical",
+        "public",
+        "stable_demand",
+        "traditional_chinese_medicine",
+        "vocational"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": null,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "省属重点高职",
+      "city": "保山",
+      "city_industry_tags": [
+        "医疗健康"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_13756_yn_national_defense_industry",
+      "province": "云南",
+      "year": 2025,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "13756",
+      "university_name": "云南国防工业职业技术学院",
+      "unit_type": "院校专业组",
+      "group_code": "GFGY01",
+      "group_name": "机电一体化/数控技术/光电技术/计算机类",
+      "majors": [
+        {
+          "major_code": "460301",
+          "major_name": "机电一体化技术",
+          "major_category": "自动化类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "460103",
+          "major_name": "数控技术",
+          "major_category": "机械类"
+        },
+        {
+          "major_code": "510201",
+          "major_name": "计算机应用技术",
+          "major_category": "计算机类",
+          "is_target_major": true
+        }
+      ],
+      "plan_count": 250,
+      "last_year_plan_count": 250,
+      "estimated_total_cost_per_year": 5000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 134000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 139000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 136000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_vocational",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_vocational"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "defense_industry",
+        "employment_friendly",
+        "engineering",
+        "manufacturing",
+        "national_defense",
+        "public",
+        "vocational"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": null,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "省示范高职",
+      "city": "昆明",
+      "city_industry_tags": [
+        "制造业",
+        "信息技术"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_12349_yn_land_resources_college",
+      "province": "云南",
+      "year": 2025,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "12349",
+      "university_name": "云南国土资源职业学院",
+      "unit_type": "院校专业组",
+      "group_code": "GTZY01",
+      "group_name": "地质/测绘/宝玉石/工程勘察类",
+      "majors": [
+        {
+          "major_code": "420101",
+          "major_name": "国土资源调查与管理",
+          "major_category": "资源勘查类"
+        },
+        {
+          "major_code": "420301",
+          "major_name": "工程测量技术",
+          "major_category": "测绘地理信息类"
+        }
+      ],
+      "plan_count": 200,
+      "last_year_plan_count": 200,
+      "estimated_total_cost_per_year": 5000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 140000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 145000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 142000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_vocational",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_vocational"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "employment_friendly",
+        "geology",
+        "mining_industry",
+        "public",
+        "vocational"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": null,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "省示范高职",
+      "city": "昆明",
+      "city_industry_tags": [
+        "矿业冶金",
+        "现代农业"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_12559_yn_agriculture_college",
+      "province": "云南",
+      "year": 2025,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "12559",
+      "university_name": "云南农业职业技术学院",
+      "unit_type": "院校专业组",
+      "group_code": "NYZY01",
+      "group_name": "畜牧兽医/园艺/食品/农业经济类",
+      "majors": [
+        {
+          "major_code": "410303",
+          "major_name": "畜牧兽医",
+          "major_category": "畜牧业类"
+        },
+        {
+          "major_code": "410105",
+          "major_name": "园艺技术",
+          "major_category": "农业类"
+        },
+        {
+          "major_code": "410112",
+          "major_name": "烟草栽培与加工技术",
+          "major_category": "农业类"
+        }
+      ],
+      "plan_count": 250,
+      "last_year_plan_count": 250,
+      "estimated_total_cost_per_year": 4500,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 138000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 143000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 140000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_vocational",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_vocational"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "agriculture",
+        "animal_husbandry",
+        "public",
+        "tobacco_featured",
+        "vocational"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": null,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "省示范高职",
+      "city": "昆明",
+      "city_industry_tags": [
+        "现代农业"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_13136_yn_energy_college",
+      "province": "云南",
+      "year": 2025,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "13136",
+      "university_name": "云南能源职业技术学院",
+      "unit_type": "院校专业组",
+      "group_code": "NY02",
+      "group_name": "煤矿开采/发电/新能源/机电类",
+      "majors": [
+        {
+          "major_code": "430301",
+          "major_name": "发电厂及电力系统",
+          "major_category": "电力技术类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "430302",
+          "major_name": "供用电技术",
+          "major_category": "电力技术类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "460301",
+          "major_name": "机电一体化技术",
+          "major_category": "自动化类",
+          "is_target_major": true
+        }
+      ],
+      "plan_count": 200,
+      "last_year_plan_count": 200,
+      "estimated_total_cost_per_year": 5000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 142000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 148000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 145000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_vocational",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_vocational"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "electric_power",
+        "employment_friendly",
+        "energy",
+        "energy_industry",
+        "manufacturing",
+        "mining_industry",
+        "public",
+        "state_grid_related",
+        "vocational"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": null,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "省示范高职",
+      "city": "曲靖",
+      "city_industry_tags": [
+        "能源产业",
+        "电力产业",
+        "矿业冶金"
+      ],
+      "school_industry_background": "能源电力"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_12826_yn_tourism_college",
+      "province": "云南",
+      "year": 2025,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "12826",
+      "university_name": "云南旅游职业学院",
+      "unit_type": "院校专业组",
+      "group_code": "LYZY01",
+      "group_name": "旅游管理/酒店管理/烹饪/导游类",
+      "majors": [
+        {
+          "major_code": "540101",
+          "major_name": "旅游管理",
+          "major_category": "旅游类"
+        },
+        {
+          "major_code": "540106",
+          "major_name": "酒店管理与数字化运营",
+          "major_category": "住宿类"
+        }
+      ],
+      "plan_count": 200,
+      "last_year_plan_count": 200,
+      "estimated_total_cost_per_year": 5000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 145000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 150000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 147000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_vocational",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_vocational"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "public",
+        "service_industry",
+        "tourism",
+        "vocational"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": null,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "省示范高职",
+      "city": "昆明",
+      "city_industry_tags": [
+        "旅游服务"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14534_yn_textile_college",
+      "province": "云南",
+      "year": 2025,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "14534",
+      "university_name": "云南轻纺职业学院",
+      "unit_type": "院校专业组",
+      "group_code": "QFZY01",
+      "group_name": "服装设计/纺织工程/食品加工类",
+      "majors": [
+        {
+          "major_code": "480401",
+          "major_name": "服装设计与工艺",
+          "major_category": "纺织服装类"
+        },
+        {
+          "major_code": "490101",
+          "major_name": "食品智能加工技术",
+          "major_category": "食品类"
+        }
+      ],
+      "plan_count": 180,
+      "last_year_plan_count": 180,
+      "estimated_total_cost_per_year": 5000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 148000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 153000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 150000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_vocational",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_vocational"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "light_industry",
+        "public",
+        "textile",
+        "vocational"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": null,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "普通公办专科",
+      "city": "昆明",
+      "city_industry_tags": [
+        "制造业"
+      ]
+    },
+    {
+      "unit_id": "yunnan_2025_physics_13757_yn_mechanical_electrical_college",
+      "province": "云南",
+      "year": 2025,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "13757",
+      "university_name": "云南机电职业技术学院",
+      "unit_type": "院校专业组",
+      "group_code": "JDZY01",
+      "group_name": "机械制造/数控/电气自动化/汽车类",
+      "majors": [
+        {
+          "major_code": "460101",
+          "major_name": "机械设计与制造",
+          "major_category": "机械类"
+        },
+        {
+          "major_code": "460306",
+          "major_name": "电气自动化技术",
+          "major_category": "电气类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "460103",
+          "major_name": "数控技术",
+          "major_category": "机械类"
+        }
+      ],
+      "plan_count": 300,
+      "last_year_plan_count": 300,
+      "estimated_total_cost_per_year": 5000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 137000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 142000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 139000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_vocational",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_vocational"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "employment_friendly",
+        "engineering",
+        "manufacturing",
+        "mechanical_electrical",
+        "public",
+        "vocational"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": null,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "省示范高职",
+      "city": "昆明",
+      "city_industry_tags": [
+        "制造业",
+        "信息技术"
+      ],
+      "school_industry_background": "装备制造"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_13758_yn_forestry_college",
+      "province": "云南",
+      "year": 2025,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "13758",
+      "university_name": "云南林业职业技术学院",
+      "unit_type": "院校专业组",
+      "group_code": "LYZY02",
+      "group_name": "林业技术/园林/生态保护/家具设计类",
+      "majors": [
+        {
+          "major_code": "410201",
+          "major_name": "林业技术",
+          "major_category": "林业类"
+        },
+        {
+          "major_code": "410202",
+          "major_name": "园林技术",
+          "major_category": "林业类"
+        }
+      ],
+      "plan_count": 200,
+      "last_year_plan_count": 200,
+      "estimated_total_cost_per_year": 4500,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 140000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 145000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 142000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yunnan_2025_vocational",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_vocational"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "agriculture",
+        "environmental",
+        "forestry",
+        "public",
+        "vocational"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": null,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium",
+      "university_level": "省示范高职",
+      "city": "昆明",
+      "city_industry_tags": [
+        "现代农业",
+        "旅游服务"
+      ]
+    }
+  ],
+  "expected_focus": [
+    "专科批志愿填报",
+    "400分精准定位",
+    "冲稳保梯度设计",
+    "好就业专业方向",
+    "不浪费分数",
+    "专升本路径"
+  ]
+}

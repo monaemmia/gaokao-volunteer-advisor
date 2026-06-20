@@ -1,36 +1,110 @@
 ---
 name: gaokao-hard-filter
-description: "Hard eligibility filtering for Gaokao admission units. Use when Codex needs to exclude or restrict units based on missing required candidate information, missing official plans, missing charters, subject mismatch, physical exam conflicts, single-subject or language requirements, budget, campus, qualification, or unacceptable major-group composition."
+description: "Hard eligibility filtering for Gaokao admission units. Use when Codex needs to exclude or restrict units based on subject mismatch, physical exam conflicts, single-subject requirements, foreign language type, budget, campus, major-group rejection, adjustment scope conflicts, or candidate adjustment refusal. When required data (charter, plan) was not found during collection, applies conservative defaults rather than blocking."
 ---
 
 # Gaokao Hard Filter
 
 ## Role
 
-Apply hard rules before any ranking or fit scoring.
+Apply deterministic binary rules to each admission unit after data collection. Rules are pass/fail — no partial credit. When a required data field is missing (e.g., charter not found), apply the **conservative default** rather than treating it as a pass.
+
+---
+
+## Conservative Defaults for Missing Data
+
+| Missing data | Conservative default |
+|-------------|---------------------|
+| Charter not found | `not_as_safety` + `manual_review_required` (cannot verify adjustment rules) |
+| `selected_subject_requirement` unknown | `manual_review_required` |
+| Physical exam restrictions unknown | `manual_review_required` |
+| `adjustment_major_list` unknown | T-level unknown; unit cannot be confirmed as safety |
+| Tuition not found | `manual_review_required` if budget constraint exists |
+
+---
 
 ## Workflow
 
-1. Load candidate profile, province rule, admission units, and source status.
-2. Apply `hard_filter_rules.yaml` in categories: missing information, official data, subject, physical exam, single subject and language, cost, campus, and major group acceptability.
-3. Run the deterministic hard-filter script when structured candidate and admission-unit data are available.
-4. Output pass, exclude, not-final-plan, not-as-safety, or manual-review-required.
-5. Preserve every matched rule and explanation.
+1. For each unit, check data collected by `gaokao-admission-unit`.
+2. Apply rules in category order (data completeness → subject → physical → cost → major group → adjustment).
+3. Assign the highest-severity status triggered.
+4. Record all matched rules and their explanations.
 
-## Script Entry
+---
 
-From the plugin root, run:
+## Status Levels
+
+| Status | Meaning | Downstream effect |
+|--------|---------|------------------|
+| `pass` | No rules triggered | Eligible for all downstream steps |
+| `not_as_safety` | Cannot be used as 保底 | Must exclude from safety slot |
+| `manual_review_required` | Human must verify before proceeding | Cannot approve final plan until resolved |
+| `not_final_plan` | Cannot enter final volunteer order | Remove from usable pool |
+| `exclude` | Hard exclusion | Remove entirely; carry to `excluded_units` |
+
+---
+
+## Rule Categories
+
+### 数据完整性
+| Rule | Status |
+|------|--------|
+| Official admission plan not found (current year) | `not_final_plan` |
+| Charter not found after search | `not_as_safety` + `manual_review_required` |
+| Source conflict detected | `manual_review_required` |
+
+### 选科要求
+| Rule | Status |
+|------|--------|
+| `selected_subject_requirement` unknown | `manual_review_required` |
+| Candidate subjects do not satisfy requirement | `exclude` |
+
+### 体检与单科
+| Rule | Status |
+|------|--------|
+| Color blindness restriction (candidate affected) | `manual_review_required` |
+| Single subject minimum score not met | `exclude` |
+| Foreign language type mismatch | `exclude` |
+| Oral test required, status not confirmed | `manual_review_required` |
+
+### 费用与校区
+| Rule | Status |
+|------|--------|
+| Tuition exceeds hard budget | `exclude` |
+| Tuition exceeds soft budget | `manual_review_required` |
+| Rejected campus confirmed | `exclude` |
+
+### 专业组可接受性
+| Rule | Status |
+|------|--------|
+| `absolutely_rejected_majors` overlaps all unit majors | `not_as_safety` |
+| All unit majors in `rejected_majors` | `exclude` |
+
+### 调剂范围（Stage 14）
+| Rule | Status |
+|------|--------|
+| `adjustment_major_list` contains absolutely rejected major | `not_as_safety` + `manual_review_required` |
+| `adjustment_major_list` contains rejected major | `manual_review_required` |
+| Candidate refused adjustment AND unit has adjustment | `not_as_safety` |
+
+---
+
+## Script Entry (Optional)
 
 ```powershell
-python -m decision_engine.hard_filter --input <case-json> --output <hard-filter-json>
+python -m decision_engine.hard_filter --input <case.json> --output <hard-filter.json>
 ```
-
-The input must contain `candidate_profile` and `admission_units`. Treat `exclude` and `not_final_plan` as downstream blockers. Treat `not_as_safety` as a hard prohibition against using the unit as a safety option.
 
 ## Shared Resources
 
-Read `../../shared/config/hard_filter_rules.yaml`, `../../shared/schemas/hard_filter_result.schema.json`, `../../shared/references/hard_filter_methodology.md`, and `../../shared/references/decision_engine_usage.md`.
+| File | Purpose |
+|------|---------|
+| `../../shared/config/hard_filter_rules.yaml` | Rule definitions and thresholds |
+| `../../shared/schemas/hard_filter_result.schema.json` | Output schema |
 
 ## Boundaries
 
-Do not rescue a hard-failed unit because its school, major, or city is attractive.
+- Do not rescue a hard-failed unit because its school or major seems attractive.
+- `not_as_safety` does not remove the unit from non-safety slots.
+- All `manual_review_required` items must be resolved before plan approval.
+- Missing data → conservative default, never silent pass.

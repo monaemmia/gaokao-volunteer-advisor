@@ -1,85 +1,126 @@
 ---
 name: gaokao-major-exit
-description: "Major exit and fit analysis for Gaokao planning. Use when Codex needs to evaluate what a major studies, where it leads, undergraduate employability, postgraduate dependency, school and city dependency, public-sector fit, family-resource fit, suitable students, unsuitable conditions, and major direction pools."
+description: "Major exit and career fit analysis for Gaokao planning. Use when Codex needs to evaluate what a major actually studies, where graduates go, undergraduate employability, postgraduate dependency, school and city dependency, and fit for a specific candidate. Uses a built-in KB for common majors; searches school-specific employment reports and official sources for KB gaps or more precise data."
 ---
 
 # Gaokao Major Exit
 
 ## Role
 
-Analyze majors by study content, career exits, dependencies, candidate fit, and risk.
-Returns structured `MajorExitProfile` records validated against the shared schema.
-All judgments are rule-based; no LLM generation (`evidence.rule_based: true`).
+Analyze majors by study content, career exits, candidate fit, and hidden risks. Start from the built-in knowledge base for fast deterministic analysis; supplement with real-time search for majors not in the KB or when school-specific data is needed.
 
-## Script Entry
+---
+
+## Workflow
+
+### Step 1 — Check Built-In KB
+
+Run the major exit analyzer script (or apply KB rules directly):
 
 ```powershell
-# Analyze a single major by name (no candidate context)
-python -m decision_engine.major_exit_analyzer --major "矿业工程"
-
-# Analyze with candidate context (computes fit_profile.candidate_fit_score)
-python -m decision_engine.major_exit_analyzer --major "矿业工程" --candidate evaluations\sample_cases\case_package_xref_test.json --output evaluations\generated\major_exit_mining.json
-
-# Analyze all majors referenced in a case file
-python -m decision_engine.major_exit_analyzer --input evaluations\sample_cases\case_package_xref_test.json --output evaluations\generated\major_exit_profiles.json
-
-# Analyze all majors in a case with candidate fit scoring
-python -m decision_engine.major_exit_analyzer --input evaluations\sample_cases\case_package_xref_test.json --candidate evaluations\sample_cases\case_package_xref_test.json --output evaluations\generated\major_exit_profiles.json
+python -m decision_engine.major_exit_analyzer --major "电气工程及其自动化" --candidate <case.json>
 ```
 
-## Output Fields
+If the major is in the KB, the script returns a full `MajorExitProfile` with `evidence.rule_based: true`.
 
-Each `MajorExitProfile` contains:
+**KB coverage (deterministic analysis available):**
+- 电气工程及其自动化 / 电气类
+- 自动化
+- 计算机科学与技术 / 软件工程 / 人工智能
+- 能源与动力工程 / 能源动力类
+- 土木工程 / 工程管理
+- 矿业工程 / 采矿工程
+- 临床医学
+- 护理学
+- 材料科学与工程 / 材料类
+- 法学
+
+---
+
+### Step 2 — Search for School-Specific Data (When Needed)
+
+KB entries give general patterns. For school-specific analysis (e.g., "this particular school's CS department"), supplement with:
+
+1. **Employment quality report**: Search "[学校名称] [年份] 就业质量报告" — usually published on school employment office website
+2. **Postgraduate rate**: Search "[学校名称] [专业] 保研率" or check school research graduate school's 推免公示
+3. **Major strength ranking**: Search "[专业] 第五轮学科评估 [学校名称]" for discipline rating
+
+---
+
+### Step 3 — Handle KB Gaps
+
+When a major is NOT in the KB, the script returns `evidence.gaps` listing what's missing.
+
+For KB-gap majors, search online:
+
+| What to find | Where to search |
+|-------------|----------------|
+| 专业培养方向 | 阳光高考专业库；学校官网该专业介绍 |
+| 主要就业去向 | 学校就业质量报告；搜索"[专业名称] 就业方向 [学校名称]" |
+| 考研/读研比例 | 学校就业质量报告 |
+| 典型职位 | BOSS直聘/智联招聘搜索专业相关职位 |
+
+State explicitly what was searched, what was found, and what remains unknown.
+
+---
+
+### Step 4 — Compute Candidate Fit
+
+When candidate profile is available, assess:
+
+| Factor | What to check |
+|--------|--------------|
+| Career goal alignment | Do graduate exit tags match candidate's career goals? |
+| Employment dependency | `must_undergraduate_employment` vs `undergraduate_employability` |
+| Postgraduate dependency | `can_support_postgraduate` vs `postgraduate_dependency` level |
+| Rejection flags | Does major name or category appear in `absolutely_rejected_majors`? |
+
+Score 0–10. Score below 4.0 is a significant mismatch — surface to `gaokao-explanation-builder`.
+
+---
+
+## Key Patterns to Always Check
+
+These are common pitfalls regardless of major:
+
+| Risk Pattern | What to verify |
+|-------------|----------------|
+| 望名生义 | Does the actual curriculum match what the name implies? (e.g., 人工智能 = heavy math/CS, not "teaching AI to speak") |
+| 读研依赖 | Is the candidate's target career realistic with only a bachelor's degree? |
+| 本科就业弱 | Does `must_undergraduate_employment` conflict with a low-employability major? |
+| 大类分流 | Is this a 大类招生 group where actual major is assigned after 1–2 years? |
+
+---
+
+## Output Fields
 
 | Field | Description |
 |-------|-------------|
 | `major_name` | Normalized major name |
 | `discipline_gate` | 理工 / 文史 / 艺体 / 综合 |
-| `study_profile` | `ability_tags`, `learning_notes`, `lab_required`, `internship_required` |
-| `career_profile` | `exit_tags`, `representative_exits`, `undergraduate_employability` (strong/medium/weak/unclear), `career_notes` |
-| `dependency_profile` | `postgraduate_dependency`, `school_dependency`, `city_dependency`, `family_resource_dependency` |
-| `fit_profile` | `recommended_for`, `not_recommended_for`, `candidate_fit_score` (0–10, only if candidate provided) |
-| `risk_profile` | `risk_tags`, `adjustment_regret_risk` (high/medium/low), `risk_notes` |
-| `decision_notes` | `recommended_conditions`, `not_recommended_conditions`, `alternatives` |
-| `evidence` | `rule_based: true`, `gaps` (list of data gaps when major not in KB) |
+| `study_profile` | Ability tags, learning notes, lab/internship requirements |
+| `career_profile` | Exit tags, representative exits, undergraduate employability |
+| `dependency_profile` | Postgraduate/school/city/family dependency levels |
+| `fit_profile` | Candidate fit score (0–10) and notes |
+| `risk_profile` | Risk tags, adjustment regret risk, risk notes |
+| `evidence` | `rule_based`, `gaps`, sources found during search |
 
-## Knowledge Base Coverage
+---
 
-Built-in KB entries (deterministic analysis):
-- 电气工程及其自动化 / 电气类
-- 自动化
-- 计算机类 / 软件工程 / 人工智能
-- 能源与动力工程
-- 土木工程
-- 矿业工程 / 采矿工程
-- 临床医学
-- 法学
+## Data Sources
 
-When a major is NOT in the KB, the script returns a skeleton profile with `evidence.gaps` listing the missing data. These profiles are low-confidence and must be reviewed manually before use.
-
-## Candidate Fit Score Logic
-
-When `candidate_profile` is provided, `fit_profile.candidate_fit_score` (0–10) is computed from:
-1. **Career goal match** (+3) — major keywords match `career_goals` keywords
-2. **Family employment constraint** (+1.5) — `undergraduate_employability = strong` when `must_undergraduate_employment` is true
-3. **Rejected major penalty** (−5) — major name appears in `absolutely_rejected_majors`
-4. **Avoided major penalty** (−2) — major name appears in `avoided_schools_or_majors`
-5. **Postgraduate dependency vs budget** (−1.5) — high postgraduate_dependency when `cannot_afford_postgraduate` is true
-
-Score is clamped to [0, 10].
+See `../../shared/references/data_sources.md` — section 5 (专业信息).
 
 ## Shared Resources
 
 | File | Purpose |
 |------|---------|
-| `../../shared/schemas/major_exit_profile.schema.json` | MajorExitProfile output schema |
+| `../../shared/schemas/major_exit_profile.schema.json` | Output schema |
+| `../../decision_engine/major_exit_analyzer.py` | Deterministic KB analysis script |
 | `../../shared/references/major_exit_methodology.md` | Methodology narrative |
-| `../../shared/config/tag_dictionary.yaml` | Tag definitions used in exit_tags and ability_tags |
-| `../../decision_engine/major_exit_analyzer.py` | Deterministic analysis script |
 
 ## Boundaries
 
 - Do not decide final volunteer order or admission risk.
-- Do not generate career advice text not backed by the KB entry.
-- When a major is not in the KB, surface `evidence.gaps` to the final reviewer before using the profile in plan generation.
+- When a major is not in KB and search returns nothing reliable, explicitly state the gap — do not fabricate an exit profile.
 - `candidate_fit_score` is a heuristic signal, not a guarantee.

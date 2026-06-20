@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .common import load_data, list_from_payload
+from .common import list_from_payload
 
 
 # Downstream uses that require at least one source in allowed_uses.
@@ -83,15 +83,15 @@ def link_sources(
     """Resolve all source references from a case against an optional data package.
 
     Returns a dict with:
-      resolved_sources      – full SourceDocument-like records (inline wins over package)
-      resolved_ids          – sorted list of resolved source_ids
-      unresolved_ids        – source_ids referenced in case but found nowhere
-      inline_only_ids       – referenced inline, not present in package
-      package_only_ids      – in package, not referenced by case (informational)
-      verified_by_package   – referenced inline AND found in package (cross-checked)
-      authority_conflicts   – inline vs package discrepancies in authority_level or source_status
-      use_coverage          – per-use coverage based on resolved sources
-      has_gaps              – True if unresolved_ids is non-empty
+      resolved_sources      - full SourceDocument-like records (inline wins over package)
+      resolved_ids          - sorted list of resolved source_ids
+      unresolved_ids        - source_ids referenced in case but found nowhere
+      inline_only_ids       - referenced inline, not present in package
+      package_only_ids      - in package, not referenced by case (informational)
+      verified_by_package   - referenced inline AND found in package (cross-checked)
+      authority_conflicts   - inline vs package discrepancies in authority_level or source_status
+      use_coverage          - per-use coverage based on resolved sources
+      has_gaps              - True if unresolved_ids is non-empty
     """
     inline_map: dict[str, dict[str, Any]] = {
         src["source_id"]: src
@@ -146,7 +146,6 @@ def link_sources(
     # Package-level use readiness (independent of case sources).
     package_use_readiness: dict[str, Any] = {}
     if package:
-        pkg_manifest: dict[str, Any] = package.get("manifest") or {}
         package_use_readiness = (
             (package.get("validation_report") or {}).get("use_readiness") or {}
         )
@@ -179,38 +178,63 @@ def validate_case_against_package(
     package: dict[str, Any],
 ) -> dict[str, Any]:
     """Full cross-validation: link sources + check coverage + report package gaps."""
+    from .data_builder import validate_package
+
     link = link_sources(case_payload, package)
     manifest: dict[str, Any] = package.get("manifest") or {}
+    validation_report = package.get("validation_report") or validate_package(package)
     pkg_gaps: list[dict[str, Any]] = manifest.get("gaps") or []
-    blocking_gap_types = [g.get("gap_type") for g in pkg_gaps if g.get("impact") in {"blocks_hard_filter", "blocks_final_plan"}]
+    blocking_gap_types = [
+        g.get("gap_type")
+        for g in pkg_gaps
+        if g.get("impact") in {"blocks_hard_filter", "blocks_final_plan"}
+    ]
 
     blocking_issues: list[str] = []
     warnings: list[str] = []
 
     if link["unresolved_ids"]:
         for sid in link["unresolved_ids"]:
-            blocking_issues.append(f"source_id '{sid}' 在 case 中引用但在内嵌记录和数据包中均未找到。")
+            blocking_issues.append(
+                f"source_id '{sid}' is referenced by the case but missing from both inline records and the package"
+            )
 
     if link["authority_conflicts"]:
-        for c in link["authority_conflicts"]:
+        for conflict in link["authority_conflicts"]:
             warnings.append(
-                f"source '{c['source_id']}' 字段 '{c['field']}' 内嵌值 '{c['inline_value']}' 与数据包值 '{c['package_value']}' 不一致。"
+                f"source '{conflict['source_id']}' field '{conflict['field']}' differs between "
+                f"inline='{conflict['inline_value']}' and package='{conflict['package_value']}'"
             )
 
     for use in ("hard_constraints", "final_plan"):
         if not check_use_coverage(link, use):
-            blocking_issues.append(f"解析后的来源不覆盖 '{use}'，无法进入该阶段。")
+            blocking_issues.append(f"resolved sources do not cover downstream use '{use}'")
+
+        package_use_state = (validation_report.get("use_readiness") or {}).get(use) or {}
+        if not package_use_state.get("ready", False):
+            details: list[str] = []
+            for key in (
+                "missing_source_types",
+                "incomplete_source_types",
+                "stale_or_unverified_source_types",
+                "blocking_gap_types",
+            ):
+                values = package_use_state.get(key) or []
+                if values:
+                    details.append(f"{key}={','.join(str(v) for v in values)}")
+            suffix = f" ({'; '.join(details)})" if details else ""
+            blocking_issues.append(f"package is not ready for downstream use '{use}'{suffix}")
 
     for gap_type in blocking_gap_types:
-        warnings.append(f"数据包存在阻断性缺口：{gap_type}")
+        blocking_issues.append(f"package has a blocking gap: {gap_type}")
 
     pkg_status = manifest.get("status")
     if pkg_status == "building":
-        blocking_issues.append("数据包状态为 building，尚未完成采集。")
+        blocking_issues.append("package status is building")
     elif pkg_status == "stale":
-        blocking_issues.append("数据包状态为 stale，请先更新数据包。")
+        blocking_issues.append("package status is stale")
     elif pkg_status == "partial":
-        warnings.append("数据包状态为 partial，部分资料缺失，建议在完整包上运行最终方案。")
+        warnings.append("package status is partial and must not be treated as final-plan ready")
 
     return {
         "valid": len(blocking_issues) == 0,

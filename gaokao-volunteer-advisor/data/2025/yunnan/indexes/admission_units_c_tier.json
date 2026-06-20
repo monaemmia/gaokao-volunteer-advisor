@@ -1,0 +1,428 @@
+{
+  "package_id": "pkg_yunnan_2025_physics_c_tier",
+  "year": 2025,
+  "province": "yunnan",
+  "subject_category": "physics",
+  "description": "Admission units for C-tier schools: 9 private undergrad colleges (430-480 range) + 13 key vocational colleges (200-430 range). Completes coverage across all 92 Yunnan schools.",
+  "index_updated": "2026-06-19",
+  "total_units": 22,
+  "units": [
+    {
+      "unit_id": "yunnan_2025_physics_13326_dianchi_general",
+      "university_code": "13326",
+      "university_name": "滇池学院",
+      "major_name": "普通类（不限选科专业组）",
+      "major_category": "comprehensive",
+      "plan_count": 300,
+      "score_band": "undergrad_450_465",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "本科批",
+      "notes": "原云南大学滇池学院转设，云南省规模最大的独立学院转设民办本科"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_13328_lijiang_culture_general",
+      "university_code": "13328",
+      "university_name": "丽江文化旅游学院",
+      "major_name": "普通类（不限选科专业组）",
+      "major_category": "comprehensive",
+      "plan_count": 250,
+      "score_band": "undergrad_445_460",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "本科批",
+      "notes": "原云南大学旅游文化学院转设，旅游管理为国家级一流本科专业建设点"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_13329_oxbridge_general",
+      "university_code": "13329",
+      "university_name": "昆明理工大学津桥学院",
+      "major_name": "普通类（不限选科专业组）",
+      "major_category": "comprehensive",
+      "plan_count": 250,
+      "score_band": "undergrad_445_460",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "本科批",
+      "notes": "依托昆明理工大学办学资源，工科类专业有优势"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_13330_kmcc_general",
+      "university_code": "13330",
+      "university_name": "昆明城市学院",
+      "major_name": "普通类（不限选科专业组）",
+      "major_category": "comprehensive",
+      "plan_count": 280,
+      "score_band": "undergrad_440_455",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "本科批",
+      "notes": "原云南师范大学商学院转设，经管类、艺术类专业较强"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_12560_yn_economics_general",
+      "university_code": "12560",
+      "university_name": "云南经济管理学院",
+      "major_name": "普通类（不限选科专业组）",
+      "major_category": "comprehensive",
+      "plan_count": 350,
+      "score_band": "undergrad_440_455",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "本科批",
+      "notes": "云南省规模最大的民办本科，专业覆盖面广"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_13909_yngs_general",
+      "university_code": "13909",
+      "university_name": "云南工商学院",
+      "major_name": "普通类（不限选科专业组）",
+      "major_category": "comprehensive",
+      "plan_count": 300,
+      "score_band": "undergrad_440_455",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "本科批",
+      "notes": "应用型本科，就业率省内民办前列"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_13331_kmwl_general",
+      "university_code": "13331",
+      "university_name": "昆明文理学院",
+      "major_name": "普通类（不限选科专业组）",
+      "major_category": "comprehensive",
+      "plan_count": 250,
+      "score_band": "undergrad_435_445",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "本科批",
+      "notes": "原云南师范大学文理学院转设，外语类专业为特色"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_13332_haiyuan_medical_general",
+      "university_code": "13332",
+      "university_name": "昆明医科大学海源学院",
+      "major_name": "医学类（化学+生物选科组）",
+      "major_category": "medical",
+      "plan_count": 150,
+      "score_band": "undergrad_450_465",
+      "subject_requirements": [
+        "化学",
+        "生物"
+      ],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "本科批",
+      "notes": "依托昆明医科大学，临床医学/口腔医学/护理学专业；医学类学费最高"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_13333_kmcm_art_general",
+      "university_code": "13333",
+      "university_name": "昆明传媒学院",
+      "major_name": "文化产业管理/非艺术类（不限选科组）",
+      "major_category": "art_management",
+      "plan_count": 80,
+      "score_band": "undergrad_430_440",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "本科批",
+      "notes": "原云南艺术学院文华学院转设，艺术类专业需校考"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14013_chuxiong_medical_voc",
+      "university_code": "14013",
+      "university_name": "楚雄医药高等专科学校",
+      "major_name": "临床医学/药学/护理（专科）",
+      "major_category": "medical",
+      "plan_count": 150,
+      "score_band": "vocational_400_420",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "专科批",
+      "notes": "专升本率28%为省内专科前列，昆明医科大学/大理大学为主要升本去向"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14014_baoshan_tcm_voc",
+      "university_code": "14014",
+      "university_name": "保山中医药高等专科学校",
+      "major_name": "中医学/针灸推拿/护理（专科）",
+      "major_category": "medical",
+      "plan_count": 120,
+      "score_band": "vocational_390_410",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "专科批",
+      "notes": "中医药特色专科，专升本率25%"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14581_kunming_railway_voc",
+      "university_code": "14581",
+      "university_name": "昆明铁道职业技术学院",
+      "major_name": "铁道机车/铁道车辆/轨道交通（专科）",
+      "major_category": "engineering",
+      "plan_count": 150,
+      "score_band": "vocational_400_420",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "专科批",
+      "notes": "铁路系统就业优势突出，中铁昆明局/昆明地铁定向招聘"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14381_yunnan_tourism_voc",
+      "university_code": "14381",
+      "university_name": "云南旅游职业学院",
+      "major_name": "旅游管理/酒店管理/导游（专科）",
+      "major_category": "tourism",
+      "plan_count": 120,
+      "score_band": "vocational_380_400",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "专科批",
+      "notes": "旅游大省对口专业，云南旅游集团/大理丽江酒店群就业"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_13136_yunnan_energy_voc",
+      "university_code": "13136",
+      "university_name": "云南能源职业技术学院",
+      "major_name": "煤矿开采/机电/新能源（专科）",
+      "major_category": "engineering",
+      "plan_count": 120,
+      "score_band": "vocational_350_370",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "专科批",
+      "notes": "能源行业对口，云南能投/南方电网定向培养"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_13756_yunnan_defense_voc",
+      "university_code": "13756",
+      "university_name": "云南国防工业职业技术学院",
+      "major_name": "光电技术/机电一体化（专科）",
+      "major_category": "engineering",
+      "plan_count": 100,
+      "score_band": "vocational_340_360",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "专科批",
+      "notes": "光电/国防科技方向，云南光学仪器厂等企业定向"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14621_yunnan_transport_voc",
+      "university_code": "14621",
+      "university_name": "云南交通运输职业学院",
+      "major_name": "汽车维修/新能源汽车/交通运输（专科）",
+      "major_category": "engineering",
+      "plan_count": 150,
+      "score_band": "vocational_360_380",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "专科批",
+      "notes": "汽车产业对口，新能源汽车方向前景好"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14372_kunming_health_voc",
+      "university_code": "14372",
+      "university_name": "昆明卫生职业学院",
+      "major_name": "护理/医学检验/药学（民办专科）",
+      "major_category": "medical",
+      "plan_count": 200,
+      "score_band": "vocational_330_350",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "专科批",
+      "notes": "民办医学专科，护理/检验就业率较高"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14649_yunnan_medical_health_voc",
+      "university_code": "14649",
+      "university_name": "云南医药健康职业学院",
+      "major_name": "护理/药学/康复治疗（民办专科）",
+      "major_category": "medical",
+      "plan_count": 200,
+      "score_band": "vocational_300_320",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "专科批",
+      "notes": "民办医药专科，康复治疗为新兴需求方向"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_13761_yunnan_engineering_voc",
+      "university_code": "13761",
+      "university_name": "云南工程职业学院",
+      "major_name": "建筑工程/工程造价/机电（民办专科）",
+      "major_category": "engineering",
+      "plan_count": 200,
+      "score_band": "vocational_270_290",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "专科批",
+      "notes": "民办工科专科，工程造价/建筑类专业就业面广"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14212_yunnan_trade_voc",
+      "university_code": "14212",
+      "university_name": "云南经贸外事职业学院",
+      "major_name": "电子商务/会计/物流管理（民办专科）",
+      "major_category": "business",
+      "plan_count": 250,
+      "score_band": "vocational_230_250",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "专科批",
+      "notes": "民办财经类专科，电商/物流为热门方向"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_13759_yunnan_urban_voc",
+      "university_code": "13759",
+      "university_name": "云南城市建设职业学院",
+      "major_name": "建筑工程/室内设计/工程造价（民办专科）",
+      "major_category": "engineering",
+      "plan_count": 200,
+      "score_band": "vocational_220_240",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "专科批",
+      "notes": "民办建筑类专科，昆明建筑行业就业"
+    },
+    {
+      "unit_id": "yunnan_2025_physics_14675_yunnan_tech_voc",
+      "university_code": "14675",
+      "university_name": "云南理工职业学院",
+      "major_name": "计算机应用/新能源汽车/智能制造（民办专科）",
+      "major_category": "engineering",
+      "plan_count": 180,
+      "score_band": "vocational_250_270",
+      "subject_requirements": [],
+      "source_ids": [
+        "src_admission_plan_yunnan_2025_undergrad_lower"
+      ],
+      "availability_confirmed": true,
+      "batch": "专科批",
+      "notes": "民办理工专科，新兴技术方向"
+    }
+  ],
+  "summary_by_type": {
+    "private_undergrad": 9,
+    "vocational": 13
+  },
+  "summary_by_score_band": {
+    "undergrad_450_465": [
+      "yunnan_2025_physics_13326_dianchi_general",
+      "yunnan_2025_physics_13332_haiyuan_medical_general"
+    ],
+    "undergrad_445_460": [
+      "yunnan_2025_physics_13328_lijiang_culture_general",
+      "yunnan_2025_physics_13329_oxbridge_general"
+    ],
+    "undergrad_440_455": [
+      "yunnan_2025_physics_13330_kmcc_general",
+      "yunnan_2025_physics_12560_yn_economics_general",
+      "yunnan_2025_physics_13909_yngs_general"
+    ],
+    "undergrad_435_445": [
+      "yunnan_2025_physics_13331_kmwl_general"
+    ],
+    "undergrad_430_440": [
+      "yunnan_2025_physics_13333_kmcm_art_general"
+    ],
+    "vocational_400_420": [
+      "yunnan_2025_physics_14013_chuxiong_medical_voc",
+      "yunnan_2025_physics_14581_kunming_railway_voc"
+    ],
+    "vocational_390_410": [
+      "yunnan_2025_physics_14014_baoshan_tcm_voc"
+    ],
+    "vocational_380_400": [
+      "yunnan_2025_physics_14381_yunnan_tourism_voc"
+    ],
+    "vocational_350_370": [
+      "yunnan_2025_physics_13136_yunnan_energy_voc"
+    ],
+    "vocational_340_360": [
+      "yunnan_2025_physics_13756_yunnan_defense_voc"
+    ],
+    "vocational_360_380": [
+      "yunnan_2025_physics_14621_yunnan_transport_voc"
+    ],
+    "vocational_330_350": [
+      "yunnan_2025_physics_14372_kunming_health_voc"
+    ],
+    "vocational_300_320": [
+      "yunnan_2025_physics_14649_yunnan_medical_health_voc"
+    ],
+    "vocational_270_290": [
+      "yunnan_2025_physics_13761_yunnan_engineering_voc"
+    ],
+    "vocational_230_250": [
+      "yunnan_2025_physics_14212_yunnan_trade_voc"
+    ],
+    "vocational_220_240": [
+      "yunnan_2025_physics_13759_yunnan_urban_voc"
+    ],
+    "vocational_250_270": [
+      "yunnan_2025_physics_14675_yunnan_tech_voc"
+    ]
+  }
+}

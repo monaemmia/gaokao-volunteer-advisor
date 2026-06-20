@@ -1,0 +1,10 @@
+{
+  "package_id": "pkg_yunnan_2026_all_all_batches",
+  "year": 2026,
+  "province": "yunnan",
+  "generated_date": "2026-06-19",
+  "status": "building",
+  "unit_count": 0,
+  "units": [],
+  "notes": "当前仅完成首批官方来源入包，尚未进行 2026 云南招生单元结构化抽取。"
+}

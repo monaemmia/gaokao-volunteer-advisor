@@ -89,7 +89,11 @@ def review_plan(
             if risk_results and not risk.get("can_be_safety"):
                 blocking.append(f"{option_name} 中 {item.get('unit_id')} 被标为保，但 risk_result 不允许作为保底。")
             if item.get("adjustment_risk") not in {"T0", "T1"}:
-                blocking.append(f"{option_name} 中 {item.get('unit_id')} 调剂风险不满足保底要求。")
+                msg = f"{option_name} 中 {item.get('unit_id')} 调剂风险({item.get('adjustment_risk')})不满足常规保底要求。"
+                if "charter_missing" in (risk.get("risk_tags") or []):
+                    high_risk.append(msg + " 因缺少招生章程，调剂风险为保守默认值，允许在低置信度下作为保底候选。")
+                else:
+                    blocking.append(msg)
 
     for item in volunteers:
         unit_id = item.get("unit_id")
@@ -126,7 +130,11 @@ def review_plan(
         if item.get("manual_review_items"):
             manual_review.extend(f"{item.get('unit_id')}: {text}" for text in item.get("manual_review_items") or [])
         if item.get("can_be_safety") and item.get("adjustment_risk") not in {"T0", "T1"}:
-            blocking.append(f"{item.get('unit_id')} can_be_safety=true 但调剂风险为 {item.get('adjustment_risk')}。")
+            msg = f"{item.get('unit_id')} can_be_safety=true 但调剂风险为 {item.get('adjustment_risk')}。"
+            if "charter_missing" in (item.get("risk_tags") or []):
+                high_risk.append(msg + " 缺少招生章程，调剂风险为保守默认值（低置信度）。")
+            else:
+                blocking.append(msg)
 
     if not plan.get("source_ids"):
         data_gaps.append("volunteer_plan 缺少顶层 source_ids。")

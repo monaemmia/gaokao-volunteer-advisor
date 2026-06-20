@@ -1,0 +1,57 @@
+{
+  "name": "gaokao-volunteer-advisor",
+  "version": "1.0.0",
+  "description": "Multi-skill Gaokao volunteer planning assistant for evidence-based candidate profiling, source governance, admission risk review, plan generation, and report writing.",
+  "author": {
+    "name": "Monae"
+  },
+  "keywords": [
+    "gaokao",
+    "volunteer-planning",
+    "admissions",
+    "education",
+    "decision-support"
+  ],
+  "type": "claude-code-plugin",
+  "claudeCode": {
+    "minVersion": "2.0.0",
+    "entrypoint": "CLAUDE.md",
+    "commands": {
+      "gaokao-master-controller": "Run the full 12-step Gaokao volunteer planning workflow",
+      "gaokao-candidate-profiler": "Build structured candidate profile and strategy profile",
+      "gaokao-province-rules": "Interpret province-specific volunteer filing rules",
+      "gaokao-source-governance": "Classify and validate Gaokao data sources",
+      "gaokao-admission-unit": "Match candidates to real admission units/plans",
+      "gaokao-hard-filter": "Apply hard eligibility filters to admission units",
+      "gaokao-risk-ranker": "Rank admission risk (S0-S6) and adjustment risk (T0-T4)",
+      "gaokao-fit-scorer": "Score multi-dimensional fit for each unit (0-10)",
+      "gaokao-major-exit": "Analyze major exit paths and career outcomes",
+      "gaokao-major-confusion-guard": "Guard against similar-major name confusion",
+      "gaokao-career-path": "Reverse-plan from career goals to suitable majors",
+      "gaokao-city-industry": "Analyze city industry fit for target majors",
+      "gaokao-university-profile": "Profile university platform levels and characteristics",
+      "gaokao-annual-data-builder": "Build annual data layer for a province-year-batch",
+      "gaokao-plan-generator": "Generate multi-strategy volunteer plans",
+      "gaokao-explanation-builder": "Build human-readable explanations for recommendations",
+      "gaokao-final-reviewer": "Final quality gate audit before report delivery",
+      "gaokao-report-writer": "Format approved results into Markdown reports"
+    },
+    "scripts": {
+      "demo": "python -m decision_engine.demo_pipeline --case evaluations/sample_cases/{case} --output evaluations/generated/{output}",
+      "validate-candidate": "python -m decision_engine.validate_candidate --input {input} --output {output}",
+      "validate-source": "python -m decision_engine.validate_source --input {input} --output {output}",
+      "hard-filter": "python -m decision_engine.hard_filter --input {input} --output {output}",
+      "risk-ranker": "python -m decision_engine.risk_ranker --input {input} --output {output}",
+      "fit-scorer": "python -m decision_engine.fit_scorer --input {input} --output {output}",
+      "major-exit": "python -m decision_engine.major_exit_analyzer --input {input} --output {output}",
+      "plan-generator": "python -m decision_engine.plan_generator --input {input} --output {output}",
+      "final-reviewer": "python -m decision_engine.final_reviewer --input {input} --output {output}"
+    },
+    "capabilities": ["Write", "Research", "DataAnalysis"],
+    "defaultPrompts": [
+      "按完整流程生成一份高考志愿填报辅助方案。",
+      "检查这份志愿方案是否存在硬伤和资料风险。",
+      "分析某个专业、学校或城市是否适合该考生。"
+    ]
+  }
+}

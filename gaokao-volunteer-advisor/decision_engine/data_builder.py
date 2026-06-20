@@ -18,8 +18,8 @@ from .common import load_data, validate_schema, write_json
 
 # Required source types per downstream use.
 _USE_REQUIREMENTS: dict[str, list[str]] = {
-    "hard_constraints": ["province_policy", "admission_plan"],
-    "final_plan":       ["admission_plan", "score_distribution"],
+    "hard_constraints": ["province_policy", "admission_plan", "admission_charter"],
+    "final_plan":       ["province_policy", "admission_plan", "admission_charter", "score_distribution"],
     "low_risk":         ["score_distribution", "filing_line"],
     "risk_ranking":     ["score_distribution", "filing_line", "major_admission_line"],
     "university_profile": ["university_profile"],
@@ -29,6 +29,12 @@ _USE_REQUIREMENTS: dict[str, list[str]] = {
 
 # Completeness values that count as "present".
 _PRESENT = {"complete", "partial"}
+_STRICT_COMPLETE_USES = {"hard_constraints", "final_plan"}
+_GAP_IMPACTS_BY_USE = {
+    "hard_constraints": {"blocks_hard_filter"},
+    "final_plan": {"blocks_hard_filter", "blocks_final_plan"},
+    "risk_ranking": {"blocks_risk_ranking"},
+}
 
 
 def load_package(manifest_path: str | Path) -> dict[str, Any]:
@@ -59,12 +65,31 @@ def load_package(manifest_path: str | Path) -> dict[str, Any]:
             if src_path.exists():
                 sources.append(load_data(src_path))
 
-    return {
+    package = {
         "manifest": manifest,
         "source_index": source_index,
         "units_index": units_index,
         "sources": sources,
     }
+    package["validation_report"] = validate_package(package)
+    return package
+
+
+def _source_types_present(sources: list[dict[str, Any]]) -> set[str]:
+    return {
+        source_type
+        for source_type in (src.get("source_type") for src in sources)
+        if isinstance(source_type, str) and source_type
+    }
+
+
+def _use_blocking_gaps(gaps: list[dict[str, Any]], use: str) -> list[str]:
+    impacts = _GAP_IMPACTS_BY_USE.get(use, set())
+    return [
+        str(gap.get("gap_type"))
+        for gap in gaps
+        if gap.get("impact") in impacts and gap.get("gap_type")
+    ]
 
 
 def validate_package(package: dict[str, Any]) -> dict[str, Any]:
@@ -115,13 +140,29 @@ def validate_package(package: dict[str, Any]) -> dict[str, Any]:
     blocking_gaps = [g for g in gaps if g.get("impact") in {"blocks_hard_filter", "blocks_final_plan", "blocks_risk_ranking"}]
 
     # 6. Use-readiness check.
-    source_types_present = {s.get("source_type") for s in sources}
+    source_types_present = _source_types_present(sources)
     use_readiness: dict[str, Any] = {}
     for use, required_types in _USE_REQUIREMENTS.items():
         missing_types = [t for t in required_types if t not in source_types_present]
+        incomplete_types = [
+            t
+            for t in required_types
+            if completeness.get(t) not in ({"complete"} if use in _STRICT_COMPLETE_USES else _PRESENT)
+        ]
+        stale_or_unverified_types = sorted({
+            str(src.get("source_type"))
+            for src in sources
+            if src.get("source_type") in required_types
+            and use in (src.get("allowed_uses") or [])
+            and src.get("source_status") in {"stale", "unverified"}
+        })
+        blocking_gap_types = _use_blocking_gaps(gaps, use)
         use_readiness[use] = {
-            "ready": len(missing_types) == 0,
+            "ready": not (missing_types or incomplete_types or stale_or_unverified_types or blocking_gap_types),
             "missing_source_types": missing_types,
+            "incomplete_source_types": incomplete_types,
+            "stale_or_unverified_source_types": stale_or_unverified_types,
+            "blocking_gap_types": blocking_gap_types,
         }
 
     # 7. Stale / unverified source warnings.

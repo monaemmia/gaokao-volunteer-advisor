@@ -259,6 +259,72 @@ _MAJOR_KB: list[dict[str, Any]] = [
         },
     },
     {
+        "keywords": ["护理学", "护理类", "助产学"],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["biology_high", "stress_high", "communication_high"],
+            "learning_notes": "基础护理、临床专科护理、人际沟通；实习轮转时间长，需轮班。",
+            "lab_required": True,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["hospital_clinical", "hospital_tech"],
+            "representative_exits": ["医院临床护理岗", "社区卫生院", "老年护理机构", "公共卫生"],
+            "undergraduate_employability": "strong",
+            "career_notes": "本科就业率高，但工作强度大，需值夜班；薪资与职称挂钩，晋升周期较长。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": ["undergraduate_employment_strong", "license_dependent"],
+            "postgraduate_dependency": "low",
+            "school_dependency": "low",
+            "city_dependency": "medium",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": ["medical_major_confusion", "lifestyle_impact_high"],
+            "adjustment_regret_risk": "high",
+            "risk_notes": "调剂进入护理后悔风险极高；需确认考生接受临床轮班和护理工作环境；望名生义风险——'护理'不等于护士长或医疗管理，而是一线临床护理。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "明确接受临床护理工作，可接受三班倒和高强度环境，有从事医疗行业的意愿。",
+            "not_recommended_conditions": "排斥血液/临床场景；家庭对护理有抵触；只是因为'好就业'被动调剂。",
+            "alternatives": ["医学检验技术", "卫生检验与检疫", "健康服务与管理"],
+        },
+    },
+    {
+        "keywords": ["材料科学与工程", "材料类", "功能材料", "新能源材料与器件", "高分子材料", "复合材料"],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["chemistry_high", "physics_high"],
+            "learning_notes": "材料力学、材料热处理、金属/高分子/陶瓷材料；实验工作量较大。",
+            "lab_required": True,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["manufacturing_tech", "state_owned_enterprise"],
+            "representative_exits": ["新能源电池材料企业", "冶金钢铁央企", "航空航天材料单位", "研究院所", "半导体材料企业"],
+            "undergraduate_employability": "medium",
+            "career_notes": "本科就业路径窄，以研究院/国企技术岗为主；新能源方向近年需求回升。读研比例较高。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": ["postgraduate_value_high", "school_dependency_medium"],
+            "postgraduate_dependency": "medium",
+            "school_dependency": "medium",
+            "city_dependency": "low",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": ["ordinary_university_caution", "employment_cycle_risk"],
+            "adjustment_regret_risk": "medium",
+            "risk_notes": "材料就业面相对窄，普通院校本科竞争力偏弱；行业与制造业景气度关联度高。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "接受实验室/工厂工作环境，目标新能源/钢铁/航空国企，可支持读研。",
+            "not_recommended_conditions": "只想本科就业且排斥制造业；排斥化学和实验类课程。",
+            "alternatives": ["化学工程与工艺", "电气工程及其自动化", "机械工程"],
+        },
+    },
+    {
         "keywords": ["法学"],
         "discipline_gate": "文史",
         "study_profile": {

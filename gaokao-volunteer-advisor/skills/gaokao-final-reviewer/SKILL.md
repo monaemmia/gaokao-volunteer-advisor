@@ -1,54 +1,101 @@
 ---
 name: gaokao-final-reviewer
-description: "Final hard-error and safety reviewer for Gaokao volunteer plans. Use before any final report or when Codex needs to audit a plan for missing official plans, missing charters, subject mismatch, physical limits, single-subject or language issues, tuition, campus, major-group details, adjustment risk, stale data, source gaps, and forbidden promise language."
+description: "Final quality gate for Gaokao volunteer plans. Use before any final report to audit a plan for data quality issues, hard-rule violations, missing evidence, adjustment-scope conflicts, volatility warnings, withdrawal guidance, and forbidden promise language. In the dynamic collection model, also checks that data was actually searched — not assumed from memory."
 ---
 
 # Gaokao Final Reviewer
 
 ## Role
 
-Act as the final quality gate. A plan that fails this skill must not be reported as a final plan.
+Act as the final quality gate. A plan that fails this review must not be presented as a final plan. In the dynamic collection model, this review also verifies that key data was obtained from actual online sources rather than from prior knowledge alone.
+
+---
 
 ## Workflow
 
-1. Check official current-year plan and province rule evidence.
-2. Check charter, subject, physical exam, single-subject, language, tuition, campus, all group majors, and adjustment scope.
-3. Check rank data level, plan change, group change, and source confidence.
-4. Inspect candidate validation, source validation, hard-filter, and risk-ranking outputs when available.
-5. Inspect generated `volunteer_plan` and report text when available.
-6. Run the deterministic final-review script when structured outputs exist.
-7. Check forbidden promise language.
-8. Return passed status, blocking issues, high-risk issues, data gaps, manual review items, and revision suggestions.
+1. Check that province rules were searched from current-year official source (not assumed).
+2. Check that each unit in the plan has: admission plan evidence, charter evidence or explicit "not found" note, and historical rank data.
+3. Check hard-filter compliance — no excluded units in the plan.
+4. Check risk levels — no S0 units; safety units meet S5 + T0–T2.
+5. Check Stage 14 items: adjustment scope conflicts, 大小年 disclosures, withdrawal guidance.
+6. Check data confidence — units with low/medium confidence must be flagged in the report.
+7. Check report text for forbidden language.
+8. Run the deterministic script when structured JSON outputs are available.
 
-## Script Entry
+---
 
-From the plugin root, run:
+## Review Checklist (8 items)
+
+| # | Check | Pass condition |
+|---|-------|---------------|
+| 1 | Province rules source | Searched from current-year official document (not memory) |
+| 2 | Admission plan evidence | Each unit has current-year plan or "prior year, pending" flag |
+| 3 | Charter evidence | Each unit has charter search result (found or "not found, manual review required") |
+| 4 | Historical rank data | Each safety unit has ≥ 2 years rank data; confidence ≥ medium |
+| 5 | Hard-filter compliance | No `exclude` or `not_final_plan` units in the volunteer order |
+| 6 | S/T level safety | All safety units: S5 + T0–T2; no S0 anywhere in plan |
+| 7 | Data disclosures | Volatile units, low-confidence units, data-gap units explicitly disclosed |
+| 8 | No promise language | Report text contains no 录取承诺 language |
+
+---
+
+## Data Source Verification
+
+In the dynamic collection model, verify:
+
+| Data type | Evidence required |
+|-----------|------------------|
+| 省级志愿政策 | Source URL from provincial exam authority; current year |
+| 招生计划 | Source URL (school or province); current year or flagged as prior year |
+| 历史位次 | Specific year and rank values cited; source noted |
+| 章程规则 | Charter year; specific clause referenced for adjustment rules |
+
+If any of these was inferred from memory without a search, flag as `data_not_verified` and require re-search before final approval.
+
+---
+
+## Blocking vs. Advisory Issues
+
+| Category | Meaning | Effect |
+|----------|---------|--------|
+| `blocking_issues` | Plan must not proceed without fixing | Block approval |
+| `high_risk_issues` | Must be disclosed to family; plan may proceed with acknowledgment | Require family acknowledgment note |
+| `data_gaps` | Missing data reducing confidence | Must appear in report with explicit note |
+| `manual_review_items` | Require human check | Cannot mark as approved without resolution |
+
+---
+
+## Common Blocking Issues
+
+- Safety unit has confidence = low (only 1 year rank data)
+- Safety unit's charter not found — adjustment rules unknown
+- Any unit in volunteer order has `exclude` status
+- Province rules sourced from memory, not verified online this session
+- Adjustment scope contains absolutely rejected major, unresolved
+
+---
+
+## Script Entry (Optional)
 
 ```powershell
-python -m decision_engine.final_reviewer --plan <volunteer-plan-json> --hard-filter-results <hard-filter-json> --risk-results <risk-json> --candidate-validation <candidate-validation-json> --source-validation <source-validation-json> --report <report-md> --output <final-review-json>
+python -m decision_engine.final_reviewer \
+  --plan <volunteer-plan.json> \
+  --hard-filter-results <hard-filter.json> \
+  --risk-results <risk.json> \
+  --output <final-review.json>
 ```
-
-If the script returns `passed: false`, do not approve or present the report as final. Surface `blocking_issues`, `manual_review_items`, and `revision_suggestions`.
-
-## Script Output Inputs
-
-When present, read these deterministic outputs before approving a final report:
-
-- `candidate_validation.json`
-- `source_validation.json`
-- `hard_filter_results.json`
-- `risk_results.json`
-- `volunteer_plan.json`
-- `family_readable_report.md`
-- `final_review_result.json`
-- `case_*_result.json` from `decision_engine.demo_pipeline`
-
-Any `exclude`, `not_final_plan`, invalid candidate/source validation, or unaddressed `manual_review_items` must be surfaced as a blocking issue or explicit manual-review requirement.
 
 ## Shared Resources
 
-Read `../../shared/config/final_review_rules.yaml`, `../../shared/schemas/final_review_result.schema.json`, `../../shared/references/final_review_checklist.md`, `../../shared/references/safety_rules.md`, and `../../shared/references/decision_engine_usage.md`.
+| File | Purpose |
+|------|---------|
+| `../../shared/config/final_review_rules.yaml` | Review rule definitions |
+| `../../shared/schemas/final_review_result.schema.json` | Output schema |
+| `../../shared/references/safety_rules.md` | Forbidden language patterns |
+| `../../shared/references/data_sources.md` | What "searched from official source" means |
 
 ## Boundaries
 
-Do not rewrite the plan. Reject or request revision when hard requirements fail.
+- Do not rewrite the plan — only approve or reject with specific reasons.
+- Do not pass a plan where required data was assumed from memory rather than searched.
+- Do not pass a plan with unresolved `manual_review_required` items from hard-filter.

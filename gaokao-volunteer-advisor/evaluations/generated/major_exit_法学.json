@@ -1,0 +1,73 @@
+{
+  "major_name": "法学",
+  "major_category": "法学",
+  "major_code": "",
+  "discipline_gate": "文史",
+  "study_profile": {
+    "ability_tags": [
+      "expression_high",
+      "communication_high",
+      "stress_high"
+    ],
+    "learning_notes": "民法、刑法、宪法行政法、诉讼法；论述写作和逻辑要求高。",
+    "lab_required": false,
+    "internship_required": true
+  },
+  "career_profile": {
+    "exit_tags": [
+      "public_sector",
+      "enterprise_tech"
+    ],
+    "representative_exits": [
+      "律所/法院/检察院",
+      "政府法制岗",
+      "企业法务",
+      "考公（政法系统）"
+    ],
+    "undergraduate_employability": "medium",
+    "career_notes": "学校平台依赖强；普通院校法学本科就业竞争激烈，建议结合考公或读研规划。"
+  },
+  "dependency_profile": {
+    "education_dependency_tags": [
+      "school_dependency_high",
+      "license_dependent",
+      "postgraduate_value_high"
+    ],
+    "postgraduate_dependency": "medium",
+    "school_dependency": "high",
+    "city_dependency": "high",
+    "family_resource_dependency": "low"
+  },
+  "fit_profile": {
+    "recommended_for": [
+      "明确考法律职业资格，或目标政法考公，表达和逻辑能力强。"
+    ],
+    "not_recommended_for": [
+      "无明确法律从业意愿",
+      "排斥背诵和写作。"
+    ],
+    "candidate_fit_score": 5.0,
+    "candidate_fit_notes": "与考生目标基本匹配"
+  },
+  "risk_profile": {
+    "risk_tags": [
+      "ordinary_university_caution"
+    ],
+    "adjustment_regret_risk": "high",
+    "risk_notes": "非法学志向者调剂进入后认同度低；学校层级影响大。"
+  },
+  "decision_notes": {
+    "recommended_conditions": "明确考法律职业资格，或目标政法考公，表达和逻辑能力强。",
+    "not_recommended_conditions": "无明确法律从业意愿；排斥背诵和写作。",
+    "alternatives": [
+      "行政管理",
+      "公共事业管理",
+      "工商管理"
+    ]
+  },
+  "evidence": {
+    "source_ids": [],
+    "rule_based": true,
+    "gaps": []
+  }
+}

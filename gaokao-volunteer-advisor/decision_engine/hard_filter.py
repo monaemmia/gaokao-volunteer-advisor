@@ -57,7 +57,8 @@ def evaluate_unit(candidate: dict[str, Any], unit: dict[str, Any]) -> dict[str, 
     if not unit.get("official_plan_source"):
         _add(result, "not_final_plan", "official_plan_source_missing", "缺少当年官方招生计划来源，不能进入最终志愿顺序。")
     if not unit.get("charter_source"):
-        _add(result, "not_as_safety", "admission_charter_missing", "缺少招生章程来源，不得标记为稳妥或保底。")
+        _add(result, "manual_review_required", "admission_charter_missing",
+             "缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。", True)
     if unit.get("source_conflict"):
         _add(result, "manual_review_required", "source_conflict", "招生单元存在来源冲突，需要人工核对。", True)
     if unit.get("source_level") in {"B2", "C", "unknown", ""}:
@@ -109,6 +110,23 @@ def evaluate_unit(candidate: dict[str, Any], unit: dict[str, Any]) -> dict[str, 
         _add(result, "not_as_safety", "group_contains_absolutely_rejected_major", "专业组或招生单元包含考生绝对排斥专业，不得作为保底。")
     if unit_majors and rejected and all_overlap(unit_majors, rejected):
         _add(result, "exclude", "group_all_majors_unacceptable", "招生单元内专业整体不符合考生偏好。")
+
+    # 服从调剂专业组内可接受性验证
+    adjustment_major_list = unit.get("adjustment_major_list") or []
+    if adjustment_major_list:
+        if has_overlap(adjustment_major_list, absolutely_rejected):
+            _add(result, "not_as_safety", "adjustment_scope_contains_absolutely_rejected",
+                 "服从调剂范围包含考生绝对排斥专业，录取后若被调剂将面临退档风险，不得作为保底。")
+            _add(result, "manual_review_required", "adjustment_scope_needs_review",
+                 "核对调剂范围：含绝对排斥专业，须向家庭说明退档风险后再决定是否勾选服从调剂。", True)
+        elif has_overlap(adjustment_major_list, rejected):
+            _add(result, "manual_review_required", "adjustment_scope_contains_rejected",
+                 "服从调剂范围含不愿意读的专业，需明确告知家庭退档或被调剂到该专业的风险。", True)
+
+    # 考生拒绝调剂但招生单元存在调剂
+    if candidate.get("can_accept_adjustment") is False and unit.get("has_adjustment") is True:
+        _add(result, "not_as_safety", "candidate_refused_adjustment",
+             "考生不服从专业调剂，但该招生单元存在专业调剂；若专业分数不够将被退档，不得作为保底。")
 
     schema_errors = validate_schema(result, "hard_filter_result")
     if schema_errors:

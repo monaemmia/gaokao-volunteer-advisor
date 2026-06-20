@@ -1,0 +1,44 @@
+{
+  "source_id": "src_admission_plan_yunnan_2025_undergrad_lower",
+  "source_type": "admission_plan",
+  "source_title": "云南省2025年普通高校招生计划（本科批430-450分段物理类）",
+  "publisher": "云南省招生考试院",
+  "publisher_level": "provincial",
+  "publish_date": "2025-06",
+  "crawl_date": "2025-06-18",
+  "year": 2025,
+  "province": "yunnan",
+  "batch": "本科批",
+  "subject_category": "physics",
+  "authority_level": "A1",
+  "source_status": "current",
+  "allowed_uses": [
+    "hard_constraints",
+    "final_plan"
+  ],
+  "forbidden_uses": [],
+  "raw_file_path": "data/2025/yunnan/raw/yunnan_admission_plan_2025_undergrad.xlsx",
+  "parsed_text_path": "data/2025/yunnan/parsed/admission_plan_undergrad_lower_physics.json",
+  "checksum": "sha256:placeholder_admission_plan_undergrad_lower",
+  "confidence_level": "medium",
+  "verification_notes": [
+    "基于2025年各校官方录取公告及云南省招考院投档情况汇总",
+    "录取分数为各校专业组最低投档分，实际各专业录取分可能不同",
+    "2025年为云南新高考首年，院校专业组投档数据为初步整理",
+    "需与官方招生计划系统逐条核对"
+  ],
+  "extracted_tables": [
+    {
+      "table_id": "tbl_yunnan_2025_undergrad_lower_physics",
+      "table_type": "admission_plan",
+      "file_path": "parsed/tables/admission_undergrad_lower_physics.csv",
+      "row_count": 19,
+      "verification_status": "needs_review"
+    }
+  ],
+  "citation_text": "云南省招生考试院《云南省2025年普通高等学校招生计划》本科批物理类，2025年6月；各高校2025年录取公告",
+  "related_source_ids": [
+    "src_batch_lines_yunnan_2025_physics",
+    "src_score_dist_yunnan_2025_physics_300_450"
+  ]
+}

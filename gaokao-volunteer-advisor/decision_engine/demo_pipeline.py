@@ -12,6 +12,7 @@ import json
 from typing import Any
 
 from .common import list_from_payload, load_data, validate_schema, write_json
+from .explanation_builder import build_explanations
 from .final_reviewer import review_plan
 from .fit_scorer import score_units
 from .hard_filter import evaluate_units
@@ -51,7 +52,16 @@ def run_demo(
     risk_results = rank_units(candidate, admission_units, hard_filter_results)
     fit_scores = score_units(candidate, admission_units, hard_filter_results, risk_results)
     major_exit_profiles = analyze_units(admission_units, candidate=candidate)
-    volunteer_plan = generate_plan(candidate, admission_units, hard_filter_results, risk_results)
+    volunteer_plan = generate_plan(candidate, admission_units, hard_filter_results, risk_results, fit_scores)
+    explanation_result = build_explanations(
+        candidate,
+        admission_units,
+        hard_filter_results,
+        risk_results,
+        fit_scores,
+        major_exit_profiles,
+        volunteer_plan,
+    )
     final_review = review_plan(
         volunteer_plan,
         hard_filter_results,
@@ -71,6 +81,7 @@ def run_demo(
         "fit_scores": fit_scores,
         "major_exit_profiles": major_exit_profiles,
         "volunteer_plan": volunteer_plan,
+        "explanation_result": explanation_result,
         "final_review": final_review,
         "summary": {
             "candidate_valid": candidate_validation["valid"],
@@ -88,6 +99,9 @@ def run_demo(
             "major_exit_kb_gap_count": sum(
                 1 for p in major_exit_profiles if p.get("evidence", {}).get("gaps")
             ),
+            "explanation_unit_count": len(explanation_result.get("unit_explanations") or []),
+            "explanation_excluded_count": len(explanation_result.get("excluded_unit_explanations") or []),
+            "volatile_unit_note_count": len(explanation_result.get("volatile_unit_notes") or []),
         },
     }
     if package_link_result:

@@ -1,0 +1,72 @@
+{
+  "major_name": "临床医学",
+  "major_category": "临床医学",
+  "major_code": "",
+  "discipline_gate": "理工",
+  "study_profile": {
+    "ability_tags": [
+      "biology_high",
+      "stress_high",
+      "communication_high"
+    ],
+    "learning_notes": "基础医学、临床各科、实习轮转；学制五年，规培后需考执照。",
+    "lab_required": true,
+    "internship_required": true
+  },
+  "career_profile": {
+    "exit_tags": [
+      "hospital_clinical",
+      "hospital_tech"
+    ],
+    "representative_exits": [
+      "医院临床医师（规培后）",
+      "专科医院",
+      "卫生机构"
+    ],
+    "undergraduate_employability": "weak",
+    "career_notes": "本科就业弱，通常需读研（专硕）或规培后方能稳定就业；培养周期长。"
+  },
+  "dependency_profile": {
+    "education_dependency_tags": [
+      "postgraduate_dependency_high",
+      "license_dependent",
+      "long_investment"
+    ],
+    "postgraduate_dependency": "high",
+    "school_dependency": "medium",
+    "city_dependency": "medium",
+    "family_resource_dependency": "medium"
+  },
+  "fit_profile": {
+    "recommended_for": [
+      "明确志向从医，家庭可支持至少8年培养周期。"
+    ],
+    "not_recommended_for": [
+      "家庭要求本科即就业",
+      "不能接受高强度临床学习压力。"
+    ],
+    "candidate_fit_score": 0.0,
+    "candidate_fit_notes": "本科就业弱，不符合家庭要求；专业强读研依赖，家庭不支持读研"
+  },
+  "risk_profile": {
+    "risk_tags": [
+      "medical_major_confusion"
+    ],
+    "adjustment_regret_risk": "high",
+    "risk_notes": "调剂进入医学类专业后悔风险极高；需家庭充分了解培养周期。"
+  },
+  "decision_notes": {
+    "recommended_conditions": "明确志向从医，家庭可支持至少8年培养周期。",
+    "not_recommended_conditions": "家庭要求本科即就业；不能接受高强度临床学习压力。",
+    "alternatives": [
+      "医学检验技术",
+      "护理学（如接受）",
+      "生物医学工程"
+    ]
+  },
+  "evidence": {
+    "source_ids": [],
+    "rule_based": true,
+    "gaps": []
+  }
+}

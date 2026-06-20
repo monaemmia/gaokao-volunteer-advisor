@@ -1,0 +1,62 @@
+{
+  "package_id": "pkg_yunnan_2025_physics_300_450",
+  "year": 2025,
+  "province": "云南省",
+  "province_code": "yunnan",
+  "subject_category": "physics",
+  "batch": "本科批+专科批（300-450分段）",
+  "status": "partial",
+  "created_date": "2025-06-18",
+  "updated_date": "2025-06-18",
+  "builder": "gaokao-annual-data-builder (300-450 band expansion)",
+  "source_ids": [
+    "src_batch_lines_yunnan_2025_physics",
+    "src_score_dist_yunnan_2025_physics_300_450",
+    "src_admission_plan_yunnan_2025_undergrad_lower",
+    "src_admission_plan_yunnan_2025_vocational"
+  ],
+  "source_index_path": "indexes/source_index_300_450.json",
+  "admission_units_index_path": "indexes/admission_units_300_450.json",
+  "completeness": {
+    "province_policy": "complete",
+    "admission_plan": "partial",
+    "admission_charter": "missing",
+    "score_distribution": "partial",
+    "filing_line": "complete",
+    "major_admission_line": "missing",
+    "university_profile": "missing",
+    "employment_report": "missing",
+    "major_catalog": "not_applicable",
+    "training_plan": "missing"
+  },
+  "manual_review_required": [
+    "score_dist_300_408_estimated",
+    "missing_admission_charters",
+    "missing_major_admission_lines",
+    "vocational_2025_scores_estimated_from_2024"
+  ],
+  "conflict_summaries": [],
+  "gaps": [
+    {
+      "gap_type": "score_dist_300_408_estimated",
+      "description": "300-408分段一分一段数据为基于趋势估算，需等待云南省招考院公布完整版后核实",
+      "impact": "advisory_only"
+    },
+    {
+      "gap_type": "missing_admission_charters",
+      "description": "所有院校招生章程尚未采集，无法验证调剂规则、体检限制、单科要求等",
+      "impact": "blocks_hard_filter"
+    },
+    {
+      "gap_type": "missing_major_admission_line",
+      "description": "各专业录取线暂缺，仅使用学校/专业组最低投档分，专业间分差无法评估",
+      "impact": "blocks_risk_ranking"
+    },
+    {
+      "gap_type": "vocational_scores_from_2024",
+      "description": "专科批录取分数基于2024年数据折算，2025年首批新高考数据待录取结束后更新",
+      "impact": "advisory_only"
+    }
+  ],
+  "notes": "300-450分段扩展数据包，覆盖本科批压线（430-450）和专科批（300-430）。数据来源混合：批次线从云南省招考院官方获取（A1），一分一段409-450为官方数据、300-408为估算，学校录取分为各校2024-2025年公告汇总。所有数据使用前需与官方原件逐条核实。"
+}

@@ -38,6 +38,24 @@ def validate_candidate(candidate: dict[str, Any]) -> CliResult:
     if not candidate.get("career_goals"):
         warnings.append("career_goals: missing; career-path fit explanation will be weak")
 
+    # Policy bonus points and effective rank cross-validation
+    bonus = candidate.get("policy_bonus_points")
+    effective_rank = candidate.get("effective_rank")
+    raw_rank = candidate.get("rank")
+    if bonus and isinstance(bonus, int) and bonus > 0 and not effective_rank:
+        warnings.append(
+            f"policy_bonus_points={bonus} 但缺少 effective_rank；"
+            "加分后实际投档位次可能明显优于原始位次，建议补充 effective_rank 以确保 S 级计算准确。"
+        )
+    if effective_rank and raw_rank:
+        if not isinstance(effective_rank, int) or not isinstance(raw_rank, int):
+            warnings.append("effective_rank 和 rank 应均为整数。")
+        elif effective_rank > raw_rank:
+            errors.append(
+                f"effective_rank({effective_rank}) > rank({raw_rank})："
+                "加分后实际位次应优于（数值小于）原始位次，请检查数据。"
+            )
+
     return CliResult(valid=not errors, errors=errors, warnings=warnings)
 
 

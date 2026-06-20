@@ -14,6 +14,7 @@ from .common import (
     load_data,
     median_int,
     plan_change_rate,
+    rank_volatility,
     text_values,
     validate_schema,
     write_json,
@@ -59,6 +60,10 @@ def _base_admission_risk(candidate_rank: int | None, ranks: list[int]) -> tuple[
                 "loosest_min_rank": None,
                 "rank_gap_to_median": None,
                 "historical_records_count": len(ranks),
+                "rank_variance_pct": None,
+                "rank_range": None,
+                "is_volatile": None,
+                "volatile_warning": None,
                 "data_level": "none",
             },
             ["缺少有效历史位次数据，不能低风险处理。"],
@@ -85,6 +90,22 @@ def _base_admission_risk(candidate_rank: int | None, ranks: list[int]) -> tuple[
         level = "S1"
         reasons.append("考生位次弱于近年最宽松录取位次，录取风险较高。")
 
+    # 大小年波动检测
+    vol_pct = rank_volatility(ranks)
+    rank_range = loosest - strictest
+    is_volatile = (vol_pct is not None and vol_pct > 0.15) or (
+        strictest > 0 and rank_range > strictest * 0.20
+    )
+    volatile_warning: str | None = None
+    if is_volatile:
+        volatile_warning = (
+            f"历史录取位次波动较大（波动系数{vol_pct:.2f}，"
+            f"最宽松与最严差值{rank_range}），存在大小年风险，当年预测参考价值有限。"
+        )
+        reasons.append(volatile_warning)
+        if level not in ("S0", "S1"):
+            level = _shift(level, -1)
+
     return (
         level,
         {
@@ -94,6 +115,10 @@ def _base_admission_risk(candidate_rank: int | None, ranks: list[int]) -> tuple[
             "loosest_min_rank": loosest,
             "rank_gap_to_median": None if median_rank is None else candidate_rank - median_rank,
             "historical_records_count": len(ranks),
+            "rank_variance_pct": round(vol_pct, 3) if vol_pct is not None else None,
+            "rank_range": rank_range,
+            "is_volatile": is_volatile,
+            "volatile_warning": volatile_warning,
             "data_level": "rank",
         },
         reasons,
@@ -116,7 +141,13 @@ def _adjustment_risk(candidate: dict[str, Any], unit: dict[str, Any]) -> tuple[s
     if majors and has_overlap(majors, rejected):
         return "T3", ["group_contains_rejected_major"], ["招生单元包含考生明确不愿意读的专业。"]
     if unit.get("adjustment_scope") in {None, "", "unknown", "待核对"} and unit.get("has_adjustment") is not False:
-        return "T3", ["adjustment_scope_unknown"], ["调剂范围不明确，需人工核对。"]
+        if not unit.get("charter_source"):
+            # Charter not found → scope truly unknown; conservative default T2 (not T3).
+            # T3 would block can_be_safety even when allowed_adjustment includes T2 for missing charters.
+            return "T2", ["charter_missing_scope_unknown"], [
+                "章程未找到，调剂范围未知；按保守默认中等调剂风险(T2)处理，获得章程后需重新评估。"
+            ]
+        return "T3", ["adjustment_scope_unknown"], ["章程已找到但调剂范围仍不明确，需人工核对。"]
     if majors and acceptable and all_overlap(majors, acceptable):
         return "T1", ["all_majors_acceptable"], ["招生单元内专业整体可接受。"]
     if unit.get("has_adjustment"):
@@ -128,20 +159,35 @@ def _adjustment_risk(candidate: dict[str, Any], unit: dict[str, Any]) -> tuple[s
 
 def rank_unit(candidate: dict[str, Any], unit: dict[str, Any], hard_result: dict[str, Any]) -> dict[str, Any]:
     ranks = historical_ranks(unit)
-    level, rank_analysis, reasons = _base_admission_risk(candidate.get("rank"), ranks)
+    # Use effective_rank (post-bonus) when available; fall back to raw rank
+    candidate_rank_val = candidate.get("effective_rank") or candidate.get("rank")
+    level, rank_analysis, reasons = _base_admission_risk(candidate_rank_val, ranks)
     base_level = level
     tags: list[str] = []
     manual_review = list(hard_result.get("review_required") or [])
     not_as_safety_reasons: list[str] = []
-    confidence = "medium"
+
+    # Confidence starts from historical rank data availability (years of data)
+    _n_years = len(ranks)
+    if _n_years >= 3:
+        confidence = "high"
+    elif _n_years == 2:
+        confidence = "medium"
+    elif _n_years == 1:
+        confidence = "low"
+    else:
+        confidence = "none"
+        tags.append("no_historical_data")
 
     if hard_result["status"] in {"exclude", "not_final_plan"}:
         level = "S0"
-        confidence = "low"
+        if confidence not in {"none", "low"}:
+            confidence = "low"
         tags.append(f"hard_filter_{hard_result['status']}")
         reasons.extend(hard_result.get("failed_reasons") or [])
     elif hard_result["status"] == "manual_review_required":
-        confidence = "low"
+        if confidence not in {"none", "low"}:
+            confidence = "low"
         tags.append("manual_review_required")
     elif hard_result["status"] == "not_as_safety":
         not_as_safety_reasons.extend(hard_result.get("failed_reasons") or [])
@@ -158,16 +204,41 @@ def rank_unit(candidate: dict[str, Any], unit: dict[str, Any], hard_result: dict
             reasons.append("招生计划明显增加，录取风险可适度下调。")
 
     if unit.get("charter_source") is None:
-        confidence = "low"
+        # Charter missing → reduce confidence one tier, but "none" is reserved for zero rank data.
+        # Floor is "low": high→medium, medium→low, low→low, none→none (already can't go lower).
+        _reducible = ["low", "medium", "high"]
+        if confidence in _reducible:
+            _idx = _reducible.index(confidence)
+            confidence = _reducible[max(0, _idx - 1)]
         tags.append("charter_missing")
-    if not ranks:
-        confidence = "low"
-        tags.append("no_historical_data")
+    # "no_historical_data" tag already added above when _n_years == 0
     if unit.get("is_new_major"):
         level = _shift(level, -1)
         confidence = "low"
         tags.append("new_major_no_history")
         reasons.append("新专业或历史数据不足，不能按低风险处理。")
+
+    # 省外小名额提醒
+    school_prov = (unit.get("school_province") or "").strip()
+    candidate_prov = (candidate.get("province") or "").strip()
+    out_of_province_warning = False
+    out_of_province_notes: str | None = None
+    if school_prov and candidate_prov and school_prov != candidate_prov:
+        plan_cnt = unit.get("plan_count") or 0
+        if plan_cnt > 0 and plan_cnt <= 5:
+            out_of_province_warning = True
+            out_of_province_notes = (
+                f"省外院校（{school_prov}）在本省招生名额极少（{plan_cnt}人），"
+                "年际波动风险更高，需参考3年以上历史位次，谨慎冲刺。"
+            )
+            tags.append("out_of_province_small_quota")
+            reasons.append(out_of_province_notes)
+            if level not in ("S0", "S1"):
+                level = _shift(level, -1)
+        else:
+            tags.append("out_of_province")
+            if plan_cnt > 0:
+                out_of_province_notes = f"省外院校（{school_prov}），在本省计划招生{plan_cnt}人。"
 
     adjustment_level, adjustment_tags, adjustment_reasons = _adjustment_risk(candidate, unit)
     tags.extend(adjustment_tags)
@@ -177,20 +248,37 @@ def rank_unit(candidate: dict[str, Any], unit: dict[str, Any], hard_result: dict
 
     can_be_rush = level in {"S2", "S3"} and hard_result["status"] not in {"exclude", "not_final_plan"}
     can_be_stable = level in {"S3", "S4"} and hard_result["status"] not in {"exclude", "not_final_plan"}
+
+    # When charter is missing, adjustment risk is a conservative default (T2/T3).
+    # Allow T2 for can_be_safety but mark confidence=low.
+    allowed_adjustment = {"T0", "T1"} if unit.get("charter_source") else {"T0", "T1", "T2"}
     can_be_safety = (
         level in {"S4", "S5"}
-        and adjustment_level in {"T0", "T1"}
-        and hard_result["status"] == "pass"
+        and adjustment_level in allowed_adjustment
+        and hard_result["status"] in {"pass", "manual_review_required"}
         and bool(unit.get("official_plan_source"))
-        and bool(unit.get("charter_source"))
     )
+
+    # charter missing: don't block can_be_safety but mark confidence=low and warn
+    if can_be_safety and not unit.get("charter_source"):
+        confidence = "low"
+        tags.append("charter_missing_safety")
+        not_as_safety_reasons.append(
+            "缺少招生章程来源，保底判断基于有限数据（低置信度），获得章程后需复核调剂范围与体检限制。"
+        )
 
     if not can_be_safety and level in {"S4", "S5"}:
         if not unit.get("charter_source"):
             not_as_safety_reasons.append("缺少招生章程来源。")
         if adjustment_level not in {"T0", "T1"}:
-            not_as_safety_reasons.append("调剂风险不满足保底要求。")
-        if hard_result["status"] != "pass":
+            if not unit.get("charter_source") and adjustment_level == "T2":
+                not_as_safety_reasons.append(
+                    "调剂风险因缺少招生章程而按中等风险(T2)处理，"
+                    "保底判断置信度低，获得章程后需重新评估。"
+                )
+            else:
+                not_as_safety_reasons.append("调剂风险不满足保底要求。")
+        if hard_result["status"] not in {"pass", "manual_review_required"}:
             not_as_safety_reasons.append("硬过滤结果不允许作为保底。")
 
     result = {
@@ -215,6 +303,8 @@ def rank_unit(candidate: dict[str, Any], unit: dict[str, Any], hard_result: dict
         "can_be_safety": can_be_safety,
         "not_as_safety_reasons": list(dict.fromkeys(not_as_safety_reasons)),
         "manual_review_items": list(dict.fromkeys(manual_review)),
+        "out_of_province_warning": out_of_province_warning,
+        "out_of_province_notes": out_of_province_notes,
         "source_ids": unit.get("source_ids") or [],
     }
     schema_errors = validate_schema(result, "risk_assessment")

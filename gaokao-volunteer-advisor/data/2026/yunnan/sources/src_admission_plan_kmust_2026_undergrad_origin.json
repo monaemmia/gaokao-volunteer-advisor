@@ -1,0 +1,31 @@
+{
+  "source_id": "src_admission_plan_kmust_2026_undergrad_origin",
+  "source_type": "admission_plan",
+  "source_title": "昆明理工大学2026年普通本科、高职本科、中外合作办学分省分专业计划来源表",
+  "source_url": "https://www.kmust.edu.cn/info/1165/56970.htm",
+  "publisher": "昆明理工大学",
+  "publisher_level": "university",
+  "publish_date": "2026-06-08",
+  "crawl_date": "2026-06-19",
+  "year": 2026,
+  "valid_years": [2026],
+  "province": "multi_province",
+  "batch": "all_batches",
+  "subject_category": "all",
+  "university_name": "昆明理工大学",
+  "authority_level": "A1",
+  "allowed_uses": ["collection_lead"],
+  "forbidden_uses": ["hard_constraints", "final_plan"],
+  "source_status": "current",
+  "checksum": "sha256:0c81b037809c292d557442ec262f3f0e10f16280f5f6a68f5a0b56165cb738d2",
+  "raw_file_path": "data/2026/yunnan/raw/kmust_plan_origin_2026.html",
+  "parsed_text_path": "data/2026/yunnan/parsed/kmust_plan_origin_2026.txt",
+  "confidence_level": "medium",
+  "verification_notes": [
+    "学校官方页面已公开，但当前仍是学校侧分省分专业计划来源表页面。",
+    "本轮未完成云南省维度结构化抽取，因此仅作为 collection_lead 记录。",
+    "后续需补充省级计划书或学校分省表格抽取结果后，才能转入 hard_constraints/final_plan。"
+  ],
+  "citation_text": "昆明理工大学官网《昆明理工大学2026年普通本科、高职本科、中外合作办学分省分专业计划来源表》，页面发布日期为 2026-06-08。",
+  "related_source_ids": ["src_admission_charter_kmust_2026_undergrad"]
+}

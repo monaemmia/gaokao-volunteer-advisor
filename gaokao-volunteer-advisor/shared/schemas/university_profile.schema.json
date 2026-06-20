@@ -1,23 +1,284 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "university_profile",
+  "description": "学校画像主表 — 覆盖基础身份、平台价值、招生录取、专业出口与就业、风险与约束五层信息。用于全分数段（本科+专科）的学校画像、硬过滤、风险分层和综合适配评分。",
   "type": "object",
   "properties": {
-    "university_code": {"type": "string"},
-    "university_name": {"type": "string"},
-    "province": {"type": "string"},
-    "city": {"type": "string"},
-    "school_type": {"type": "string"},
-    "ownership": {"type": "string"},
-    "authority": {"type": "string"},
-    "school_level_tags": {"type": "array", "items": {"type": "string"}},
-    "industry_background": {"type": "array", "items": {"type": "string"}},
-    "strong_disciplines": {"type": "array", "items": {"type": "string"}},
-    "strong_undergraduate_majors": {"type": "array", "items": {"type": "string"}},
-    "employment_regions": {"type": "array", "items": {"type": "string"}},
-    "employment_industries": {"type": "array", "items": {"type": "string"}},
-    "risk_tags": {"type": "array", "items": {"type": "string"}},
-    "evidence_sources": {"type": "array", "items": {"type": "string"}}
+
+    "university_code": {
+      "type": "string",
+      "description": "教育部统一院校代码，5位数字，如10673=云南大学。专科同用此编码体系。"
+    },
+    "university_name": {
+      "type": "string",
+      "description": "学校全称，以教育部备案名称为准"
+    },
+    "name_alias": {
+      "type": "string",
+      "description": "通用简称，如云大、昆工"
+    },
+
+    "province": {
+      "type": "string",
+      "description": "学校所在省份，如云南省"
+    },
+    "city": {
+      "type": "string",
+      "description": "所在地级市/州，如昆明市、大理白族自治州"
+    },
+    "district": {
+      "type": "string",
+      "description": "所在区/县，如呈贡区、古城区"
+    },
+    "founded_year": {
+      "type": ["integer", "null"],
+      "description": "建校年份"
+    },
+    "ownership": {
+      "type": "string",
+      "enum": ["公办", "民办", "中外合作", "内地与港澳台合作"],
+      "description": "办学性质"
+    },
+    "school_type": {
+      "type": "string",
+      "enum": ["综合", "理工", "农林", "医药", "师范", "财经", "政法", "艺术", "体育", "民族", "语言", "军事"],
+      "description": "学校类型"
+    },
+    "education_level": {
+      "type": "string",
+      "enum": ["本科", "专科", "本专兼有"],
+      "description": "办学层次"
+    },
+    "is_undergraduate": {
+      "type": "boolean",
+      "description": "是否为本科层次（本专兼有也记为true）"
+    },
+    "official_website": {
+      "type": ["string", "null"],
+      "format": "uri",
+      "description": "学校官网首页URL"
+    },
+    "admission_website": {
+      "type": ["string", "null"],
+      "format": "uri",
+      "description": "招生网/招生信息网URL"
+    },
+    "contact_phone": {
+      "type": ["string", "null"],
+      "description": "招生办联系电话"
+    },
+
+    "is_dual_first_class": {
+      "type": "boolean",
+      "description": "是否入选国家'双一流'建设高校"
+    },
+    "dual_first_class_disciplines": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "入选双一流的学科名称列表"
+    },
+    "is_211": {
+      "type": "boolean",
+      "description": "是否为211工程高校"
+    },
+    "is_985": {
+      "type": "boolean",
+      "description": "是否为985工程高校"
+    },
+    "school_level_tags": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "学校层级标签：部属/省部合建/省属重点/省属普通/民办/独立学院/高职高专/国家示范高职/国家骨干高职"
+    },
+    "authority": {
+      "type": ["string", "null"],
+      "description": "主管部门，如教育部/云南省教育厅/工信部/国家民委"
+    },
+    "has_postgraduate_school": {
+      "type": "boolean",
+      "description": "是否有研究生院（含硕士点即为true）"
+    },
+    "has_doctoral_program": {
+      "type": "boolean",
+      "description": "是否有博士点"
+    },
+    "postgraduate_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "保研率/推免率（本科生获得推免资格的比例，0~1）。专科填null。"
+    },
+    "baoyan_qualification": {
+      "type": "boolean",
+      "description": "是否有推免（保研）资格"
+    },
+    "discipline_ranking": {
+      "type": "object",
+      "description": "教育部学科评估结果，key=学科名, value=等级(A+, A, A-, B+, B, B-, C+, C, C-)",
+      "additionalProperties": {"type": "string"}
+    },
+    "national_feature_majors": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "国家级一流本科专业 / 国家特色专业"
+    },
+    "strong_disciplines": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "优势学科（综合学科评估+博士点+行业口碑）"
+    },
+    "strong_undergraduate_majors": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "优势本科专业（国家级/省级一流专业+就业口碑）"
+    },
+    "industry_background": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "行业背景标签，如冶金、电力、交通、医学、师范"
+    },
+    "provincial_influence": {
+      "type": ["string", "null"],
+      "enum": ["全国性", "大区性", "省内龙头", "区域性", "地方性", null],
+      "description": "学校影响力范围"
+    },
+    "regional_recognition": {
+      "type": ["string", "null"],
+      "description": "区域认可度说明，如'西南地区法学认可度高'"
+    },
+
+    "employment_rate_recent": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "最近年份毕业生去向落实率（初次/年终）"
+    },
+    "employment_rate_year": {
+      "type": ["integer", "null"],
+      "description": "就业率数据对应年份"
+    },
+    "employment_rate_trend": {
+      "type": ["string", "null"],
+      "enum": ["上升", "稳定", "下降", null],
+      "description": "近3年就业率趋势"
+    },
+    "employment_regions": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "毕业生主要就业城市/区域，如['昆明', '成都', '珠三角']"
+    },
+    "employment_industries": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "毕业生主要就业行业，如['教育', 'IT', '建筑']"
+    },
+    "key_employers": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "主要雇主/校招常客，如['华为', '云南建投', '各州市教育局']"
+    },
+    "average_starting_salary": {
+      "type": ["number", "null"],
+      "description": "毕业生平均起薪（元/月），来源为就业质量报告或第三方调查"
+    },
+    "postgraduate_destination_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "本科毕业生国内升学+出国出境比例"
+    },
+    "civil_service_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "考公/考编上岸比例"
+    },
+    "state_owned_enterprise_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "进入国企/央企比例"
+    },
+    "teaching_industry_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "师范类进入教师行业比例"
+    },
+    "transfer_major_policy": {
+      "type": ["string", "null"],
+      "enum": ["open", "restricted", "closed", "unknown", null],
+      "description": "转专业政策：open=相对宽松；restricted=有条件限制；closed=基本不允许；unknown=未知"
+    },
+    "transfer_major_difficulty": {
+      "type": ["string", "null"],
+      "enum": ["easy", "medium", "hard", "unknown", null],
+      "description": "转专业实际执行难度（独立于政策文本）"
+    },
+    "zhuan_sheng_ben_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "专升本率（仅专科学校填写，本科填null）"
+    },
+    "zhuan_sheng_ben_destinations": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "专升本主要去向本科学校名称列表（仅专科学校填写）"
+    },
+
+    "school_risk_tags": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "学校风险标签：民办/新升本科/新设专科/偏远校区/高学费/中外合作/独立学院/停招传闻/师资流失"
+    },
+    "campus_locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "campus_name": {"type": "string"},
+          "address": {"type": "string"},
+          "majors_offered": {"type": "array", "items": {"type": "string"}},
+          "is_main": {"type": "boolean"}
+        }
+      },
+      "description": "校区列表（多校区学校必填，影响考生地理位置偏好）"
+    },
+    "has_campus_change": {
+      "type": "boolean",
+      "description": "低年级与高年级是否在不同校区就读"
+    },
+
+    "data_completeness": {
+      "type": "string",
+      "enum": ["full", "basic", "skeleton"],
+      "description": "数据完整度：full=5层齐全，basic=1-3层齐全，skeleton=仅第1层"
+    },
+    "data_tier": {
+      "type": "string",
+      "enum": ["A", "B", "C"],
+      "description": "信息捕获档位：A=双一流+省属重点+热门校，B=普通公办本科，C=民办本科+专科"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date",
+      "description": "最后更新日期"
+    },
+    "verified_by": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "各字段核验来源列表"
+    },
+    "evidence_sources": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "证据来源 source_id 列表，指向 source_documents"
+    },
+    "notes": {
+      "type": "string",
+      "description": "补充说明"
+    }
   },
-  "required": ["university_name"]
+  "required": ["university_code", "university_name", "province", "ownership", "school_type", "education_level"]
 }

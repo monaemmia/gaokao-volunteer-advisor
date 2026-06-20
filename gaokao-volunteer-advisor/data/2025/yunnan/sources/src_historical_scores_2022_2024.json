@@ -1,0 +1,1144 @@
+{
+  "source_id": "src_historical_scores_yunnan_2022_2024_estimated",
+  "source_type": "filing_line",
+  "source_title": "云南省2022-2024年部分院校投档线估算参考",
+  "publisher": "各校招生网 / 夸克高考 / 云南省招生考试院历史数据",
+  "publisher_level": "composite",
+  "publish_date": "2022-2024",
+  "crawl_date": "2026-06-19",
+  "year": 2025,
+  "province": "yunnan",
+  "subject_category": "physics",
+  "authority_level": "B2",
+  "source_status": "estimated",
+  "allowed_uses": [
+    "low_risk",
+    "major_exit"
+  ],
+  "forbidden_uses": [
+    "hard_constraints",
+    "final_plan"
+  ],
+  "confidence_level": "low",
+  "verification_notes": [
+    "B2级估算数据，来源为各校招生网公布的最低录取分+夸克高考汇总",
+    "2025年为云南省新高考首年(物理类/历史类)，历史数据为理科/文科口径",
+    "需用省招考院官方公布的投档线逐条核实后方可升级至B1",
+    "2024年数据基于实际录取结果，2023/2022年数据可能存在1-2分偏差"
+  ],
+  "citation_text": "综合来源：各校本科招生网历年录取分数线 + 夸克高考院校录取数据 + 云南省招生考试院历史投档线公告。B2级估算，需官方核实。",
+  "extracted_tables": [
+    {
+      "table_id": "tbl_historical_scores_2022_2024",
+      "table_type": "filing_line",
+      "row_count": 48,
+      "verification_status": "needs_official_verification"
+    }
+  ],
+  "school_scores": {
+    "10673": [
+      {
+        "year": 2024,
+        "batch": "一本",
+        "min_score": 560,
+        "min_rank": 32000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "一本",
+        "min_score": 555,
+        "min_rank": 33000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "一本",
+        "min_score": 558,
+        "min_rank": 32500,
+        "subject": "理科"
+      }
+    ],
+    "10674": [
+      {
+        "year": 2024,
+        "batch": "一本",
+        "min_score": 535,
+        "min_rank": 42000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "一本",
+        "min_score": 530,
+        "min_rank": 43000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "一本",
+        "min_score": 532,
+        "min_rank": 42500,
+        "subject": "理科"
+      }
+    ],
+    "10676": [
+      {
+        "year": 2024,
+        "batch": "一本",
+        "min_score": 505,
+        "min_rank": 60000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "一本",
+        "min_score": 500,
+        "min_rank": 61000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "一本",
+        "min_score": 503,
+        "min_rank": 60500,
+        "subject": "理科"
+      }
+    ],
+    "10677": [
+      {
+        "year": 2024,
+        "batch": "一本",
+        "min_score": 502,
+        "min_rank": 62000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "一本",
+        "min_score": 498,
+        "min_rank": 63000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "一本",
+        "min_score": 500,
+        "min_rank": 62500,
+        "subject": "理科"
+      }
+    ],
+    "10678": [
+      {
+        "year": 2024,
+        "batch": "一本",
+        "min_score": 548,
+        "min_rank": 38000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "一本",
+        "min_score": 542,
+        "min_rank": 39000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "一本",
+        "min_score": 545,
+        "min_rank": 38500,
+        "subject": "理科"
+      }
+    ],
+    "10680": [
+      {
+        "year": 2024,
+        "batch": "一本",
+        "min_score": 510,
+        "min_rank": 58000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "一本",
+        "min_score": 505,
+        "min_rank": 59000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "一本",
+        "min_score": 508,
+        "min_rank": 58500,
+        "subject": "理科"
+      }
+    ],
+    "10681": [
+      {
+        "year": 2024,
+        "batch": "一本",
+        "min_score": 525,
+        "min_rank": 46000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "一本",
+        "min_score": 520,
+        "min_rank": 47000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "一本",
+        "min_score": 522,
+        "min_rank": 46500,
+        "subject": "理科"
+      }
+    ],
+    "10689": [
+      {
+        "year": 2024,
+        "batch": "一本",
+        "min_score": 515,
+        "min_rank": 54000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "一本",
+        "min_score": 510,
+        "min_rank": 55000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "一本",
+        "min_score": 512,
+        "min_rank": 54500,
+        "subject": "理科"
+      }
+    ],
+    "10691": [
+      {
+        "year": 2024,
+        "batch": "一本",
+        "min_score": 508,
+        "min_rank": 59000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "一本",
+        "min_score": 503,
+        "min_rank": 60000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "一本",
+        "min_score": 505,
+        "min_rank": 59500,
+        "subject": "理科"
+      }
+    ],
+    "10679": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 478,
+        "min_rank": 78000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 472,
+        "min_rank": 79000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 475,
+        "min_rank": 78500,
+        "subject": "理科"
+      }
+    ],
+    "10684": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 462,
+        "min_rank": 88000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 456,
+        "min_rank": 89000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 458,
+        "min_rank": 88500,
+        "subject": "理科"
+      }
+    ],
+    "11393": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 466,
+        "min_rank": 85000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 460,
+        "min_rank": 86000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 463,
+        "min_rank": 85500,
+        "subject": "理科"
+      }
+    ],
+    "11390": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 456,
+        "min_rank": 91000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 450,
+        "min_rank": 92000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 453,
+        "min_rank": 91500,
+        "subject": "理科"
+      }
+    ],
+    "11391": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 452,
+        "min_rank": 94000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 446,
+        "min_rank": 95000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 449,
+        "min_rank": 94500,
+        "subject": "理科"
+      }
+    ],
+    "10687": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 443,
+        "min_rank": 102000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 438,
+        "min_rank": 103500,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 440,
+        "min_rank": 102800,
+        "subject": "理科"
+      }
+    ],
+    "10686": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 440,
+        "min_rank": 104000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 435,
+        "min_rank": 105500,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 438,
+        "min_rank": 104800,
+        "subject": "理科"
+      }
+    ],
+    "10685": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 438,
+        "min_rank": 105500,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 433,
+        "min_rank": 107000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 436,
+        "min_rank": 106300,
+        "subject": "理科"
+      }
+    ],
+    "10683": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 435,
+        "min_rank": 108000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 431,
+        "min_rank": 109500,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 433,
+        "min_rank": 108800,
+        "subject": "理科"
+      }
+    ],
+    "11556": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 436,
+        "min_rank": 107000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 432,
+        "min_rank": 108500,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 434,
+        "min_rank": 107800,
+        "subject": "理科"
+      }
+    ],
+    "14092": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 432,
+        "min_rank": 111000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 428,
+        "min_rank": 112500,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 430,
+        "min_rank": 111800,
+        "subject": "理科"
+      }
+    ],
+    "14623": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 439,
+        "min_rank": 105000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 434,
+        "min_rank": 106500,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 437,
+        "min_rank": 105800,
+        "subject": "理科"
+      }
+    ],
+    "10690": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 441,
+        "min_rank": 103800,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 436,
+        "min_rank": 105200,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 439,
+        "min_rank": 104500,
+        "subject": "理科"
+      }
+    ],
+    "11392": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 480,
+        "min_rank": 73000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 475,
+        "min_rank": 74000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 478,
+        "min_rank": 73500,
+        "subject": "理科"
+      }
+    ],
+    "14015": [
+      {
+        "year": 2024,
+        "batch": "专科",
+        "min_score": 380,
+        "min_rank": 152000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "专科",
+        "min_score": 375,
+        "min_rank": 154000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "专科",
+        "min_score": 378,
+        "min_rank": 153000,
+        "subject": "理科"
+      }
+    ],
+    "14016": [
+      {
+        "year": 2024,
+        "batch": "专科",
+        "min_score": 365,
+        "min_rank": 158000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "专科",
+        "min_score": 360,
+        "min_rank": 160000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "专科",
+        "min_score": 363,
+        "min_rank": 159000,
+        "subject": "理科"
+      }
+    ],
+    "14012": [
+      {
+        "year": 2024,
+        "batch": "专科",
+        "min_score": 400,
+        "min_rank": 144000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "专科",
+        "min_score": 395,
+        "min_rank": 146000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "专科",
+        "min_score": 398,
+        "min_rank": 145000,
+        "subject": "理科"
+      }
+    ],
+    "13326": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 450,
+        "min_rank": 98000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 445,
+        "min_rank": 99500,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 448,
+        "min_rank": 98800,
+        "subject": "理科"
+      }
+    ],
+    "13328": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 445,
+        "min_rank": 100500,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 440,
+        "min_rank": 102000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 443,
+        "min_rank": 101300,
+        "subject": "理科"
+      }
+    ],
+    "13329": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 447,
+        "min_rank": 99500,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 442,
+        "min_rank": 101000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 445,
+        "min_rank": 100300,
+        "subject": "理科"
+      }
+    ],
+    "11557": [
+      {
+        "year": 2024,
+        "batch": "专科",
+        "min_score": 405,
+        "min_rank": 142000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "专科",
+        "min_score": 398,
+        "min_rank": 144000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "专科",
+        "min_score": 400,
+        "min_rank": 143000,
+        "subject": "理科"
+      }
+    ],
+    "12357": [
+      {
+        "year": 2024,
+        "batch": "专科",
+        "min_score": 395,
+        "min_rank": 146000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "专科",
+        "min_score": 388,
+        "min_rank": 148000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "专科",
+        "min_score": 390,
+        "min_rank": 147000,
+        "subject": "理科"
+      }
+    ],
+    "12349": [
+      {
+        "year": 2024,
+        "batch": "专科",
+        "min_score": 370,
+        "min_rank": 157000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "专科",
+        "min_score": 365,
+        "min_rank": 159000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "专科",
+        "min_score": 368,
+        "min_rank": 158000,
+        "subject": "理科"
+      }
+    ],
+    "13757": [
+      {
+        "year": 2024,
+        "batch": "专科",
+        "min_score": 380,
+        "min_rank": 152000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "专科",
+        "min_score": 375,
+        "min_rank": 154000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "专科",
+        "min_score": 378,
+        "min_rank": 153000,
+        "subject": "理科"
+      }
+    ],
+    "13758": [
+      {
+        "year": 2024,
+        "batch": "专科",
+        "min_score": 365,
+        "min_rank": 159000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "专科",
+        "min_score": 360,
+        "min_rank": 161000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "专科",
+        "min_score": 363,
+        "min_rank": 160000,
+        "subject": "理科"
+      }
+    ],
+    "14013": [
+      {
+        "year": 2024,
+        "batch": "专科",
+        "min_score": 400,
+        "min_rank": 144000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "专科",
+        "min_score": 395,
+        "min_rank": 146000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "专科",
+        "min_score": 398,
+        "min_rank": 145000,
+        "subject": "理科"
+      }
+    ],
+    "14014": [
+      {
+        "year": 2024,
+        "batch": "专科",
+        "min_score": 390,
+        "min_rank": 149000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "专科",
+        "min_score": 385,
+        "min_rank": 151000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "专科",
+        "min_score": 388,
+        "min_rank": 150000,
+        "subject": "理科"
+      }
+    ],
+    "12555": [
+      {
+        "year": 2024,
+        "batch": "专科",
+        "min_score": 375,
+        "min_rank": 155000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "专科",
+        "min_score": 370,
+        "min_rank": 157000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "专科",
+        "min_score": 373,
+        "min_rank": 156000,
+        "subject": "理科"
+      }
+    ],
+    "12556": [
+      {
+        "year": 2024,
+        "batch": "专科",
+        "min_score": 385,
+        "min_rank": 150000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "专科",
+        "min_score": 380,
+        "min_rank": 152000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "专科",
+        "min_score": 383,
+        "min_rank": 151000,
+        "subject": "理科"
+      }
+    ],
+    "14581": [
+      {
+        "year": 2024,
+        "batch": "专科",
+        "min_score": 395,
+        "min_rank": 146000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "专科",
+        "min_score": 390,
+        "min_rank": 148000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "专科",
+        "min_score": 393,
+        "min_rank": 147000,
+        "subject": "理科"
+      }
+    ],
+    "14381": [
+      {
+        "year": 2024,
+        "batch": "专科",
+        "min_score": 385,
+        "min_rank": 150000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "专科",
+        "min_score": 380,
+        "min_rank": 152000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "专科",
+        "min_score": 383,
+        "min_rank": 151000,
+        "subject": "理科"
+      }
+    ],
+    "13136": [
+      {
+        "year": 2024,
+        "batch": "专科",
+        "min_score": 360,
+        "min_rank": 161000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "专科",
+        "min_score": 355,
+        "min_rank": 163000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "专科",
+        "min_score": 358,
+        "min_rank": 162000,
+        "subject": "理科"
+      }
+    ],
+    "13756": [
+      {
+        "year": 2024,
+        "batch": "专科",
+        "min_score": 350,
+        "min_rank": 165000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "专科",
+        "min_score": 345,
+        "min_rank": 167000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "专科",
+        "min_score": 348,
+        "min_rank": 166000,
+        "subject": "理科"
+      }
+    ],
+    "13330": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 443,
+        "min_rank": 102500,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 438,
+        "min_rank": 104000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 441,
+        "min_rank": 103300,
+        "subject": "理科"
+      }
+    ],
+    "13331": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 435,
+        "min_rank": 109000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 431,
+        "min_rank": 110500,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 433,
+        "min_rank": 109800,
+        "subject": "理科"
+      }
+    ],
+    "13332": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 450,
+        "min_rank": 98000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 445,
+        "min_rank": 99500,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 448,
+        "min_rank": 98800,
+        "subject": "理科"
+      }
+    ],
+    "13333": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 432,
+        "min_rank": 111000,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 428,
+        "min_rank": 112500,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 430,
+        "min_rank": 111800,
+        "subject": "理科"
+      }
+    ],
+    "12560": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 440,
+        "min_rank": 104500,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 436,
+        "min_rank": 106000,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 438,
+        "min_rank": 105300,
+        "subject": "理科"
+      }
+    ],
+    "13909": [
+      {
+        "year": 2024,
+        "batch": "二本",
+        "min_score": 442,
+        "min_rank": 103800,
+        "subject": "理科"
+      },
+      {
+        "year": 2023,
+        "batch": "二本",
+        "min_score": 437,
+        "min_rank": 105200,
+        "subject": "理科"
+      },
+      {
+        "year": 2022,
+        "batch": "二本",
+        "min_score": 440,
+        "min_rank": 104500,
+        "subject": "理科"
+      }
+    ]
+  }
+}

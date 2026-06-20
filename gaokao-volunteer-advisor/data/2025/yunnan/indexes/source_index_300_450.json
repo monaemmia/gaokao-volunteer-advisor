@@ -1,0 +1,78 @@
+{
+  "package_id": "pkg_yunnan_2025_physics_300_450",
+  "year": 2025,
+  "province": "yunnan",
+  "subject_category": "physics",
+  "index_updated": "2025-06-18",
+  "total_sources": 4,
+  "sources": [
+    {
+      "source_id": "src_batch_lines_yunnan_2025_physics",
+      "source_type": "filing_line",
+      "source_title": "云南省2025年高考各批次录取控制分数线（物理类）",
+      "authority_level": "A1",
+      "source_status": "current",
+      "confidence_level": "high",
+      "allowed_uses": [
+        "hard_constraints",
+        "final_plan"
+      ],
+      "file": "sources/src_batch_lines_yunnan_2025_physics.json"
+    },
+    {
+      "source_id": "src_score_dist_yunnan_2025_physics_300_450",
+      "source_type": "score_distribution",
+      "source_title": "云南省2025年高考物理类一分一段表（300-450分段）",
+      "authority_level": "B1",
+      "source_status": "current",
+      "confidence_level": "medium",
+      "allowed_uses": [
+        "low_risk",
+        "final_plan"
+      ],
+      "file": "sources/src_score_dist_yunnan_2025_physics_300_450.json"
+    },
+    {
+      "source_id": "src_admission_plan_yunnan_2025_undergrad_lower",
+      "source_type": "admission_plan",
+      "source_title": "云南省2025年普通高校招生计划（本科批430-450分段物理类）",
+      "authority_level": "A1",
+      "source_status": "current",
+      "confidence_level": "medium",
+      "allowed_uses": [
+        "hard_constraints",
+        "final_plan"
+      ],
+      "file": "sources/src_admission_plan_yunnan_2025_undergrad_lower.json"
+    },
+    {
+      "source_id": "src_admission_plan_yunnan_2025_vocational",
+      "source_type": "admission_plan",
+      "source_title": "云南省2025年普通高校招生计划（专科批300-430分段物理类）",
+      "authority_level": "A1",
+      "source_status": "current",
+      "confidence_level": "medium",
+      "allowed_uses": [
+        "hard_constraints",
+        "final_plan"
+      ],
+      "file": "sources/src_admission_plan_yunnan_2025_vocational.json"
+    }
+  ],
+  "coverage_by_use": {
+    "hard_constraints": [
+      "src_batch_lines_yunnan_2025_physics",
+      "src_admission_plan_yunnan_2025_undergrad_lower",
+      "src_admission_plan_yunnan_2025_vocational"
+    ],
+    "low_risk": [
+      "src_score_dist_yunnan_2025_physics_300_450"
+    ],
+    "final_plan": [
+      "src_batch_lines_yunnan_2025_physics",
+      "src_score_dist_yunnan_2025_physics_300_450",
+      "src_admission_plan_yunnan_2025_undergrad_lower",
+      "src_admission_plan_yunnan_2025_vocational"
+    ]
+  }
+}

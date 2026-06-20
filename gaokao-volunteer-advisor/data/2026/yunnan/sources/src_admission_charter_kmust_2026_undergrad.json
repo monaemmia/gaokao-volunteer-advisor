@@ -1,0 +1,33 @@
+{
+  "source_id": "src_admission_charter_kmust_2026_undergrad",
+  "source_type": "admission_charter",
+  "source_title": "昆明理工大学2026年本科招生章程",
+  "source_url": "https://www.kmust.edu.cn/info/1165/56972.htm",
+  "publisher": "昆明理工大学",
+  "publisher_level": "university",
+  "publish_date": "2026-06-08",
+  "crawl_date": "2026-06-19",
+  "year": 2026,
+  "valid_years": [2026],
+  "province": "yunnan",
+  "university_name": "昆明理工大学",
+  "authority_level": "A1",
+  "allowed_uses": ["hard_constraints", "final_plan"],
+  "forbidden_uses": [],
+  "source_status": "current",
+  "checksum": "sha256:6174f911a22b34a5bf146802f8c8991e985cdd48c129c0eb953e6c7cbdef9438",
+  "raw_file_path": "data/2026/yunnan/raw/kmust_undergrad_charter_2026.html",
+  "parsed_text_path": "data/2026/yunnan/parsed/kmust_undergrad_charter_2026.txt",
+  "confidence_level": "high",
+  "verification_notes": [
+    "学校官方页面标题与发布日期均已命中。",
+    "页面同时提供附件下载入口，但本轮先保留官方页面原文作为 raw。",
+    "后续需要结合分省分专业计划表完成云南范围内的招生单元映射。"
+  ],
+  "citation_text": "昆明理工大学官网《昆明理工大学2026年本科招生章程》，页面发布日期为 2026-06-08。",
+  "related_source_ids": [
+    "src_admission_plan_kmust_2026_undergrad_origin",
+    "src_province_policy_yunnan_2026_registration_rule",
+    "src_major_catalog_moe_2026_undergrad"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "source_id": "src_batch_lines_yunnan_2025_physics",
+  "source_type": "filing_line",
+  "source_title": "云南省2025年高考各批次录取控制分数线（物理类）",
+  "publisher": "云南省招生考试院",
+  "publisher_level": "provincial",
+  "publish_date": "2025-06-25",
+  "crawl_date": "2025-06-25",
+  "year": 2025,
+  "province": "yunnan",
+  "subject_category": "physics",
+  "authority_level": "A1",
+  "source_status": "current",
+  "allowed_uses": [
+    "hard_constraints",
+    "final_plan"
+  ],
+  "forbidden_uses": [],
+  "raw_file_path": "data/2025/yunnan/raw/yunnan_batch_lines_2025_physics.pdf",
+  "parsed_text_path": "data/2025/yunnan/parsed/yunnan_batch_lines_2025_physics.json",
+  "checksum": "sha256:placeholder_batch_lines_2025_physics",
+  "confidence_level": "high",
+  "verification_notes": [
+    "官方公布批次线，数据可靠",
+    "2025年云南新高考合并本科批次，取消一本/二本划分",
+    "特殊类型招生录取资格线（495分）替代原一本线参考功能"
+  ],
+  "filing_lines": {
+    "year": 2025,
+    "province": "yunnan",
+    "subject_category": "physics",
+    "lines": [
+      {
+        "batch": "special_type",
+        "batch_name": "特殊类型招生录取资格线",
+        "score": 495,
+        "rank": 66730,
+        "note": "用于强基计划、高校专项、军队院校等"
+      },
+      {
+        "batch": "undergraduate",
+        "batch_name": "本科批录取最低控制线",
+        "score": 430,
+        "rank": 115133,
+        "note": "2025年起合并原一本/二本批次"
+      },
+      {
+        "batch": "art_undergraduate",
+        "batch_name": "艺术类本科",
+        "score": 320,
+        "rank": null,
+        "note": "艺术类文化课最低控制线"
+      },
+      {
+        "batch": "sports_undergraduate",
+        "batch_name": "体育类本科",
+        "score": 370,
+        "rank": null,
+        "note": "体育类文化课最低控制线"
+      },
+      {
+        "batch": "vocational",
+        "batch_name": "专科批录取最低控制线",
+        "score": 180,
+        "rank": null,
+        "note": "高职专科批次"
+      }
+    ],
+    "citation": "云南省招生考试院《2025年云南省高考录取分数线》，2025年6月25日",
+    "source_url": "https://www.ynzs.cn/"
+  },
+  "citation_text": "云南省招生考试院《2025年云南省高考录取分数线公告》，2025年6月25日",
+  "related_source_ids": [
+    "src_score_dist_yunnan_2025_physics_300_450"
+  ]
+}

@@ -114,6 +114,18 @@ def median_int(values: list[int]) -> int | None:
     return int(statistics.median(values))
 
 
+def rank_volatility(ranks: list[int]) -> float | None:
+    """Coefficient of variation (stdev/mean) for historical ranks.
+
+    A value > 0.15 suggests significant year-to-year volatility (大小年).
+    Returns None when fewer than 2 data points.
+    """
+    if len(ranks) < 2:
+        return None
+    mean = statistics.mean(ranks)
+    return statistics.stdev(ranks) / mean if mean else None
+
+
 @dataclass
 class CliResult:
     valid: bool

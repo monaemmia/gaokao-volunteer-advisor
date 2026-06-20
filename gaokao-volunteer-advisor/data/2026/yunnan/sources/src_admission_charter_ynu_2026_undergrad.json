@@ -1,0 +1,32 @@
+{
+  "source_id": "src_admission_charter_ynu_2026_undergrad",
+  "source_type": "admission_charter",
+  "source_title": "云南大学2026年本科招生章程",
+  "source_url": "https://zsb.ynu.edu.cn/info/1049/3400.htm",
+  "publisher": "云南大学本科招生网",
+  "publisher_level": "university",
+  "publish_date": "2026-05-22",
+  "crawl_date": "2026-06-19",
+  "year": 2026,
+  "valid_years": [2026],
+  "province": "yunnan",
+  "university_name": "云南大学",
+  "authority_level": "A1",
+  "allowed_uses": ["hard_constraints", "final_plan"],
+  "forbidden_uses": [],
+  "source_status": "current",
+  "checksum": "sha256:5a5371cb7a1d823e6a7cd2ce6e62e99d1f732cb2bb9e6c5793bfcbd8118fac3f",
+  "raw_file_path": "data/2026/yunnan/raw/ynu_undergrad_charter_2026.html",
+  "parsed_text_path": "data/2026/yunnan/parsed/ynu_undergrad_charter_2026.txt",
+  "confidence_level": "high",
+  "verification_notes": [
+    "官方招生网站页面标题与发布日期均已命中。",
+    "该来源可用于学校层面的招生章程核验。",
+    "后续仍需按目标专业组补充学校分省计划和实际专业要求。"
+  ],
+  "citation_text": "云南大学本科招生网《云南大学2026年本科招生章程》，页面发布日期为 2026-05-22。",
+  "related_source_ids": [
+    "src_province_policy_yunnan_2026_registration_rule",
+    "src_major_catalog_moe_2026_undergrad"
+  ]
+}

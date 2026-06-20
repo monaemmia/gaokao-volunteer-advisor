@@ -1,0 +1,89 @@
+{
+  "package_id": "pkg_yunnan_2026_all_all_batches",
+  "year": 2026,
+  "province": "云南省",
+  "province_code": "yunnan",
+  "subject_category": "all",
+  "batch": "all_batches",
+  "status": "partial",
+  "created_date": "2026-06-19",
+  "updated_date": "2026-06-19",
+  "builder": "Codex annual-data-builder session 2026-06-19",
+  "source_ids": [
+    "src_province_policy_yunnan_2026_registration_rule",
+    "src_admission_charter_ynu_2026_undergrad",
+    "src_admission_charter_kmust_2026_undergrad",
+    "src_admission_charter_ynnu_2026_undergrad",
+    "src_admission_charter_ynufe_2026_undergrad",
+    "src_admission_charter_ynucm_2026_undergrad",
+    "src_admission_plan_kmust_2026_undergrad_origin",
+    "src_major_catalog_moe_2026_undergrad",
+    "src_province_policy_yunnan_2026_online_registration_notice",
+    "src_other_yunnan_2026_ptgk_listing_snapshot_2026_06_19"
+  ],
+  "source_index_path": "indexes/source_index.json",
+  "admission_units_index_path": "indexes/admission_units_index.json",
+  "completeness": {
+    "province_policy": "partial",
+    "admission_plan": "partial",
+    "admission_charter": "partial",
+    "score_distribution": "missing",
+    "filing_line": "missing",
+    "major_admission_line": "missing",
+    "university_profile": "missing",
+    "employment_report": "missing",
+    "major_catalog": "complete",
+    "training_plan": "missing"
+  },
+  "manual_review_required": [
+    "missing_admission_plan",
+    "missing_filing_line",
+    "missing_major_line",
+    "incomplete_charter",
+    "score_distribution_gap"
+  ],
+  "conflict_summaries": [],
+  "gaps": [
+    {
+      "gap_type": "province_policy_detail_pending",
+      "description": "当前已采集 2026 报名工作规定与 2026 网上报名考生须知，但截至 2026-06-19 仍未入包 2026 志愿填报办法或普通高校招生工作规定，不能据此确认志愿数量、投档规则和征集志愿机制。",
+      "impact": "blocks_hard_filter"
+    },
+    {
+      "gap_type": "partial_admission_plan",
+      "description": "当前仅采集到昆明理工大学学校侧分省分专业计划来源表，尚未采集云南省 2026 省级招生计划书或完成结构化抽取。",
+      "impact": "blocks_hard_filter"
+    },
+    {
+      "gap_type": "incomplete_charter",
+      "description": "??????????????????????????????????????????????? 2026 ???????????????????????",
+      "impact": "blocks_final_plan"
+    },
+    {
+      "gap_type": "score_distribution_unreleased",
+      "description": "截至 2026-06-19，包内尚未纳入云南省 2026 一分一段表；同日保存的普通高考栏目快照未提供该数据的入包依据。",
+      "impact": "blocks_final_plan"
+    },
+    {
+      "gap_type": "missing_filing_line",
+      "description": "当前包内尚未纳入 2026 云南批次控制线或可用于本轮的历史投档线数据。",
+      "impact": "blocks_risk_ranking"
+    },
+    {
+      "gap_type": "missing_major_line",
+      "description": "当前包内尚未纳入目标学校近 3 年云南专业录取线。",
+      "impact": "blocks_risk_ranking"
+    },
+    {
+      "gap_type": "employment_report_missing",
+      "description": "尚未采集目标学校就业质量年度报告。",
+      "impact": "advisory_only"
+    },
+    {
+      "gap_type": "training_plan_missing",
+      "description": "尚未采集目标学校本科培养方案。",
+      "impact": "advisory_only"
+    }
+  ],
+  "notes": "??? 2026-06-19 ?????????????????????????????????????????????????????/??????/??????/??????/??????????? 2026 ????????????????????????????????????????????????????????????????????"
+}

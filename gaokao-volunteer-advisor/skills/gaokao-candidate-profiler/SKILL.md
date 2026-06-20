@@ -1,37 +1,119 @@
 ---
 name: gaokao-candidate-profiler
-description: "Candidate profile and strategy profile builder for Gaokao planning. Use when Codex needs to collect or structure candidate province, score, rank, subjects, budget, adjustment preference, physical limits, major preferences, career goals, family constraints, ability profile, and risk style before recommendations."
+description: "Candidate profile and strategy profile builder for Gaokao planning. Use when Codex needs to collect or structure candidate province, score, rank, subjects, budget, adjustment preference, physical limits, major preferences, career goals, family constraints, and risk style. This is always the first step — do not start data collection or decision-making without a complete A-layer profile."
 ---
 
 # Gaokao Candidate Profiler
 
 ## Role
 
-Convert user-provided candidate information into `candidate_profile` and `strategy_profile`.
+Convert user-provided information into a structured `candidate_profile`. This is the entry point for all planning workflows. The profile drives every subsequent data collection and decision step — unclear or missing A-layer fields will cause all downstream steps to fail or produce unreliable results.
+
+---
 
 ## Workflow
 
-1. Extract A-layer required information first.
-2. Ask only for missing required fields that block formal planning.
-3. Capture B-layer strategy information and C-layer refinement details when available.
-4. Classify candidate type and strategy priorities.
-5. Validate `candidate_profile` with the deterministic script when a structured profile exists.
-6. Emit hard exclusions and downstream risk-control notes.
+1. **先解析后补问**：无论用户提供多少信息，先提取所有可解析的字段，然后只追问 A 层中仍然缺失的字段。不要询问用户已经说过的内容。
+2. Once A-layer is complete, collect B-layer strategy fields.
+3. Capture C-layer refinements when offered — do not ask for them all at once.
+4. Before asking about `absolutely_rejected_majors` vs `rejected_majors`, explain the difference: 绝对排斥 = 即使被调剂也会退档；排斥 = 不希望但可接受。分类错误会导致 not_as_safety 或 exclude 误判。
+5. Classify candidate type and strategy priorities based on collected data.
+6. Validate profile with the deterministic script when structured data is available.
+7. Emit explicit stop conditions and downstream risk notes for any missing fields.
 
-## Script Entry
+---
 
-From the plugin root, validate the candidate profile with:
+## Field Priority Tiers
 
-```powershell
-python -m decision_engine.validate_candidate --input <case-or-candidate-json> --output <validation-json>
-```
+### A-Layer — Hard Stop (required before any data collection)
 
-If validation returns errors, stop formal planning and ask only for fields needed to clear the blocking errors. Warnings may proceed only when they are explicitly carried into downstream risk-control notes.
+| Field | Why it blocks everything | How to collect |
+|-------|-------------------------|---------------|
+| `province` | All data searches are province-specific | "你在哪个省参加高考？" |
+| `year` | Determines which year's data to search | "你参加的是哪一年的高考？" |
+| `subject_category` | All major-group filtering depends on this | "你选的是物理类还是历史类？（或理工/文史）" |
+| `score` | Reference point for rank estimation | "你的高考成绩是多少分？" |
+| `rank` | Primary input for S-level calculation | "你在全省的位次排名是多少？" |
+| `policy_bonus_points` | Bonus points shift effective rank significantly | "你有高考加分政策吗？有的话是多少分？没有填0。" |
+| `effective_rank` | Actual rank used for admissions (post-bonus) | 若 policy_bonus_points > 0："加分后，你的实际投档位次是多少？"（可从省招考院官网查询） |
+| `target_batch` | Scopes the admission unit search | "你想报本科批/一本批还是其他批次？" |
+| `foreign_language_type` | Triggers hard exclusion for some units | "你高考外语考的是英语还是其他语种？" |
+
+> **S 级计算优先使用 `effective_rank`**（加分后实际位次）；`policy_bonus_points = 0` 时 `effective_rank = rank`。
+
+### B-Layer — Strategy Required (collect before generating plans)
+
+| Field | What it enables |
+|-------|----------------|
+| `preferred_majors` | Major-first sorting; target school list construction |
+| `absolutely_rejected_majors` | Hard-filter `not_as_safety` and adjustment scope checks |
+| `rejected_majors` | Exclusion filter and adjustment risk assessment |
+| `career_goals` | Career-path routing; employment-first strategy |
+| `can_accept_adjustment` | T-level and `candidate_refused_adjustment` hard rule |
+| `budget_per_year` + `budget_type` | Cost hard-filter thresholds |
+| `family_constraints` | Safety-first requirement, private college, postgraduate support |
+
+### C-Layer — Enrichment (collect when offered; do not demand)
+
+| Field | What it improves |
+|-------|----------------|
+| `risk_preference` | Calibrates rush/stable/safety proportions |
+| `preferred_cities` | City-industry dimension in fit scoring |
+| `physical_exam_limits` | Physical exam hard-filter rules |
+| `single_subject_scores` | Single-subject floor checks |
+| `oral_test_status` | Oral test hard-filter |
+| `selected_subjects` | Subject combination validation for 新高考 provinces |
+
+> **新高考省份特殊规则**：若考生所在省实行 3+1+2 或 3+3 科目选择模式（如广东、湖南、湖北、重庆、辽宁、河北、江苏、福建、浙江、上海等），`selected_subjects` 必须在 B 层完成收集，否则无法完成选科过滤。遇到这些省份，立即提升 `selected_subjects` 优先级并主动询问。
+
+---
+
+## Candidate Type Classification
+
+Based on collected B-layer data, classify:
+
+| Type | Key signals | Default strategy |
+|------|------------|-----------------|
+| 就业优先型 | `must_undergraduate_employment`, career goals include 国企/电网/公务员 | `employment_first` |
+| 升学规划型 | `can_support_postgraduate`, career goals include 科研/研究生 | `school_platform` |
+| 专业明确型 | Strong `preferred_majors`, high personal preference weight | `major_first` |
+| 城市导向型 | `preferred_cities` specified, near-home constraint | `city_first` |
+| 保守稳健型 | `risk_preference` = 保守, `family_constraints.can_accept_private_college = false` | `safety_first` |
+
+---
+
+## Downstream Risk Notes
+
+Emit these when relevant:
+
+- If `absolutely_rejected_majors` is populated → remind user to check adjustment scope of any school group they consider
+- If `can_accept_adjustment = false` → all units with adjustment require `not_as_safety` flag
+- If `can_support_postgraduate = false` AND target majors have high postgraduate dependency → flag career path mismatch
+- If `budget_type = hard` → any unit over budget is an automatic exclude
+
+---
 
 ## Required Stop Conditions
 
-No province, subject category, score, rank, or target batch means no formal volunteer plan. Missing rank is a hard stop for formal planning.
+| Missing field | Effect |
+|---------------|--------|
+| Province | Cannot search any data — hard stop |
+| Rank | Cannot compute S-level — hard stop for formal plan |
+| Subject category | Cannot filter admission units — hard stop |
+| Target batch | Cannot scope data search — hard stop |
+
+---
+
+## Script Entry (Optional)
+
+```powershell
+python -m decision_engine.validate_candidate --input <case.json> --output <validation.json>
+```
 
 ## Shared Resources
 
-Read `../../shared/schemas/candidate_profile.schema.json`, `../../shared/schemas/strategy_profile.schema.json`, `../../shared/references/candidate_questionnaire.md`, `../../shared/config/tag_dictionary.yaml`, and `../../shared/references/decision_engine_usage.md`.
+| File | Purpose |
+|------|---------|
+| `../../shared/schemas/candidate_profile.schema.json` | Profile schema |
+| `../../shared/references/candidate_questionnaire.md` | Question guide and field mapping |
+| `../../shared/config/tag_dictionary.yaml` | Tag definitions |

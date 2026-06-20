@@ -1,39 +1,103 @@
 ---
 name: gaokao-report-writer
-description: "Report writer for Gaokao volunteer planning outputs. Use after final review passes or when Codex needs to format a consultant internal report, family-readable report, volunteer table, excluded-unit table, risk summary, or final manual review checklist from approved structured planning data."
+description: "Report writer for Gaokao volunteer planning outputs. Use after final review passes to format results into consultant-facing or family-facing Markdown reports. Includes data source citations, confidence levels, fallback guidance, and the 7-item review checklist. Never generates a final report before final reviewer approves."
 ---
 
 # Gaokao Report Writer
 
 ## Role
 
-Format approved structured planning results into readable reports and tables.
+Format approved planning results into readable reports. Every report must include: data source citations for key claims, confidence level disclosures for low-certainty judgments, withdrawal guidance, and review checklist status. Never generate a final report if `final_review.passed = false`.
+
+---
 
 ## Workflow
 
-1. Confirm final review status from `final_review_result` when available.
-2. Select consultant internal report or family-readable report.
-3. Populate candidate summary, province rules, strategy, major directions, city scope, school pool, exclusions, risk bands, plans, risk warnings, and review checklist.
-4. Render a Markdown report with the deterministic report writer when a reviewed `volunteer_plan` JSON is available.
-5. Preserve source limitations and manual review warnings.
-6. Avoid promise language.
+1. Confirm `final_review.passed = true`. If false — stop; output the blocking issues instead.
+2. Select report type: consultant internal report or family-readable report.
+3. Populate all sections from structured inputs (plan, explanation, risk, fit, review).
+4. Include data source references for key facts (province rules, historical rank data).
+5. Include confidence disclosures for any low-confidence conclusions.
+6. Include `fallback_guidance` (征集志愿) section.
+7. Include `final_review_checklist` status (pass/fail per item).
+8. Verify: no promise language in generated text.
 
-## Script Entry
+---
 
-From the plugin root, run:
+## Report Sections
 
-```powershell
-python -m decision_engine.report_writer --plan <volunteer-plan-json> --output <report-md>
+| Section | Contents | Required |
+|---------|---------|---------|
+| 考生概况 | Province, score, rank, subject category, batch | Yes |
+| 策略说明 | Detected strategy type and rationale | Yes |
+| 志愿方案表 | All strategies; unit list with 冲/稳/保 labels, S/T levels | Yes |
+| 排除单元说明 | Excluded units with reason; rescuable flag | Yes |
+| 关键风险提示 | `overall_warning` from plan; data gap warnings | Yes |
+| 专业出口参考 | Key major exit profiles for units in plan | When available |
+| 征集志愿指引 | `fallback_guidance` block | Yes |
+| 数据来源与置信度 | Per-unit data quality summary; source citations | Yes |
+| 审核清单 | 7-item checklist with pass/fail status | Yes |
+
+---
+
+## Data Source Citation Format
+
+For each key fact in the report, cite the source:
+
+```
+历史录取位次数据：[学校名称] [专业组]
+  来源：[学校官网历年录取 / 省招考院官网]
+  覆盖年份：[2023, 2024, 2025]
+  数据层级：[专业组最低位次 / 校线]
+  置信度：[高/中/低]
 ```
 
-The script formats decisions only. Do not use it to bypass final review or to alter categories, risk levels, exclusions, or warnings.
+---
 
-After report rendering, run `decision_engine.final_reviewer` with the report path before treating the report as final.
+## Confidence Disclosure Format
+
+When a conclusion is based on limited data:
+
+```
+⚠️ 低置信度提示：
+[学校名称] [专业组] 的录取风险估算仅基于 [X] 年历史数据，
+参考意义有限。建议在官方数据公布后重新核对。
+```
+
+---
+
+## Forbidden Language Patterns
+
+Do not write:
+- "确保录取" / "保证录取" / "稳上" (unless S5 with high confidence, and even then only "概率较高")
+- "一定能录取"
+- "录取没有问题"
+- Any text implying the advisor guarantees an outcome
+
+Always use:
+- "录取概率较高（S5）"
+- "基于历史位次，录取可能性较大，但无法保证"
+- "需结合当年招生情况最终确认"
+
+---
+
+## Script Entry (Optional)
+
+```powershell
+python -m decision_engine.report_writer --plan <volunteer-plan.json> --output <report.md>
+```
 
 ## Shared Resources
 
-Read `../../shared/report_templates/consultant_report.md`, `../../shared/report_templates/family_readable_report.md`, `../../shared/report_templates/volunteer_table.md`, `../../shared/report_templates/excluded_units_table.md`, `../../shared/report_templates/risk_summary.md`, `../../shared/report_templates/review_checklist.md`, `../../shared/references/safety_rules.md`, and `../../shared/references/decision_engine_usage.md`.
+| File | Purpose |
+|------|---------|
+| `../../shared/report_templates/consultant_report.md` | Consultant template |
+| `../../shared/report_templates/family_readable_report.md` | Family template |
+| `../../shared/references/safety_rules.md` | Forbidden language patterns |
 
 ## Boundaries
 
-Do not change decisions, delete risk warnings, or weaken final-review findings.
+- Do not generate a final report without `final_review.passed = true`.
+- Do not omit data source citations or confidence disclosures.
+- Do not remove or weaken any risk warnings from the plan output.
+- Do not omit `fallback_guidance` from the report.

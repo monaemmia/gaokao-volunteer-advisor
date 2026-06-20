@@ -109,6 +109,44 @@ Examples:
 - `stale` or `unverified` sources must not support `final_plan`.
 - Do not mark a package as final-plan ready while any target-school charter is missing.
 
+## Output Example
+
+```json
+{
+  "manifest": {
+    "package_id": "yn_2025_li_bk",
+    "province": "云南",
+    "year": 2025,
+    "subject_category": "物理类",
+    "batch": "本科批",
+    "status": "complete",
+    "completeness": {
+      "province_policy": "complete",
+      "admission_plan": "complete",
+      "admission_charter": "partial",
+      "score_distribution": "complete",
+      "filing_line": "complete",
+      "major_admission_line": "partial"
+    },
+    "gaps": [
+      {
+        "data_type": "admission_charter",
+        "scope": "部分省外高校章程未收录",
+        "severity": "blocks_safety"
+      }
+    ],
+    "source_ids": [
+      "src_province_policy_yunnan_2025_gaokao",
+      "src_admission_plan_yunnan_2025_bk_li",
+      "src_score_distribution_yunnan_2025_li"
+    ],
+    "manual_review_required": [
+      "admission_charter 部分缺失，保底志愿需逐校确认章程"
+    ]
+  }
+}
+```
+
 ## Boundaries
 
 Do not generate individual volunteer plans. This skill prepares reusable annual data consumed by other skills.

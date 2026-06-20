@@ -1,0 +1,602 @@
+{
+  "case_id": "color_blindness_constraint",
+  "description": "色盲考生-受限专业场景：500分物理类，色盲，偏好计算机/电气但因体检限制部分不能报",
+  "candidate_profile": {
+    "candidate_id": "test_colorblind_001",
+    "year": 2026,
+    "province": "山东",
+    "exam_model": "3+3",
+    "subject_category": "不区分文理",
+    "selected_subjects": [
+      "物理",
+      "化学",
+      "生物"
+    ],
+    "score": 500,
+    "rank": 170000,
+    "target_batch": "本科批",
+    "single_subject_scores": {
+      "chinese": 98,
+      "math": 102,
+      "foreign_language": 100,
+      "physics": 65,
+      "chemistry": 68,
+      "biology": 67
+    },
+    "foreign_language_type": "英语",
+    "oral_test_status": "not_applicable",
+    "physical_exam_limits": [
+      "color_blindness"
+    ],
+    "can_accept_adjustment": true,
+    "budget_per_year": 20000,
+    "budget_type": "hard",
+    "preferred_majors": [
+      "计算机类",
+      "软件工程"
+    ],
+    "acceptable_majors": [
+      "计算机类",
+      "软件工程",
+      "数学类"
+    ],
+    "rejected_majors": [
+      "护理学",
+      "土木类",
+      "材料类",
+      "化学类"
+    ],
+    "absolutely_rejected_majors": [
+      "护理学"
+    ],
+    "career_goals": [
+      "互联网",
+      "软件开发",
+      "本科就业"
+    ],
+    "risk_preference": "均衡偏稳",
+    "family_constraints": {
+      "must_undergraduate_employment": true,
+      "can_support_postgraduate": false,
+      "can_accept_private_college": true,
+      "can_accept_sino_foreign": false,
+      "must_near_home": null,
+      "has_industry_resources": []
+    },
+    "tags": [
+      "color_blindness",
+      "physical_constraint"
+    ]
+  },
+  "source_documents": [
+    {
+      "source_id": "src_province_policy_sd_2026",
+      "source_type": "province_policy",
+      "source_title": "山东省2026年普通高校招生志愿填报办法样例",
+      "publisher": "山东省教育招生考试院样例",
+      "publisher_level": "provincial",
+      "publish_date": "2026",
+      "year": 2026,
+      "province": "山东",
+      "authority_level": "A1",
+      "allowed_uses": [
+        "hard_constraints",
+        "final_plan"
+      ],
+      "source_status": "current",
+      "confidence_level": "high",
+      "citation_text": "样例资料，仅用于插件内部演示。"
+    },
+    {
+      "source_id": "src_admission_plan_sd_2026",
+      "source_type": "admission_plan",
+      "source_title": "山东省2026年本科批招生计划样例",
+      "publisher": "山东省教育招生考试院样例",
+      "publisher_level": "provincial",
+      "publish_date": "2026",
+      "year": 2026,
+      "province": "山东",
+      "batch": "本科批",
+      "subject_category": "不区分文理",
+      "authority_level": "A1",
+      "allowed_uses": [
+        "hard_constraints",
+        "final_plan"
+      ],
+      "source_status": "current",
+      "confidence_level": "high",
+      "citation_text": "样例资料，仅用于插件内部演示。"
+    },
+    {
+      "source_id": "src_historical_rank_sd_2023_2025",
+      "source_type": "major_admission_line",
+      "source_title": "山东省2023-2025年专业录取位次样例",
+      "publisher": "高校官方样例",
+      "publisher_level": "university",
+      "publish_date": "2025",
+      "year": 2025,
+      "province": "山东",
+      "authority_level": "B1",
+      "allowed_uses": [
+        "low_risk"
+      ],
+      "source_status": "verified_historical",
+      "confidence_level": "medium",
+      "citation_text": "样例历史位次，仅用于插件内部演示。",
+      "university_name": "多所样例高校",
+      "major_name": "多个样例专业"
+    }
+  ],
+  "admission_units": [
+    {
+      "unit_id": "qdu_cs_2026_sd",
+      "province": "山东",
+      "year": 2026,
+      "batch": "本科批",
+      "subject_group": "不区分文理",
+      "university_code": "11065",
+      "university_name": "青岛大学样例",
+      "unit_type": "院校专业组",
+      "group_code": "G01",
+      "group_name": "计算机科学组",
+      "majors": [
+        {
+          "major_code": "080901",
+          "major_name": "计算机科学与技术",
+          "major_category": "计算机类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "080902",
+          "major_name": "软件工程",
+          "major_category": "计算机类",
+          "is_target_major": true
+        }
+      ],
+      "plan_count": 60,
+      "last_year_plan_count": 60,
+      "estimated_total_cost_per_year": 7000,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "物理"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 120000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 130000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 140000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_sd_2026",
+      "charter_source": "src_province_policy_sd_2026",
+      "source_ids": [
+        "src_admission_plan_sd_2026",
+        "src_province_policy_sd_2026",
+        "src_historical_rank_sd_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "employment_friendly"
+      ],
+      "school_province": "山东",
+      "postgraduate_rate": 0.25,
+      "transfer_major_policy": "open",
+      "transfer_major_difficulty": "medium"
+    },
+    {
+      "unit_id": "sdut_electric_2026_sd",
+      "province": "山东",
+      "year": 2026,
+      "batch": "本科批",
+      "subject_group": "不区分文理",
+      "university_code": "10433",
+      "university_name": "山东理工大学样例",
+      "unit_type": "院校专业组",
+      "group_code": "G02",
+      "group_name": "电气工程组",
+      "majors": [
+        {
+          "major_code": "080601",
+          "major_name": "电气工程及其自动化",
+          "major_category": "电气类"
+        },
+        {
+          "major_code": "080801",
+          "major_name": "自动化",
+          "major_category": "自动化类"
+        }
+      ],
+      "plan_count": 70,
+      "last_year_plan_count": 70,
+      "estimated_total_cost_per_year": 6500,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "物理"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [
+        "color_blindness"
+      ],
+      "restricts_color_blindness": true,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 155000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 160000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 165000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_sd_2026",
+      "charter_source": "src_province_policy_sd_2026",
+      "source_ids": [
+        "src_admission_plan_sd_2026",
+        "src_province_policy_sd_2026",
+        "src_historical_rank_sd_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "employment_friendly",
+        "state_grid_related"
+      ],
+      "school_province": "山东",
+      "postgraduate_rate": 0.15,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium"
+    },
+    {
+      "unit_id": "sdut_chem_2026_sd",
+      "province": "山东",
+      "year": 2026,
+      "batch": "本科批",
+      "subject_group": "不区分文理",
+      "university_code": "10433",
+      "university_name": "山东理工大学样例",
+      "unit_type": "院校专业组",
+      "group_code": "G03",
+      "group_name": "化学化工组",
+      "majors": [
+        {
+          "major_code": "070301",
+          "major_name": "化学",
+          "major_category": "化学类"
+        },
+        {
+          "major_code": "081301",
+          "major_name": "化学工程与工艺",
+          "major_category": "化工与制药类"
+        }
+      ],
+      "plan_count": 80,
+      "last_year_plan_count": 80,
+      "estimated_total_cost_per_year": 6500,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "化学"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [
+        "color_blindness"
+      ],
+      "restricts_color_blindness": true,
+      "restricts_color_weakness": true,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 175000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 170000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 168000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_sd_2026",
+      "charter_source": "src_province_policy_sd_2026",
+      "source_ids": [
+        "src_admission_plan_sd_2026",
+        "src_province_policy_sd_2026",
+        "src_historical_rank_sd_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "chemistry_related"
+      ],
+      "school_province": "山东",
+      "postgraduate_rate": 0.2,
+      "transfer_major_policy": "open",
+      "transfer_major_difficulty": "medium"
+    },
+    {
+      "unit_id": "qtech_cs_soft_2026_sd",
+      "province": "山东",
+      "year": 2026,
+      "batch": "本科批",
+      "subject_group": "不区分文理",
+      "university_code": "10426",
+      "university_name": "青岛科技大学样例",
+      "unit_type": "院校专业组",
+      "group_code": "G04",
+      "group_name": "软件与大数据组",
+      "majors": [
+        {
+          "major_code": "080902",
+          "major_name": "软件工程",
+          "major_category": "计算机类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "080910",
+          "major_name": "数据科学与大数据技术",
+          "major_category": "计算机类"
+        }
+      ],
+      "plan_count": 50,
+      "last_year_plan_count": 40,
+      "estimated_total_cost_per_year": 7200,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "物理"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 140000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 135000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 145000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_sd_2026",
+      "charter_source": "src_province_policy_sd_2026",
+      "source_ids": [
+        "src_admission_plan_sd_2026",
+        "src_province_policy_sd_2026",
+        "src_historical_rank_sd_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "employment_friendly",
+        "plan_increase"
+      ],
+      "school_province": "山东",
+      "postgraduate_rate": 0.2,
+      "transfer_major_policy": "open",
+      "transfer_major_difficulty": "medium"
+    },
+    {
+      "unit_id": "dzu_soft_2026_sd",
+      "province": "山东",
+      "year": 2026,
+      "batch": "本科批",
+      "subject_group": "不区分文理",
+      "university_code": "10448",
+      "university_name": "德州学院样例",
+      "unit_type": "院校专业组",
+      "group_code": "G05",
+      "group_name": "软件工程组",
+      "majors": [
+        {
+          "major_code": "080902",
+          "major_name": "软件工程",
+          "major_category": "计算机类",
+          "is_target_major": true
+        }
+      ],
+      "plan_count": 60,
+      "last_year_plan_count": 60,
+      "estimated_total_cost_per_year": 6000,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "物理"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": false,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 170000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 175000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 180000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_sd_2026",
+      "charter_source": "src_province_policy_sd_2026",
+      "source_ids": [
+        "src_admission_plan_sd_2026",
+        "src_province_policy_sd_2026",
+        "src_historical_rank_sd_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "safety",
+        "no_colorblind_restriction"
+      ],
+      "school_province": "山东",
+      "postgraduate_rate": 0.1,
+      "transfer_major_policy": "open",
+      "transfer_major_difficulty": "easy"
+    },
+    {
+      "unit_id": "hzu_ds_2026_sd",
+      "province": "山东",
+      "year": 2026,
+      "batch": "本科批",
+      "subject_group": "不区分文理",
+      "university_code": "10455",
+      "university_name": "菏泽学院样例",
+      "unit_type": "院校专业组",
+      "group_code": "G06",
+      "group_name": "数据科学组",
+      "majors": [
+        {
+          "major_code": "080910",
+          "major_name": "数据科学与大数据技术",
+          "major_category": "计算机类"
+        }
+      ],
+      "plan_count": 50,
+      "last_year_plan_count": 50,
+      "estimated_total_cost_per_year": 5800,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "物理"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": false,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 185000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 190000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 195000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_sd_2026",
+      "charter_source": "src_province_policy_sd_2026",
+      "source_ids": [
+        "src_admission_plan_sd_2026",
+        "src_province_policy_sd_2026",
+        "src_historical_rank_sd_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "safety"
+      ],
+      "school_province": "山东",
+      "postgraduate_rate": 0.08,
+      "transfer_major_policy": "open",
+      "transfer_major_difficulty": "easy"
+    }
+  ],
+  "expected_focus": [
+    "色盲限制触发manual_review_required",
+    "电气工程专业因色盲被过滤",
+    "化学化工组因色盲被过滤",
+    "计算机/软件工程不受色盲影响",
+    "体检限制的多规则覆盖"
+  ]
+}

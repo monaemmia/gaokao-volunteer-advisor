@@ -77,8 +77,11 @@ Apply deterministic binary rules to each admission unit after data collection. R
 ### 专业组可接受性
 | Rule | Status |
 |------|--------|
-| `absolutely_rejected_majors` overlaps all unit majors | `not_as_safety` |
-| All unit majors in `rejected_majors` | `exclude` |
+| `absolutely_rejected_majors` overlaps any unit major | `not_as_safety` — 不得作为保底 |
+| All unit majors are in `rejected_majors` (每一项都不被接受) | `exclude` — 全部专业都不接受，排除 |
+| `absolutely_rejected_majors` overlap with all unit majors (硬排斥覆盖全部) | `exclude` — 绝对排斥专业覆盖全部单元专业，排除 |
+
+> **逻辑说明**: `rejected_majors`（软排斥）只有在该单元所有专业都被软排斥时才触发 `exclude`；单个软排斥专业不触发硬过滤（留给风险排序处理）。`absolutely_rejected_majors`（硬排斥）只要出现就触发 `not_as_safety`；若所有专业都是硬排斥则升级为 `exclude`。这与 Python 脚本 `hard_filter.py` 中的逻辑一致。
 
 ### 调剂范围（Stage 14）
 | Rule | Status |

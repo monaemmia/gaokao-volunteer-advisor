@@ -48,5 +48,7 @@
     "target_cities": ["昆明", "大理", "保山", "楚雄", "曲靖"],
     "city_flexibility": "省内优先",
     "school_platform_preference": "公办"
-  }
+  },
+  "admission_units": [],
+  "source_documents": []
 }

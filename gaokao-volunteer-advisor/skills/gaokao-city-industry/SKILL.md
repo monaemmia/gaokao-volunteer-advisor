@@ -108,6 +108,13 @@ city_industry_fit 维度输入：
 
 See `../../shared/references/data_sources.md` — section 7 (城市产业与就业环境).
 
+## Shared Resources
+
+| File | Purpose |
+|------|---------|
+| `../../shared/schemas/city_profile.schema.json` | City industry profile output schema |
+| `../../shared/references/city_industry_methodology.md` | City-industry methodology |
+
 ## Boundaries
 
 - Do not generate final volunteer order or admission risk.

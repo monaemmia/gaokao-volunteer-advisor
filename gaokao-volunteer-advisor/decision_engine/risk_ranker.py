@@ -7,6 +7,10 @@ import json
 from typing import Any
 
 from .common import (
+    ADJUSTMENT_LABELS,
+    ADMISSION_LABELS,
+    RISK_ORDER,
+    VOLATILITY_THRESHOLD,
     all_overlap,
     has_overlap,
     historical_ranks,
@@ -22,29 +26,11 @@ from .common import (
 from .hard_filter import evaluate_units
 
 
-ADMISSION_LABELS = {
-    "S0": "禁止填报",
-    "S1": "极高风险",
-    "S2": "冲刺",
-    "S3": "偏冲",
-    "S4": "稳妥",
-    "S5": "保底",
-    "S6": "过度保守",
-}
-
-ADJUSTMENT_LABELS = {
-    "T0": "无调剂风险",
-    "T1": "低调剂风险",
-    "T2": "中调剂风险",
-    "T3": "高调剂风险",
-    "T4": "不可接受",
-}
-
-RISK_ORDER = ["S0", "S1", "S2", "S3", "S4", "S5", "S6"]
-
-
 def _shift(level: str, delta: int) -> str:
-    index = RISK_ORDER.index(level)
+    try:
+        index = RISK_ORDER.index(level)
+    except ValueError:
+        return level
     next_index = max(0, min(len(RISK_ORDER) - 1, index + delta))
     return RISK_ORDER[next_index]
 
@@ -90,21 +76,36 @@ def _base_admission_risk(candidate_rank: int | None, ranks: list[int]) -> tuple[
         level = "S1"
         reasons.append("考生位次弱于近年最宽松录取位次，录取风险较高。")
 
-    # 大小年波动检测
+    # 大小年波动检测 — 区分"单调趋势"与"随机波动"
+    # 单调趋势（逐年稳定收紧或稳定放宽）不属于大小年，不触发降级。
+    is_monotonic_trend = len(ranks) >= 2 and (
+        all(ranks[i] <= ranks[i + 1] for i in range(len(ranks) - 1))
+        or all(ranks[i] >= ranks[i + 1] for i in range(len(ranks) - 1))
+    )
     vol_pct = rank_volatility(ranks)
     rank_range = loosest - strictest
-    is_volatile = (vol_pct is not None and vol_pct > 0.15) or (
-        strictest > 0 and rank_range > strictest * 0.20
+    is_volatile = not is_monotonic_trend and (
+        (vol_pct is not None and vol_pct > VOLATILITY_THRESHOLD)
+        or (strictest > 0 and rank_range > strictest * 0.20)
     )
     volatile_warning: str | None = None
     if is_volatile:
+        vol_pct_str = f"{vol_pct:.2f}" if vol_pct is not None else "N/A"
         volatile_warning = (
-            f"历史录取位次波动较大（波动系数{vol_pct:.2f}，"
+            f"历史录取位次波动较大（波动系数{vol_pct_str}，"
             f"最宽松与最严差值{rank_range}），存在大小年风险，当年预测参考价值有限。"
         )
         reasons.append(volatile_warning)
         if level not in ("S0", "S1"):
             level = _shift(level, -1)
+    elif is_monotonic_trend and strictest > 0 and rank_range > strictest * 0.20:
+        # 单调趋势但幅度较大，提示趋势方向供参考
+        direction = "逐年放宽" if ranks[-1] > ranks[0] else "逐年收紧"
+        trend_note = (
+            f"历史录取位次呈{direction}趋势（差值{rank_range}），"
+            f"建议参考趋势而非历史均值预测录取风险。"
+        )
+        reasons.append(trend_note)
 
     return (
         level,

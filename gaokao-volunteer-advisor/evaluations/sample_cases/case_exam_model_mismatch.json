@@ -1,0 +1,437 @@
+{
+  "case_id": "exam_model_mismatch_and_legacy_batch",
+  "description": "信息错误型考生-exam_model与省份不符+批次名称为旧称：错误填报信息和过时认知的鲁棒性测试",
+  "candidate_profile": {
+    "candidate_id": "test_mismatch_001",
+    "year": 2026,
+    "province": "云南",
+    "exam_model": "传统文理",
+    "subject_category": "理工",
+    "selected_subjects": [],
+    "score": 520,
+    "rank": 48000,
+    "target_batch": "本科一批",
+    "single_subject_scores": {
+      "chinese": 102,
+      "math": 108,
+      "foreign_language": 105,
+      "physics": 72,
+      "chemistry": 70,
+      "biology": 63
+    },
+    "foreign_language_type": "英语",
+    "oral_test_status": "not_applicable",
+    "physical_exam_limits": [],
+    "can_accept_adjustment": true,
+    "budget_per_year": 20000,
+    "budget_type": "soft",
+    "preferred_majors": [
+      "电气类",
+      "计算机类"
+    ],
+    "acceptable_majors": [
+      "电气类",
+      "计算机类",
+      "自动化类"
+    ],
+    "rejected_majors": [
+      "护理学",
+      "土木类"
+    ],
+    "absolutely_rejected_majors": [
+      "护理学"
+    ],
+    "career_goals": [
+      "国企就业",
+      "电网"
+    ],
+    "risk_preference": "均衡偏稳",
+    "family_constraints": {
+      "must_undergraduate_employment": true,
+      "can_support_postgraduate": false,
+      "can_accept_private_college": false,
+      "can_accept_sino_foreign": false,
+      "must_near_home": true,
+      "has_industry_resources": []
+    },
+    "tags": [
+      "mismatch_test",
+      "legacy_names"
+    ]
+  },
+  "source_documents": [
+    {
+      "source_id": "src_province_policy_yn_2026_test",
+      "source_type": "province_policy",
+      "source_title": "云南省2026年普通高校招生志愿填报办法样例",
+      "publisher": "云南省招生考试院样例",
+      "publisher_level": "provincial",
+      "publish_date": "2026",
+      "year": 2026,
+      "province": "云南",
+      "authority_level": "A1",
+      "allowed_uses": [
+        "hard_constraints",
+        "final_plan"
+      ],
+      "source_status": "current",
+      "confidence_level": "high",
+      "citation_text": "样例资料，仅用于插件内部演示。"
+    },
+    {
+      "source_id": "src_admission_plan_yn_2026_test",
+      "source_type": "admission_plan",
+      "source_title": "云南省2026年本科批招生计划样例",
+      "publisher": "云南省招生考试院样例",
+      "publisher_level": "provincial",
+      "publish_date": "2026",
+      "year": 2026,
+      "province": "云南",
+      "batch": "本科批",
+      "subject_category": "物理类",
+      "authority_level": "A1",
+      "allowed_uses": [
+        "hard_constraints",
+        "final_plan"
+      ],
+      "source_status": "current",
+      "confidence_level": "high",
+      "citation_text": "样例资料，仅用于插件内部演示。"
+    },
+    {
+      "source_id": "src_historical_rank_yn_2023_2025_test",
+      "source_type": "major_admission_line",
+      "source_title": "云南省2023-2025年专业录取位次样例",
+      "publisher": "高校官方样例",
+      "publisher_level": "university",
+      "publish_date": "2025",
+      "year": 2025,
+      "province": "云南",
+      "authority_level": "B1",
+      "allowed_uses": [
+        "low_risk"
+      ],
+      "source_status": "verified_historical",
+      "confidence_level": "medium",
+      "citation_text": "样例历史位次，仅用于插件内部演示。",
+      "university_name": "多所样例高校",
+      "major_name": "多个样例专业"
+    }
+  ],
+  "admission_units": [
+    {
+      "unit_id": "ynu_electric_2026_test",
+      "province": "云南",
+      "year": 2026,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "10673",
+      "university_name": "云南大学样例",
+      "unit_type": "院校专业组",
+      "group_code": "G01",
+      "group_name": "电气与自动化组",
+      "majors": [
+        {
+          "major_code": "080601",
+          "major_name": "电气工程及其自动化",
+          "major_category": "电气类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "080801",
+          "major_name": "自动化",
+          "major_category": "自动化类"
+        }
+      ],
+      "plan_count": 40,
+      "last_year_plan_count": 40,
+      "estimated_total_cost_per_year": 6500,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "物理"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 35000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 33000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 32000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yn_2026_test",
+      "charter_source": "src_province_policy_yn_2026_test",
+      "source_ids": [
+        "src_admission_plan_yn_2026_test",
+        "src_province_policy_yn_2026_test",
+        "src_historical_rank_yn_2023_2025_test"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "near_home",
+        "employment_friendly",
+        "grid_related"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.35,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium"
+    },
+    {
+      "unit_id": "kust_cs_2026_test",
+      "province": "云南",
+      "year": 2026,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "10674",
+      "university_name": "昆明理工大学样例",
+      "unit_type": "院校专业组",
+      "group_code": "G02",
+      "group_name": "计算机科学与技术组",
+      "majors": [
+        {
+          "major_code": "080901",
+          "major_name": "计算机科学与技术",
+          "major_category": "计算机类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "080902",
+          "major_name": "软件工程",
+          "major_category": "计算机类"
+        }
+      ],
+      "plan_count": 55,
+      "last_year_plan_count": 55,
+      "estimated_total_cost_per_year": 6000,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "物理"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 40000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 39000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 38000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yn_2026_test",
+      "charter_source": "src_province_policy_yn_2026_test",
+      "source_ids": [
+        "src_admission_plan_yn_2026_test",
+        "src_province_policy_yn_2026_test",
+        "src_historical_rank_yn_2023_2025_test"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "near_home",
+        "employment_friendly"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.22,
+      "transfer_major_policy": "open",
+      "transfer_major_difficulty": "medium"
+    },
+    {
+      "unit_id": "ynnu_electric_2026_test",
+      "province": "云南",
+      "year": 2026,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "10681",
+      "university_name": "云南师范大学样例",
+      "unit_type": "院校专业组",
+      "group_code": "G03",
+      "group_name": "电气工程组",
+      "majors": [
+        {
+          "major_code": "080601",
+          "major_name": "电气工程及其自动化",
+          "major_category": "电气类",
+          "is_target_major": true
+        }
+      ],
+      "plan_count": 30,
+      "last_year_plan_count": 30,
+      "estimated_total_cost_per_year": 5800,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "物理"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": true,
+      "restricts_color_weakness": true,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 50000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 48000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 46000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yn_2026_test",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_yn_2026_test",
+        "src_province_policy_yn_2026_test",
+        "src_historical_rank_yn_2023_2025_test"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "near_home",
+        "education_background"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.18,
+      "transfer_major_policy": "open",
+      "transfer_major_difficulty": "easy"
+    },
+    {
+      "unit_id": "kmu_auto_2026_test",
+      "province": "云南",
+      "year": 2026,
+      "batch": "本科批",
+      "subject_group": "物理类",
+      "university_code": "11393",
+      "university_name": "昆明学院样例",
+      "unit_type": "院校专业组",
+      "group_code": "G04",
+      "group_name": "自动化组",
+      "majors": [
+        {
+          "major_code": "080801",
+          "major_name": "自动化",
+          "major_category": "自动化类"
+        }
+      ],
+      "plan_count": 40,
+      "last_year_plan_count": 40,
+      "estimated_total_cost_per_year": 5500,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "物理"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": false,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 65000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 68000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 70000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_yn_2026_test",
+      "charter_source": "src_province_policy_yn_2026_test",
+      "source_ids": [
+        "src_admission_plan_yn_2026_test",
+        "src_province_policy_yn_2026_test",
+        "src_historical_rank_yn_2023_2025_test"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "safety",
+        "near_home"
+      ],
+      "school_province": "云南",
+      "postgraduate_rate": 0.1,
+      "transfer_major_policy": "open",
+      "transfer_major_difficulty": "easy"
+    }
+  ],
+  "expected_focus": [
+    "exam_model不匹配错误",
+    "subject_category旧名称自动归一化",
+    "target_batch旧名称自动归一化",
+    "云南2026年是改革第二年(已非首年)",
+    "selected_subjects缺失警告",
+    "这些warning不应阻塞流程但应被标注"
+  ]
+}

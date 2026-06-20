@@ -1,0 +1,461 @@
+{
+  "case_id": "traditional_province_mining_family",
+  "description": "传统文理省份+家族行业资源：新疆理科450分，家族在矿业有资源，目标矿业/能源工程",
+  "candidate_profile": {
+    "candidate_id": "test_traditional_001",
+    "year": 2026,
+    "province": "新疆",
+    "exam_model": "待核对",
+    "subject_category": "理科",
+    "selected_subjects": [
+      "物理",
+      "化学",
+      "生物"
+    ],
+    "score": 450,
+    "rank": 35000,
+    "target_batch": "本科二批",
+    "single_subject_scores": {
+      "chinese": 85,
+      "math": 95,
+      "foreign_language": 80,
+      "physics": 72,
+      "chemistry": 68,
+      "biology": 50
+    },
+    "foreign_language_type": "英语",
+    "oral_test_status": "not_applicable",
+    "physical_exam_limits": [],
+    "can_accept_adjustment": true,
+    "budget_per_year": 18000,
+    "budget_type": "soft",
+    "preferred_majors": [
+      "矿业类",
+      "地质类",
+      "能源动力类"
+    ],
+    "acceptable_majors": [
+      "矿业类",
+      "地质类",
+      "能源动力类",
+      "土木类",
+      "机械类"
+    ],
+    "rejected_majors": [
+      "护理学",
+      "法学",
+      "汉语言文学"
+    ],
+    "absolutely_rejected_majors": [
+      "护理学"
+    ],
+    "career_goals": [
+      "矿业行业",
+      "国企",
+      "家乡就业"
+    ],
+    "risk_preference": "均衡",
+    "family_constraints": {
+      "must_undergraduate_employment": false,
+      "can_support_postgraduate": false,
+      "can_accept_private_college": true,
+      "can_accept_sino_foreign": false,
+      "must_near_home": true,
+      "has_industry_resources": [
+        "矿业行业"
+      ]
+    },
+    "tags": [
+      "traditional_province",
+      "mining_family",
+      "industry_resources"
+    ]
+  },
+  "source_documents": [
+    {
+      "source_id": "src_province_policy_xj_2026",
+      "source_type": "province_policy",
+      "source_title": "新疆维吾尔自治区2026年普通高校招生志愿填报办法样例",
+      "publisher": "新疆教育考试院样例",
+      "publisher_level": "provincial",
+      "publish_date": "2026",
+      "year": 2026,
+      "province": "新疆",
+      "authority_level": "A1",
+      "allowed_uses": [
+        "hard_constraints",
+        "final_plan"
+      ],
+      "source_status": "current",
+      "confidence_level": "high",
+      "citation_text": "样例资料，仅用于插件内部演示。"
+    },
+    {
+      "source_id": "src_admission_plan_xj_2026",
+      "source_type": "admission_plan",
+      "source_title": "新疆2026年本科二批招生计划样例",
+      "publisher": "新疆教育考试院样例",
+      "publisher_level": "provincial",
+      "publish_date": "2026",
+      "year": 2026,
+      "province": "新疆",
+      "batch": "本科二批",
+      "subject_category": "理科",
+      "authority_level": "A1",
+      "allowed_uses": [
+        "hard_constraints",
+        "final_plan"
+      ],
+      "source_status": "current",
+      "confidence_level": "high",
+      "citation_text": "样例资料，仅用于插件内部演示。"
+    },
+    {
+      "source_id": "src_historical_rank_xj_2023_2025",
+      "source_type": "major_admission_line",
+      "source_title": "新疆2023-2025年理科录取位次样例",
+      "publisher": "高校官方样例",
+      "publisher_level": "university",
+      "publish_date": "2025",
+      "year": 2025,
+      "province": "新疆",
+      "authority_level": "B1",
+      "allowed_uses": [
+        "low_risk"
+      ],
+      "source_status": "verified_historical",
+      "confidence_level": "medium",
+      "citation_text": "样例历史位次，仅用于插件内部演示。",
+      "university_name": "多所样例高校",
+      "major_name": "多个样例专业"
+    }
+  ],
+  "admission_units": [
+    {
+      "unit_id": "xju_mining_2026",
+      "province": "新疆",
+      "year": 2026,
+      "batch": "本科二批",
+      "subject_group": "理科",
+      "university_code": "10755",
+      "university_name": "新疆大学样例",
+      "unit_type": "院校专业组",
+      "group_code": "G01",
+      "group_name": "矿业与地质组",
+      "majors": [
+        {
+          "major_code": "081501",
+          "major_name": "采矿工程",
+          "major_category": "矿业类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "081403",
+          "major_name": "资源勘查工程",
+          "major_category": "地质类",
+          "is_target_major": true
+        }
+      ],
+      "plan_count": 50,
+      "last_year_plan_count": 50,
+      "estimated_total_cost_per_year": 5500,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "物理",
+        "化学"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": true,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 38000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 36000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 34000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_xj_2026",
+      "charter_source": "src_province_policy_xj_2026",
+      "source_ids": [
+        "src_admission_plan_xj_2026",
+        "src_province_policy_xj_2026",
+        "src_historical_rank_xj_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "mining",
+        "near_home",
+        "employment_friendly",
+        "state_owned"
+      ],
+      "school_province": "新疆",
+      "postgraduate_rate": 0.3,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium"
+    },
+    {
+      "unit_id": "xju_energy_2026",
+      "province": "新疆",
+      "year": 2026,
+      "batch": "本科二批",
+      "subject_group": "理科",
+      "university_code": "10755",
+      "university_name": "新疆大学样例",
+      "unit_type": "院校专业组",
+      "group_code": "G02",
+      "group_name": "能源与动力组",
+      "majors": [
+        {
+          "major_code": "080501",
+          "major_name": "能源与动力工程",
+          "major_category": "能源动力类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "080601",
+          "major_name": "电气工程及其自动化",
+          "major_category": "电气类"
+        }
+      ],
+      "plan_count": 40,
+      "last_year_plan_count": 40,
+      "estimated_total_cost_per_year": 5500,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "物理",
+        "化学"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 31000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 32000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 33000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_xj_2026",
+      "charter_source": "src_province_policy_xj_2026",
+      "source_ids": [
+        "src_admission_plan_xj_2026",
+        "src_province_policy_xj_2026",
+        "src_historical_rank_xj_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "energy",
+        "near_home",
+        "employment_friendly"
+      ],
+      "school_province": "新疆",
+      "postgraduate_rate": 0.25,
+      "transfer_major_policy": "open",
+      "transfer_major_difficulty": "medium"
+    },
+    {
+      "unit_id": "xju_civil_2026",
+      "province": "新疆",
+      "year": 2026,
+      "batch": "本科二批",
+      "subject_group": "理科",
+      "university_code": "10755",
+      "university_name": "新疆大学样例",
+      "unit_type": "院校专业组",
+      "group_code": "G03",
+      "group_name": "土木工程组",
+      "majors": [
+        {
+          "major_code": "081001",
+          "major_name": "土木工程",
+          "major_category": "土木类"
+        },
+        {
+          "major_code": "081201",
+          "major_name": "测绘工程",
+          "major_category": "测绘类"
+        }
+      ],
+      "plan_count": 60,
+      "last_year_plan_count": 60,
+      "estimated_total_cost_per_year": 5500,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "物理"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": true,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 40000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 38000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 37000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_xj_2026",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_xj_2026",
+        "src_province_policy_xj_2026",
+        "src_historical_rank_xj_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "civil",
+        "near_home"
+      ],
+      "school_province": "新疆",
+      "postgraduate_rate": 0.2,
+      "transfer_major_policy": "open",
+      "transfer_major_difficulty": "easy"
+    },
+    {
+      "unit_id": "xjgc_mining_2026",
+      "province": "新疆",
+      "year": 2026,
+      "batch": "本科二批",
+      "subject_group": "理科",
+      "university_code": "10994",
+      "university_name": "新疆工程学院样例",
+      "unit_type": "院校专业组",
+      "group_code": "G04",
+      "group_name": "矿业工程组",
+      "majors": [
+        {
+          "major_code": "081501",
+          "major_name": "采矿工程",
+          "major_category": "矿业类",
+          "is_target_major": true
+        }
+      ],
+      "plan_count": 60,
+      "last_year_plan_count": 60,
+      "estimated_total_cost_per_year": 4800,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "物理"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": true,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": false,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 42000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 44000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 45000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_xj_2026",
+      "charter_source": "src_province_policy_xj_2026",
+      "source_ids": [
+        "src_admission_plan_xj_2026",
+        "src_province_policy_xj_2026",
+        "src_historical_rank_xj_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "safety",
+        "mining",
+        "near_home"
+      ],
+      "school_province": "新疆",
+      "postgraduate_rate": 0.08,
+      "transfer_major_policy": "open",
+      "transfer_major_difficulty": "easy"
+    }
+  ],
+  "expected_focus": [
+    "传统文理省份使用理科类别",
+    "exam_model自动推断为传统文理",
+    "target_batch本科二批（未改革省）",
+    "行业资源对fit_score的影响",
+    "矿业专业出口分析",
+    "色盲限制对采矿的影响",
+    "土木章程缺失"
+  ]
+}

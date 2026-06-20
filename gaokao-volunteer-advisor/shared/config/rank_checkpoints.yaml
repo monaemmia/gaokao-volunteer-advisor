@@ -1,0 +1,73 @@
+# Score-rank consistency checkpoints
+# Used by validate_candidate.py to cross-validate a candidate's reported (score, rank) pair.
+#
+# Structure: categories.<province>_<year>_<subject_category>.checkpoints[]
+#   Each checkpoint: {score: int, cumulative_rank: int}
+#   cumulative_rank = number of candidates scoring >= this score (i.e., this score's lowest position)
+#
+# Validation logic: given a reported (score, rank), interpolate expected rank from checkpoints.
+# If reported rank deviates from interpolated range by > TOLERANCE (default 30%), emit error.
+#
+# Data quality: only include checkpoints verified from official provincial 一分一段表.
+# source field records the verification origin.
+# NEVER invent or extrapolate data — add "verified: false" if uncertain.
+
+tolerance_percent: 30
+
+categories:
+
+  # ── 云南 2025 物理类 ──────────────────────────────────────────────
+  # Source: 2025年云南省招生考试院官方一分一段表（物理类）
+  # Verified: 2026-06-20 from search results cross-referencing multiple platforms
+  云南_2025_物理类:
+    verified: true
+    source: "2025年云南省招生考试院官方一分一段表（物理类）"
+    total_candidates: 173282
+    undergraduate_line: 430
+    special_control_line: 495
+    checkpoints:
+      - {score: 683, cumulative_rank: 52}
+      - {score: 670, cumulative_rank: 169}
+      - {score: 660, cumulative_rank: 415}
+      - {score: 650, cumulative_rank: 876}
+      - {score: 640, cumulative_rank: 1698}
+      - {score: 630, cumulative_rank: 2974}
+      - {score: 620, cumulative_rank: 4699}
+      - {score: 610, cumulative_rank: 7049}
+      - {score: 600, cumulative_rank: 9898}
+      - {score: 590, cumulative_rank: 13167}
+      - {score: 580, cumulative_rank: 16983}
+      - {score: 578, cumulative_rank: 17875}
+      - {score: 570, cumulative_rank: 21389}
+      - {score: 560, cumulative_rank: 26012}
+      - {score: 550, cumulative_rank: 31275}
+      - {score: 540, cumulative_rank: 36922}
+      - {score: 530, cumulative_rank: 42886}
+      - {score: 520, cumulative_rank: 49360}
+      - {score: 510, cumulative_rank: 56116}
+      - {score: 500, cumulative_rank: 63097}
+      - {score: 495, cumulative_rank: 66730}
+      - {score: 430, cumulative_rank: 115133}
+
+  # ── 云南 2025 历史类 ──────────────────────────────────────────────
+  # Placeholder — add official data when available
+  云南_2025_历史类:
+    verified: false
+    source: "待核实"
+    undergraduate_line: 465
+    special_control_line: 535
+    checkpoints: []
+
+  # ── 广东 2025 物理类 ──────────────────────────────────────────────
+  # Placeholder — add official data when available
+  广东_2025_物理类:
+    verified: false
+    source: "待核实"
+    checkpoints: []
+
+  # ── 四川 2025 物理类 ──────────────────────────────────────────────
+  # Placeholder — add official data when available
+  四川_2025_物理类:
+    verified: false
+    source: "待核实"
+    checkpoints: []

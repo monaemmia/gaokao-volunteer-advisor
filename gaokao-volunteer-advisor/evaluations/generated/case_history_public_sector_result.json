@@ -1,0 +1,1518 @@
+{
+  "case_id": "history_category_public_sector",
+  "candidate_validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "source_validation": {
+    "valid": true,
+    "source_count": 3,
+    "results": [
+      {
+        "source_id": "src_province_policy_hlj_2026",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "source_id": "src_admission_plan_hlj_2026",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "source_id": "src_historical_rank_hlj_2023_2025",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      }
+    ]
+  },
+  "unit_schema_errors": {
+    "hlju_law_2026": [],
+    "hrbnu_chinese_2026": [],
+    "jlul_law_2026_hlj": [],
+    "hrbnu_pa_2026": []
+  },
+  "hard_filter_results": [
+    {
+      "unit_id": "hlju_law_2026",
+      "status": "pass",
+      "failed_reasons": [],
+      "review_required": [],
+      "matched_rules": []
+    },
+    {
+      "unit_id": "hrbnu_chinese_2026",
+      "status": "pass",
+      "failed_reasons": [],
+      "review_required": [],
+      "matched_rules": []
+    },
+    {
+      "unit_id": "jlul_law_2026_hlj",
+      "status": "pass",
+      "failed_reasons": [],
+      "review_required": [],
+      "matched_rules": []
+    },
+    {
+      "unit_id": "hrbnu_pa_2026",
+      "status": "manual_review_required",
+      "failed_reasons": [],
+      "review_required": [
+        "缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。"
+      ],
+      "matched_rules": [
+        "admission_charter_missing"
+      ]
+    }
+  ],
+  "risk_results": [
+    {
+      "unit_id": "hlju_law_2026",
+      "admission_risk": "S4",
+      "admission_risk_label": "稳妥",
+      "adjustment_risk": "T1",
+      "adjustment_risk_label": "低调剂风险",
+      "confidence": "high",
+      "base_level": "S4",
+      "risk_tags": [
+        "all_majors_acceptable"
+      ],
+      "risk_reasons": [
+        "考生位次优于近年最严录取位次，基础录取风险较低。",
+        "招生单元内专业整体可接受。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 4500,
+        "strictest_min_rank": 4500,
+        "median_min_rank": 4800,
+        "loosest_min_rank": 5000,
+        "rank_gap_to_median": -300,
+        "historical_records_count": 3,
+        "rank_variance_pct": 0.053,
+        "rank_range": 500,
+        "is_volatile": false,
+        "volatile_warning": null,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.0,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": true,
+      "can_be_safety": true,
+      "not_as_safety_reasons": [],
+      "manual_review_items": [],
+      "out_of_province_warning": false,
+      "out_of_province_notes": null,
+      "source_ids": [
+        "src_admission_plan_hlj_2026",
+        "src_province_policy_hlj_2026",
+        "src_historical_rank_hlj_2023_2025"
+      ]
+    },
+    {
+      "unit_id": "hrbnu_chinese_2026",
+      "admission_risk": "S5",
+      "admission_risk_label": "保底",
+      "adjustment_risk": "T2",
+      "adjustment_risk_label": "中调剂风险",
+      "confidence": "high",
+      "base_level": "S5",
+      "risk_tags": [
+        "has_adjustment"
+      ],
+      "risk_reasons": [
+        "考生位次明显优于近年最严录取位次，具备保底候选基础。",
+        "存在专业调剂，需结合组内专业接受度判断。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 4500,
+        "strictest_min_rank": 6500,
+        "median_min_rank": 6800,
+        "loosest_min_rank": 7000,
+        "rank_gap_to_median": -2300,
+        "historical_records_count": 3,
+        "rank_variance_pct": 0.037,
+        "rank_range": 500,
+        "is_volatile": false,
+        "volatile_warning": null,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.0,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": false,
+      "can_be_safety": false,
+      "not_as_safety_reasons": [
+        "调剂风险不满足保底要求。"
+      ],
+      "manual_review_items": [],
+      "out_of_province_warning": false,
+      "out_of_province_notes": null,
+      "source_ids": [
+        "src_admission_plan_hlj_2026",
+        "src_province_policy_hlj_2026",
+        "src_historical_rank_hlj_2023_2025"
+      ]
+    },
+    {
+      "unit_id": "jlul_law_2026_hlj",
+      "admission_risk": "S1",
+      "admission_risk_label": "极高风险",
+      "adjustment_risk": "T1",
+      "adjustment_risk_label": "低调剂风险",
+      "confidence": "high",
+      "base_level": "S1",
+      "risk_tags": [
+        "all_majors_acceptable",
+        "out_of_province"
+      ],
+      "risk_reasons": [
+        "考生位次弱于近年最宽松录取位次，录取风险较高。",
+        "历史录取位次波动较大（波动系数0.12，最宽松与最严差值700），存在大小年风险，当年预测参考价值有限。",
+        "招生单元内专业整体可接受。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 4500,
+        "strictest_min_rank": 2800,
+        "median_min_rank": 3000,
+        "loosest_min_rank": 3500,
+        "rank_gap_to_median": 1500,
+        "historical_records_count": 3,
+        "rank_variance_pct": 0.116,
+        "rank_range": 700,
+        "is_volatile": true,
+        "volatile_warning": "历史录取位次波动较大（波动系数0.12，最宽松与最严差值700），存在大小年风险，当年预测参考价值有限。",
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.0,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": false,
+      "can_be_safety": false,
+      "not_as_safety_reasons": [],
+      "manual_review_items": [],
+      "out_of_province_warning": false,
+      "out_of_province_notes": "省外院校（吉林），在本省计划招生8人。",
+      "source_ids": [
+        "src_admission_plan_hlj_2026",
+        "src_province_policy_hlj_2026",
+        "src_historical_rank_hlj_2023_2025"
+      ]
+    },
+    {
+      "unit_id": "hrbnu_pa_2026",
+      "admission_risk": "S5",
+      "admission_risk_label": "保底",
+      "adjustment_risk": "T2",
+      "adjustment_risk_label": "中调剂风险",
+      "confidence": "low",
+      "base_level": "S5",
+      "risk_tags": [
+        "charter_missing",
+        "charter_missing_safety",
+        "has_adjustment",
+        "manual_review_required"
+      ],
+      "risk_reasons": [
+        "考生位次明显优于近年最严录取位次，具备保底候选基础。",
+        "存在专业调剂，需结合组内专业接受度判断。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 4500,
+        "strictest_min_rank": 8000,
+        "median_min_rank": 8500,
+        "loosest_min_rank": 9000,
+        "rank_gap_to_median": -4000,
+        "historical_records_count": 3,
+        "rank_variance_pct": 0.059,
+        "rank_range": 1000,
+        "is_volatile": false,
+        "volatile_warning": null,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.0,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": false,
+      "can_be_safety": true,
+      "not_as_safety_reasons": [
+        "缺少招生章程来源，保底判断基于有限数据（低置信度），获得章程后需复核调剂范围与体检限制。"
+      ],
+      "manual_review_items": [
+        "缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。"
+      ],
+      "out_of_province_warning": false,
+      "out_of_province_notes": null,
+      "source_ids": [
+        "src_admission_plan_hlj_2026",
+        "src_province_policy_hlj_2026",
+        "src_historical_rank_hlj_2023_2025"
+      ]
+    }
+  ],
+  "fit_scores": [
+    {
+      "unit_id": "hlju_law_2026",
+      "strategy_type": "safety_first",
+      "detected_strategy": "safety_first",
+      "scores": {
+        "admission_safety": 8.0,
+        "adjustment_safety": 9.0,
+        "major_exit_fit": 5.0,
+        "personal_preference": 9.0,
+        "family_fit": 8.0,
+        "school_platform": 6.5,
+        "school_major_strength": 6.0,
+        "city_industry_fit": 5.5
+      },
+      "total_score": 8.12,
+      "per_strategy_scores": {
+        "safety_first": 8.12,
+        "employment_first": 6.28,
+        "school_platform": 6.62,
+        "major_first": 6.38,
+        "city_first": 5.9,
+        "public_sector": 6.03
+      },
+      "positive_factors": [
+        "录取风险 S4（高置信度）",
+        "调剂风险 T1",
+        "专业在偏好列表中",
+        "费用明显低于预算"
+      ],
+      "negative_factors": [],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S4（高置信度）",
+        "adjustment_safety": "调剂风险 T1",
+        "major_exit_fit": "无明确目标专业匹配信号",
+        "personal_preference": "专业在偏好列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知；保研率30%（高保研池）",
+        "school_major_strength": "偏好专业有专业实力支持",
+        "city_industry_fit": "国企岗位不强依赖一线城市"
+      }
+    },
+    {
+      "unit_id": "hrbnu_chinese_2026",
+      "strategy_type": "safety_first",
+      "detected_strategy": "safety_first",
+      "scores": {
+        "admission_safety": 9.0,
+        "adjustment_safety": 6.0,
+        "major_exit_fit": 5.0,
+        "personal_preference": 9.0,
+        "family_fit": 8.0,
+        "school_platform": 5.8,
+        "school_major_strength": 6.0,
+        "city_industry_fit": 5.5
+      },
+      "total_score": 7.65,
+      "per_strategy_scores": {
+        "safety_first": 7.65,
+        "employment_first": 6.41,
+        "school_platform": 6.53,
+        "major_first": 6.04,
+        "city_first": 5.98,
+        "public_sector": 6.16
+      },
+      "positive_factors": [
+        "录取风险 S5（高置信度）",
+        "专业在偏好列表中",
+        "费用明显低于预算"
+      ],
+      "negative_factors": [],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S5（高置信度）",
+        "adjustment_safety": "调剂风险 T2",
+        "major_exit_fit": "无明确目标专业匹配信号",
+        "personal_preference": "专业在偏好列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知；保研率20%（中等保研池）",
+        "school_major_strength": "偏好专业有专业实力支持",
+        "city_industry_fit": "国企岗位不强依赖一线城市"
+      }
+    },
+    {
+      "unit_id": "jlul_law_2026_hlj",
+      "strategy_type": "safety_first",
+      "detected_strategy": "safety_first",
+      "scores": {
+        "admission_safety": 1.0,
+        "adjustment_safety": 9.0,
+        "major_exit_fit": 5.0,
+        "personal_preference": 9.0,
+        "family_fit": 8.0,
+        "school_platform": 6.5,
+        "school_major_strength": 6.0,
+        "city_industry_fit": 5.5
+      },
+      "total_score": 5.67,
+      "per_strategy_scores": {
+        "safety_first": 5.67,
+        "employment_first": 4.88,
+        "school_platform": 5.58,
+        "major_first": 5.33,
+        "city_first": 4.85,
+        "public_sector": 4.62
+      },
+      "positive_factors": [
+        "调剂风险 T1",
+        "专业在偏好列表中",
+        "费用明显低于预算"
+      ],
+      "negative_factors": [
+        "录取风险 S1（高置信度）"
+      ],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S1（高置信度）",
+        "adjustment_safety": "调剂风险 T1",
+        "major_exit_fit": "无明确目标专业匹配信号",
+        "personal_preference": "专业在偏好列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知；保研率45%（高保研池）",
+        "school_major_strength": "偏好专业有专业实力支持",
+        "city_industry_fit": "国企岗位不强依赖一线城市"
+      }
+    },
+    {
+      "unit_id": "hrbnu_pa_2026",
+      "strategy_type": "safety_first",
+      "detected_strategy": "safety_first",
+      "scores": {
+        "admission_safety": 7.0,
+        "adjustment_safety": 6.0,
+        "major_exit_fit": 5.0,
+        "personal_preference": 9.0,
+        "family_fit": 8.0,
+        "school_platform": 5.8,
+        "school_major_strength": 6.0,
+        "city_industry_fit": 5.5
+      },
+      "total_score": 6.96,
+      "per_strategy_scores": {
+        "safety_first": 6.96,
+        "employment_first": 6.0,
+        "school_platform": 6.23,
+        "major_first": 5.74,
+        "city_first": 5.68,
+        "public_sector": 5.75
+      },
+      "positive_factors": [
+        "专业在偏好列表中",
+        "费用明显低于预算"
+      ],
+      "negative_factors": [],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S5（低置信度：数据或章程不足，-2分惩罚）",
+        "adjustment_safety": "调剂风险 T2",
+        "major_exit_fit": "无明确目标专业匹配信号",
+        "personal_preference": "专业在偏好列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知；保研率20%（中等保研池）",
+        "school_major_strength": "偏好专业有专业实力支持",
+        "city_industry_fit": "国企岗位不强依赖一线城市"
+      }
+    }
+  ],
+  "major_exit_profiles": [
+    {
+      "major_name": "法学",
+      "major_category": "法学类",
+      "major_code": "030101",
+      "discipline_gate": "文史",
+      "study_profile": {
+        "ability_tags": [
+          "expression_high",
+          "communication_high",
+          "stress_high"
+        ],
+        "learning_notes": "民法、刑法、宪法行政法、诉讼法；论述写作和逻辑要求高。",
+        "lab_required": false,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "public_sector",
+          "enterprise_tech"
+        ],
+        "representative_exits": [
+          "律所/法院/检察院",
+          "政府法制岗",
+          "企业法务",
+          "考公（政法系统）"
+        ],
+        "undergraduate_employability": "medium",
+        "career_notes": "学校平台依赖强；普通院校法学本科就业竞争激烈，建议结合考公或读研规划。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "school_dependency_high",
+          "license_dependent",
+          "postgraduate_value_high"
+        ],
+        "postgraduate_dependency": "medium",
+        "school_dependency": "high",
+        "city_dependency": "high",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "明确考法律职业资格，或目标政法考公，表达和逻辑能力强。"
+        ],
+        "not_recommended_for": [
+          "无明确法律从业意愿",
+          "排斥背诵和写作。"
+        ],
+        "candidate_fit_score": 5.0,
+        "candidate_fit_notes": "与考生目标基本匹配"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "ordinary_university_caution"
+        ],
+        "adjustment_regret_risk": "high",
+        "risk_notes": "非法学志向者调剂进入后认同度低；学校层级影响大。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "明确考法律职业资格，或目标政法考公，表达和逻辑能力强。",
+        "not_recommended_conditions": "无明确法律从业意愿；排斥背诵和写作。",
+        "alternatives": [
+          "行政管理",
+          "公共事业管理",
+          "工商管理"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "汉语言文学",
+      "major_category": "中国语言文学类",
+      "major_code": "050101",
+      "discipline_gate": "文史",
+      "study_profile": {
+        "ability_tags": [
+          "expression_high",
+          "communication_high"
+        ],
+        "learning_notes": "古代文学、现代汉语、写作、文学理论；阅读和写作量大。",
+        "lab_required": false,
+        "internship_required": false
+      },
+      "career_profile": {
+        "exit_tags": [
+          "public_sector"
+        ],
+        "representative_exits": [
+          "考公（文秘/宣传岗）",
+          "中小学语文教师",
+          "新闻媒体/编辑",
+          "企业文化宣传"
+        ],
+        "undergraduate_employability": "medium",
+        "career_notes": "考公/教师/文秘为主要出路；考研中等依赖；万金油专业但竞争大。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [],
+        "postgraduate_dependency": "medium",
+        "school_dependency": "medium",
+        "city_dependency": "medium",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "明确考公/教师/文秘方向，写作和表达能力较好。"
+        ],
+        "not_recommended_for": [
+          "期望高薪技术岗",
+          "阅读和写作能力弱。"
+        ],
+        "candidate_fit_score": 5.0,
+        "candidate_fit_notes": "与考生目标基本匹配"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "ordinary_university_caution"
+        ],
+        "adjustment_regret_risk": "medium",
+        "risk_notes": "就业面广但深度有限；普通院校竞争力弱，需结合考公或教师资格证规划。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "明确考公/教师/文秘方向，写作和表达能力较好。",
+        "not_recommended_conditions": "期望高薪技术岗；阅读和写作能力弱。",
+        "alternatives": [
+          "新闻学",
+          "法学",
+          "行政管理"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "公共事业管理",
+      "major_category": "公共管理类",
+      "major_code": "120401",
+      "discipline_gate": "文史",
+      "study_profile": {
+        "ability_tags": [
+          "expression_high",
+          "communication_high"
+        ],
+        "learning_notes": "管理学基础、公共政策、行政法、人力资源管理；理论为主。",
+        "lab_required": false,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "public_sector"
+        ],
+        "representative_exits": [
+          "考公考编",
+          "政府/事业单位文职",
+          "社区管理",
+          "企业行政/HR"
+        ],
+        "undergraduate_employability": "weak",
+        "career_notes": "考公导向专业，本科就业弱；非考公路径企业竞争力有限。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "postgraduate_value_high"
+        ],
+        "postgraduate_dependency": "medium",
+        "school_dependency": "high",
+        "city_dependency": "high",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "明确考公考编目标，学校平台较高，接受体制内文职工作。"
+        ],
+        "not_recommended_for": [
+          "不想考公考编",
+          "学校层级低",
+          "期望企业高薪。"
+        ],
+        "candidate_fit_score": 5.0,
+        "candidate_fit_notes": "与考生目标基本匹配"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "ordinary_university_caution"
+        ],
+        "adjustment_regret_risk": "high",
+        "risk_notes": "非985/211平台就业竞争力弱；如果不考公，职业路径模糊。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "明确考公考编目标，学校平台较高，接受体制内文职工作。",
+        "not_recommended_conditions": "不想考公考编；学校层级低；期望企业高薪。",
+        "alternatives": [
+          "法学",
+          "汉语言文学",
+          "工商管理"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "思想政治教育",
+      "major_category": "马克思主义理论类",
+      "major_code": "030503",
+      "discipline_gate": "文史",
+      "study_profile": {
+        "ability_tags": [
+          "expression_high",
+          "communication_high"
+        ],
+        "learning_notes": "马克思主义理论、政治学、教育学、伦理学；理论和写作为主。",
+        "lab_required": false,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "public_sector"
+        ],
+        "representative_exits": [
+          "中小学政治教师",
+          "考公（党政/宣传岗）",
+          "高校辅导员",
+          "党校"
+        ],
+        "undergraduate_employability": "medium",
+        "career_notes": "教师/考公/辅导员为三大出口；就业中等，政策导向下需求稳定。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [],
+        "postgraduate_dependency": "medium",
+        "school_dependency": "medium",
+        "city_dependency": "medium",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "目标中小学政治教师/考公/辅导员，接受体制内工作环境。"
+        ],
+        "not_recommended_for": [
+          "排斥体制内工作",
+          "期望企业高薪",
+          "对政治理论无兴趣。"
+        ],
+        "candidate_fit_score": 5.0,
+        "candidate_fit_notes": "与考生目标基本匹配"
+      },
+      "risk_profile": {
+        "risk_tags": [],
+        "adjustment_regret_risk": "medium",
+        "risk_notes": "出口较为明确但选择面窄；非师范院校需主动争取教师资格证。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "目标中小学政治教师/考公/辅导员，接受体制内工作环境。",
+        "not_recommended_conditions": "排斥体制内工作；期望企业高薪；对政治理论无兴趣。",
+        "alternatives": [
+          "行政管理",
+          "汉语言文学",
+          "法学"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    }
+  ],
+  "volunteer_plan": {
+    "candidate_summary": {
+      "province": "黑龙江",
+      "year": 2026,
+      "subject_category": "历史类",
+      "score": 570,
+      "rank": 4500,
+      "target_batch": "本科批",
+      "risk_preference": "保守"
+    },
+    "rule_summary": {
+      "generated_by": "decision_engine.plan_generator",
+      "hard_filter_result_count": 4,
+      "risk_result_count": 4
+    },
+    "strategy_summary": {
+      "preferred_majors": [
+        "法学",
+        "汉语言文学",
+        "公共管理类"
+      ],
+      "career_goals": [
+        "公务员",
+        "事业单位",
+        "国企"
+      ],
+      "budget_per_year": 25000
+    },
+    "major_directions": [
+      {
+        "name": "法学"
+      },
+      {
+        "name": "汉语言文学"
+      },
+      {
+        "name": "公共管理类"
+      }
+    ],
+    "city_directions": [],
+    "school_pool": [
+      {
+        "unit_id": "hlju_law_2026",
+        "university_name": "黑龙江大学样例",
+        "major_or_group": "法学组"
+      },
+      {
+        "unit_id": "hrbnu_chinese_2026",
+        "university_name": "哈尔滨师范大学样例",
+        "major_or_group": "汉语言文学组"
+      },
+      {
+        "unit_id": "jlul_law_2026_hlj",
+        "university_name": "吉林大学样例",
+        "major_or_group": "法学组"
+      },
+      {
+        "unit_id": "hrbnu_pa_2026",
+        "university_name": "哈尔滨师范大学样例",
+        "major_or_group": "公共管理与思政组"
+      }
+    ],
+    "excluded_units": [],
+    "plans": [
+      {
+        "plan_name": "保底优先方案",
+        "strategy_type": "safety_first",
+        "strategy_description": "优先确保存在真实保底，再配置稳妥和冲刺候选。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "hlju_law_2026",
+            "university_name": "黑龙江大学样例",
+            "admission_unit": "法学组",
+            "city": "",
+            "major_or_group": "法学组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T1考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "hrbnu_chinese_2026",
+            "university_name": "哈尔滨师范大学样例",
+            "admission_unit": "汉语言文学组",
+            "city": "",
+            "major_or_group": "汉语言文学组",
+            "category": "备选",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；专业在偏好列表中考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "不可作为保底：调剂风险不满足保底要求。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 3,
+            "unit_id": "hrbnu_pa_2026",
+            "university_name": "哈尔滨师范大学样例",
+            "admission_unit": "公共管理与思政组",
+            "city": "",
+            "major_or_group": "公共管理与思政组",
+            "category": "保",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：专业在偏好列表中；费用明显低于预算考生位次明显优于近年最严录取位次，具备保底候选基础。硬过滤命中：admission_charter_missing",
+            "risk_warning": "不可作为保底：缺少招生章程来源，保底判断基于有限数据（低置信度），获得章程后需复核调剂范围与体检限制。 需复核：缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。 硬过滤复核：缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。",
+            "manual_review_items": [
+              "缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。"
+            ],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 4,
+            "unit_id": "jlul_law_2026_hlj",
+            "university_name": "吉林大学样例",
+            "admission_unit": "法学组",
+            "city": "",
+            "major_or_group": "法学组",
+            "category": "备选",
+            "admission_risk": "S1",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "优势：调剂风险 T1；专业在偏好列表中考生位次弱于近年最宽松录取位次，录取风险较高。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+          "当前候选池缺少稳层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "风险偏好保守或家庭容错低"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "就业优先方案",
+        "strategy_type": "employment_first",
+        "strategy_description": "优先保留就业路径清晰、专业出口较明确的候选。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "hrbnu_chinese_2026",
+            "university_name": "哈尔滨师范大学样例",
+            "admission_unit": "汉语言文学组",
+            "city": "",
+            "major_or_group": "汉语言文学组",
+            "category": "备选",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；专业在偏好列表中考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "不可作为保底：调剂风险不满足保底要求。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "hlju_law_2026",
+            "university_name": "黑龙江大学样例",
+            "admission_unit": "法学组",
+            "city": "",
+            "major_or_group": "法学组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T1考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 3,
+            "unit_id": "hrbnu_pa_2026",
+            "university_name": "哈尔滨师范大学样例",
+            "admission_unit": "公共管理与思政组",
+            "city": "",
+            "major_or_group": "公共管理与思政组",
+            "category": "保",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：专业在偏好列表中；费用明显低于预算考生位次明显优于近年最严录取位次，具备保底候选基础。硬过滤命中：admission_charter_missing",
+            "risk_warning": "不可作为保底：缺少招生章程来源，保底判断基于有限数据（低置信度），获得章程后需复核调剂范围与体检限制。 需复核：缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。 硬过滤复核：缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。",
+            "manual_review_items": [
+              "缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。"
+            ],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 4,
+            "unit_id": "jlul_law_2026_hlj",
+            "university_name": "吉林大学样例",
+            "admission_unit": "法学组",
+            "city": "",
+            "major_or_group": "法学组",
+            "category": "备选",
+            "admission_risk": "S1",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "优势：调剂风险 T1；专业在偏好列表中考生位次弱于近年最宽松录取位次，录取风险较高。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+          "当前候选池缺少稳层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "本科就业优先、重视国企或行业路径"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "学校平台方案",
+        "strategy_type": "school_platform",
+        "strategy_description": "在风险可控基础上优先考虑学校平台和上探空间。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "hlju_law_2026",
+            "university_name": "黑龙江大学样例",
+            "admission_unit": "法学组",
+            "city": "",
+            "major_or_group": "法学组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T1考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "hrbnu_chinese_2026",
+            "university_name": "哈尔滨师范大学样例",
+            "admission_unit": "汉语言文学组",
+            "city": "",
+            "major_or_group": "汉语言文学组",
+            "category": "备选",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；专业在偏好列表中考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "不可作为保底：调剂风险不满足保底要求。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 3,
+            "unit_id": "hrbnu_pa_2026",
+            "university_name": "哈尔滨师范大学样例",
+            "admission_unit": "公共管理与思政组",
+            "city": "",
+            "major_or_group": "公共管理与思政组",
+            "category": "保",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：专业在偏好列表中；费用明显低于预算考生位次明显优于近年最严录取位次，具备保底候选基础。硬过滤命中：admission_charter_missing",
+            "risk_warning": "不可作为保底：缺少招生章程来源，保底判断基于有限数据（低置信度），获得章程后需复核调剂范围与体检限制。 需复核：缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。 硬过滤复核：缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。",
+            "manual_review_items": [
+              "缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。"
+            ],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 4,
+            "unit_id": "jlul_law_2026_hlj",
+            "university_name": "吉林大学样例",
+            "admission_unit": "法学组",
+            "city": "",
+            "major_or_group": "法学组",
+            "category": "备选",
+            "admission_risk": "S1",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "优势：调剂风险 T1；专业在偏好列表中考生位次弱于近年最宽松录取位次，录取风险较高。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+          "当前候选池缺少稳层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "愿意接受适度风险以换取学校平台"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "专业优先方案",
+        "strategy_type": "major_first",
+        "strategy_description": "专业匹配度优先，优选偏好专业内的院校，减少调剂暴露。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "hlju_law_2026",
+            "university_name": "黑龙江大学样例",
+            "admission_unit": "法学组",
+            "city": "",
+            "major_or_group": "法学组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T1考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "hrbnu_chinese_2026",
+            "university_name": "哈尔滨师范大学样例",
+            "admission_unit": "汉语言文学组",
+            "city": "",
+            "major_or_group": "汉语言文学组",
+            "category": "备选",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；专业在偏好列表中考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "不可作为保底：调剂风险不满足保底要求。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 3,
+            "unit_id": "hrbnu_pa_2026",
+            "university_name": "哈尔滨师范大学样例",
+            "admission_unit": "公共管理与思政组",
+            "city": "",
+            "major_or_group": "公共管理与思政组",
+            "category": "保",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：专业在偏好列表中；费用明显低于预算考生位次明显优于近年最严录取位次，具备保底候选基础。硬过滤命中：admission_charter_missing",
+            "risk_warning": "不可作为保底：缺少招生章程来源，保底判断基于有限数据（低置信度），获得章程后需复核调剂范围与体检限制。 需复核：缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。 硬过滤复核：缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。",
+            "manual_review_items": [
+              "缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。"
+            ],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 4,
+            "unit_id": "jlul_law_2026_hlj",
+            "university_name": "吉林大学样例",
+            "admission_unit": "法学组",
+            "city": "",
+            "major_or_group": "法学组",
+            "category": "备选",
+            "admission_risk": "S1",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "优势：调剂风险 T1；专业在偏好列表中考生位次弱于近年最宽松录取位次，录取风险较高。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+          "当前候选池缺少稳层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "专业方向明确、不愿被调剂出目标专业"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "城市优先方案",
+        "strategy_type": "city_first",
+        "strategy_description": "优先保证城市匹配，在目标城市内选择最优院校组合。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "hrbnu_chinese_2026",
+            "university_name": "哈尔滨师范大学样例",
+            "admission_unit": "汉语言文学组",
+            "city": "",
+            "major_or_group": "汉语言文学组",
+            "category": "备选",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；专业在偏好列表中考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "不可作为保底：调剂风险不满足保底要求。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "hlju_law_2026",
+            "university_name": "黑龙江大学样例",
+            "admission_unit": "法学组",
+            "city": "",
+            "major_or_group": "法学组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T1考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 3,
+            "unit_id": "hrbnu_pa_2026",
+            "university_name": "哈尔滨师范大学样例",
+            "admission_unit": "公共管理与思政组",
+            "city": "",
+            "major_or_group": "公共管理与思政组",
+            "category": "保",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：专业在偏好列表中；费用明显低于预算考生位次明显优于近年最严录取位次，具备保底候选基础。硬过滤命中：admission_charter_missing",
+            "risk_warning": "不可作为保底：缺少招生章程来源，保底判断基于有限数据（低置信度），获得章程后需复核调剂范围与体检限制。 需复核：缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。 硬过滤复核：缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。",
+            "manual_review_items": [
+              "缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。"
+            ],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 4,
+            "unit_id": "jlul_law_2026_hlj",
+            "university_name": "吉林大学样例",
+            "admission_unit": "法学组",
+            "city": "",
+            "major_or_group": "法学组",
+            "category": "备选",
+            "admission_risk": "S1",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "优势：调剂风险 T1；专业在偏好列表中考生位次弱于近年最宽松录取位次，录取风险较高。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+          "当前候选池缺少稳层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "有明确城市偏好或家庭就近要求"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "公职路径方案",
+        "strategy_type": "public_sector",
+        "strategy_description": "优先支持公务员/选调/教师/医疗公职路径的院校专业组合。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "hrbnu_chinese_2026",
+            "university_name": "哈尔滨师范大学样例",
+            "admission_unit": "汉语言文学组",
+            "city": "",
+            "major_or_group": "汉语言文学组",
+            "category": "备选",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；专业在偏好列表中考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "不可作为保底：调剂风险不满足保底要求。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "hlju_law_2026",
+            "university_name": "黑龙江大学样例",
+            "admission_unit": "法学组",
+            "city": "",
+            "major_or_group": "法学组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T1考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 3,
+            "unit_id": "hrbnu_pa_2026",
+            "university_name": "哈尔滨师范大学样例",
+            "admission_unit": "公共管理与思政组",
+            "city": "",
+            "major_or_group": "公共管理与思政组",
+            "category": "保",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：专业在偏好列表中；费用明显低于预算考生位次明显优于近年最严录取位次，具备保底候选基础。硬过滤命中：admission_charter_missing",
+            "risk_warning": "不可作为保底：缺少招生章程来源，保底判断基于有限数据（低置信度），获得章程后需复核调剂范围与体检限制。 需复核：缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。 硬过滤复核：缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。",
+            "manual_review_items": [
+              "缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。"
+            ],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          },
+          {
+            "order": 4,
+            "unit_id": "jlul_law_2026_hlj",
+            "university_name": "吉林大学样例",
+            "admission_unit": "法学组",
+            "city": "",
+            "major_or_group": "法学组",
+            "category": "备选",
+            "admission_risk": "S1",
+            "adjustment_risk": "T1",
+            "recommendation_reason": "优势：调剂风险 T1；专业在偏好列表中考生位次弱于近年最宽松录取位次，录取风险较高。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hlj_2026",
+              "src_province_policy_hlj_2026",
+              "src_historical_rank_hlj_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+          "当前候选池缺少稳层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "目标公务员、选调生、教师编制、医疗事业单位"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      }
+    ],
+    "key_risk_warnings": [
+      "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+      "当前候选池缺少稳层志愿，需要补充招生单元或人工复核。"
+    ],
+    "fallback_guidance": {
+      "current_batch": "本科批",
+      "mechanism": "平行志愿投档规则下，每批次只有一次投档机会。若被退档（未达专业录取线且不服从调剂），可参加本批次征集志愿，或进入下一批次录取（如有）。",
+      "at_risk_volunteer_count": 0,
+      "has_real_safety": true,
+      "volatile_unit_count": 1,
+      "summary": "当前方案有0个纯冲刺志愿，已配置真实保底。 1个招生单元历史位次波动较大（大小年风险）。",
+      "supplementary_checklist": [
+        "查阅本省本科批征集志愿的公告时间和渠道（省教育考试院官网/官方小程序）。",
+        "征集志愿院校多为同批次计划未完成的学校，可选空间有限，应提前收集备选名单。",
+        "不服从调剂被退档后，不得再次投档本批次的同一院校（非征集场次）。",
+        "若本批次全部落空，确认是否还有下一批次可报，并提前准备下一批次院校候选清单。"
+      ]
+    },
+    "final_review_checklist": [
+      "核对所有招生单元是否绑定当年官方招生计划。",
+      "核对所有保底项是否同时满足录取风险和调剂风险要求。",
+      "核对专业组内是否存在考生绝对排斥专业。",
+      "核对服从调剂范围是否含绝对排斥专业，确认退档风险已向家庭说明。",
+      "核对历史位次波动较大（大小年）的招生单元，不得仅凭单年数据判断录取概率。",
+      "提前了解本批次征集志愿的时间和渠道，若批次内未能录取应立即关注征集志愿公告。",
+      "核对报告文本不得出现录取承诺。"
+    ],
+    "source_ids": [
+      "src_admission_plan_hlj_2026",
+      "src_historical_rank_hlj_2023_2025",
+      "src_province_policy_hlj_2026"
+    ]
+  },
+  "explanation_result": {
+    "case_id": "test_history_civil_001",
+    "strategy_explanation": "根据考生偏好（保守）和目标方向（法学、汉语言文学、公共管理类），结合职业目标（公务员、事业单位、国企），生成以下候选方案：保底优先方案、就业优先方案、学校平台方案、专业优先方案、城市优先方案、公职路径方案。",
+    "unit_explanations": [
+      {
+        "unit_id": "hlju_law_2026",
+        "university_name": "黑龙江大学样例",
+        "major_or_group": "法学组",
+        "category": "保",
+        "recommendation_reason": "考生位次优于近年最严录取位次，基础录取风险较低。",
+        "admission_risk_explanation": "录取风险：稳妥（S4）。风险依据：考生位次优于近年最严录取位次，基础录取风险较低。；招生单元内专业整体可接受。",
+        "adjustment_risk_explanation": "调剂风险：低调剂风险（T1）。",
+        "fit_highlights": [
+          "adjustment_safety=9.0（调剂风险 T1）",
+          "personal_preference=9.0（专业在偏好列表中）",
+          "admission_safety=8.0（录取风险 S4（高置信度））"
+        ],
+        "concerns": [],
+        "data_limitations": [],
+        "source_citations": {}
+      },
+      {
+        "unit_id": "hrbnu_chinese_2026",
+        "university_name": "哈尔滨师范大学样例",
+        "major_or_group": "汉语言文学组",
+        "category": "备选",
+        "recommendation_reason": "考生位次明显优于近年最严录取位次，具备保底候选基础。",
+        "admission_risk_explanation": "录取风险：保底（S5）。风险依据：考生位次明显优于近年最严录取位次，具备保底候选基础。；存在专业调剂，需结合组内专业接受度判断。",
+        "adjustment_risk_explanation": "调剂风险：中调剂风险（T2）。不可用作保底：调剂风险不满足保底要求。",
+        "fit_highlights": [
+          "admission_safety=9.0（录取风险 S5（高置信度））",
+          "personal_preference=9.0（专业在偏好列表中）",
+          "family_fit=8.0（费用明显低于预算）"
+        ],
+        "concerns": [],
+        "data_limitations": [],
+        "source_citations": {}
+      },
+      {
+        "unit_id": "jlul_law_2026_hlj",
+        "university_name": "吉林大学样例",
+        "major_or_group": "法学组",
+        "category": "备选",
+        "recommendation_reason": "考生位次弱于近年最宽松录取位次，录取风险较高。",
+        "admission_risk_explanation": "录取风险：极高风险（S1）。历史录取位次波动较大（波动系数0.12，最宽松与最严差值700），存在大小年风险，当年预测参考价值有限。历史位次变异系数为 0.12，建议参考3年以上位次趋势，不得仅凭单年数据判断。风险依据：考生位次弱于近年最宽松录取位次，录取风险较高。；历史录取位次波动较大（波动系数0.12，最宽松与最严差值700），存在大小年风险，当年预测参考价值有限。；招生单元内专业整体可接受。",
+        "adjustment_risk_explanation": "调剂风险：低调剂风险（T1）。",
+        "fit_highlights": [
+          "adjustment_safety=9.0（调剂风险 T1）",
+          "personal_preference=9.0（专业在偏好列表中）",
+          "family_fit=8.0（费用明显低于预算）"
+        ],
+        "concerns": [
+          "admission_safety偏低（1.0）：录取风险 S1（高置信度）"
+        ],
+        "data_limitations": [],
+        "source_citations": {}
+      },
+      {
+        "unit_id": "hrbnu_pa_2026",
+        "university_name": "哈尔滨师范大学样例",
+        "major_or_group": "公共管理与思政组",
+        "category": "保",
+        "recommendation_reason": "考生位次明显优于近年最严录取位次，具备保底候选基础。",
+        "admission_risk_explanation": "录取风险：保底（S5）。风险依据：考生位次明显优于近年最严录取位次，具备保底候选基础。；存在专业调剂，需结合组内专业接受度判断。",
+        "adjustment_risk_explanation": "调剂风险：中调剂风险（T2）。不可用作保底：缺少招生章程来源，保底判断基于有限数据（低置信度），获得章程后需复核调剂范围与体检限制。",
+        "fit_highlights": [
+          "personal_preference=9.0（专业在偏好列表中）",
+          "family_fit=8.0（费用明显低于预算）",
+          "admission_safety=7.0（录取风险 S5（低置信度：数据或章程不足，-2分惩罚））"
+        ],
+        "concerns": [
+          "需复核：缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。"
+        ],
+        "data_limitations": [
+          "⚠️ 低置信度：招生章程未找到（调剂规则及体检限制未知），建议补充数据后再决策。"
+        ],
+        "source_citations": {}
+      }
+    ],
+    "excluded_unit_explanations": [],
+    "volatile_unit_notes": [
+      "【吉林大学样例 法学组】历史录取位次波动较大（波动系数0.12，最宽松与最严差值700），存在大小年风险，当年预测参考价值有限。"
+    ],
+    "final_notes": "当前方案有0个纯冲刺志愿，已配置真实保底。 1个招生单元历史位次波动较大（大小年风险）。",
+    "generated_by": "decision_engine.explanation_builder"
+  },
+  "final_review": {
+    "passed": true,
+    "blocking_issues": [],
+    "high_risk_issues": [
+      "保底优先方案 缺少冲层志愿。",
+      "保底优先方案 缺少稳层志愿。",
+      "保底优先方案 中 hrbnu_pa_2026 调剂风险(T2)不满足常规保底要求。 因缺少招生章程，调剂风险为保守默认值，允许在低置信度下作为保底候选。",
+      "就业优先方案 缺少冲层志愿。",
+      "就业优先方案 缺少稳层志愿。",
+      "就业优先方案 中 hrbnu_pa_2026 调剂风险(T2)不满足常规保底要求。 因缺少招生章程，调剂风险为保守默认值，允许在低置信度下作为保底候选。",
+      "学校平台方案 缺少冲层志愿。",
+      "学校平台方案 缺少稳层志愿。",
+      "学校平台方案 中 hrbnu_pa_2026 调剂风险(T2)不满足常规保底要求。 因缺少招生章程，调剂风险为保守默认值，允许在低置信度下作为保底候选。",
+      "专业优先方案 缺少冲层志愿。",
+      "专业优先方案 缺少稳层志愿。",
+      "专业优先方案 中 hrbnu_pa_2026 调剂风险(T2)不满足常规保底要求。 因缺少招生章程，调剂风险为保守默认值，允许在低置信度下作为保底候选。",
+      "城市优先方案 缺少冲层志愿。",
+      "城市优先方案 缺少稳层志愿。",
+      "城市优先方案 中 hrbnu_pa_2026 调剂风险(T2)不满足常规保底要求。 因缺少招生章程，调剂风险为保守默认值，允许在低置信度下作为保底候选。",
+      "公职路径方案 缺少冲层志愿。",
+      "公职路径方案 缺少稳层志愿。",
+      "公职路径方案 中 hrbnu_pa_2026 调剂风险(T2)不满足常规保底要求。 因缺少招生章程，调剂风险为保守默认值，允许在低置信度下作为保底候选。",
+      "hrbnu_pa_2026 can_be_safety=true 但调剂风险为 T2。 缺少招生章程，调剂风险为保守默认值（低置信度）。"
+    ],
+    "data_gaps": [],
+    "manual_review_items": [
+      "hrbnu_pa_2026: 缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。"
+    ],
+    "revision_suggestions": []
+  },
+  "summary": {
+    "candidate_valid": true,
+    "sources_valid": true,
+    "admission_unit_count": 4,
+    "excluded_count": 0,
+    "final_plan_blocked_count": 0,
+    "safety_candidate_count": 2,
+    "manual_review_count": 1,
+    "plan_count": 6,
+    "total_strategy_count": 6,
+    "volunteer_plan_schema_error_count": 0,
+    "final_review_passed": true,
+    "final_review_blocking_count": 0,
+    "scored_unit_count": 4,
+    "major_exit_kb_gap_count": 0,
+    "explanation_unit_count": 4,
+    "explanation_excluded_count": 0,
+    "volatile_unit_note_count": 1
+  }
+}

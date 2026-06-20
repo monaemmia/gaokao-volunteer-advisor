@@ -19,7 +19,7 @@ import argparse
 import json
 from typing import Any
 
-from .common import ROOT, load_data, validate_schema, write_json
+from .common import ROOT, list_from_payload, load_data, validate_schema, write_json
 
 
 # ── Built-in major knowledge base ──────────────────────────────────────────────
@@ -259,7 +259,7 @@ _MAJOR_KB: list[dict[str, Any]] = [
         },
     },
     {
-        "keywords": ["护理学", "护理类", "助产学"],
+        "keywords": ["护理学", "护理类", "助产学", "护理", "助产"],  # covers 专科"护理"
         "discipline_gate": "理工",
         "study_profile": {
             "ability_tags": ["biology_high", "stress_high", "communication_high"],
@@ -324,6 +324,261 @@ _MAJOR_KB: list[dict[str, Any]] = [
             "alternatives": ["化学工程与工艺", "电气工程及其自动化", "机械工程"],
         },
     },
+    # ── 专科层次补充条目 ──────────────────────────────────────────────────────────
+    {
+        "keywords": [
+            "医学检验技术", "医学影像技术", "口腔医学技术", "眼视光技术",
+            "卫生检验与检疫", "医疗设备应用技术", "医学美容技术",
+        ],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["biology_high", "chemistry_high"],
+            "learning_notes": "医学基础+技术方向课程；临床实习轮转，取执照后方能上岗独立操作。",
+            "lab_required": True,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["hospital_tech", "hospital_clinical"],
+            "representative_exits": ["医院检验科/放射科/口腔科", "社区卫生中心", "第三方检测机构", "医疗器械企业"],
+            "undergraduate_employability": "strong",
+            "career_notes": "专科即可入职，医院岗位竞争以公立医院为主；取执照后晋升空间稳定，薪资与职称挂钩。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": ["undergraduate_employment_strong", "license_dependent"],
+            "postgraduate_dependency": "low",
+            "school_dependency": "low",
+            "city_dependency": "medium",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": ["medical_major_confusion"],
+            "adjustment_regret_risk": "medium",
+            "risk_notes": "需确认考生接受医院技术岗（检验/影像/口腔），区别于临床医师路径。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "目标医院技术岗，接受轮班，不排斥血液/放射/口腔场景，家庭要求快速就业。",
+            "not_recommended_conditions": "排斥医疗场景；只想做临床医生（需选临床医学5年制）。",
+            "alternatives": ["护理", "健康服务与管理", "预防医学"],
+        },
+    },
+    {
+        "keywords": [
+            "药学", "中药学", "药品生产技术", "药品质量与安全", "中药制药技术", "药物制剂技术",
+        ],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["chemistry_high", "biology_high"],
+            "learning_notes": "药理学、药物分析、药剂学；实验和GMP实习为主。",
+            "lab_required": True,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["hospital_tech", "manufacturing_tech"],
+            "representative_exits": ["医院药剂科", "药店/连锁药房", "制药企业质检岗", "医药代表（不推荐）"],
+            "undergraduate_employability": "medium",
+            "career_notes": "专科就业面广但薪资中等；医院药剂岗位竞争激烈，药房和制药企业是主要去向；执业药师证含金量高。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": ["license_dependent"],
+            "postgraduate_dependency": "low",
+            "school_dependency": "low",
+            "city_dependency": "medium",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": [],
+            "adjustment_regret_risk": "low",
+            "risk_notes": "专科药学出口稳定，执业药师备考可显著提升竞争力。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "目标医院药剂科或医药行业，接受化学实验，家庭要求稳定就业。",
+            "not_recommended_conditions": "排斥化学实验；期望薪资较高且不愿备考执业药师。",
+            "alternatives": ["医学检验技术", "中药学", "健康服务与管理"],
+        },
+    },
+    {
+        "keywords": [
+            "康复治疗技术", "康复", "运动康复", "听力与言语康复技术",
+            "中医康复技术", "针灸推拿", "推拿",
+        ],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["biology_high", "communication_high"],
+            "learning_notes": "基础医学、康复评定、运动治疗、作业治疗；大量临床实习。",
+            "lab_required": True,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["hospital_tech", "hospital_clinical"],
+            "representative_exits": ["医院康复科", "康复诊所", "养老机构", "体育运动队", "社区卫生中心"],
+            "undergraduate_employability": "strong",
+            "career_notes": "需求随老龄化增长，就业率高；薪资与技能证书挂钩，持证后发展空间稳定。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": ["undergraduate_employment_strong", "license_dependent"],
+            "postgraduate_dependency": "low",
+            "school_dependency": "low",
+            "city_dependency": "medium",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": [],
+            "adjustment_regret_risk": "low",
+            "risk_notes": "行业需求上升，专科即可就业，调剂接受度较好。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "接受与患者长期互动，有体力，目标医疗/养老/康复机构。",
+            "not_recommended_conditions": "排斥临床体力工作；只接受坐班办公室环境。",
+            "alternatives": ["护理", "医学检验技术", "健康服务与管理"],
+        },
+    },
+    {
+        "keywords": [
+            "发电厂及电力系统", "供用电技术", "电力系统自动化", "电力系统继电保护",
+            "输配电工程技术", "新能源装备技术", "水电站机电设备与自动化", "电气自动化技术",
+        ],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["physics_high", "math_high"],
+            "learning_notes": "电路基础、电力系统运行、继电保护、变配电运维；大量现场实习。",
+            "lab_required": True,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["power_grid", "state_owned_enterprise", "manufacturing_tech"],
+            "representative_exits": [
+                "国家电网/南方电网运维班组", "发电集团运行岗", "水电站/变电站运维",
+                "新能源发电场运维", "供电局",
+            ],
+            "undergraduate_employability": "strong",
+            "career_notes": "专科就业率极高，国家电网/南方电网大量招收专科运维人员；岗位稳定，薪资与工龄挂钩，适合长期留守。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": ["undergraduate_employment_strong"],
+            "postgraduate_dependency": "low",
+            "school_dependency": "low",
+            "city_dependency": "low",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": [],
+            "adjustment_regret_risk": "low",
+            "risk_notes": "工作岗位多在站所/现场，需接受值班轮班和野外驻守环境。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "目标电网运维岗，接受现场/变电站/夜班环境，稳定优先。",
+            "not_recommended_conditions": "排斥野外现场；只接受城市坐班；对轮班有强排斥。",
+            "alternatives": ["电气自动化技术", "机电一体化技术", "新能源装备技术"],
+        },
+    },
+    {
+        "keywords": [
+            "数控技术", "机电一体化技术", "智能制造装备技术", "新能源汽车技术",
+            "汽车检测与维修技术", "机械制造与自动化", "工业机器人技术",
+        ],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["physics_high", "math_high"],
+            "learning_notes": "机械制图、数控编程、PLC、机器人操作；大量车间实训。",
+            "lab_required": True,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["manufacturing_tech", "enterprise_tech"],
+            "representative_exits": ["制造业技术岗（数控操机/编程）", "汽车4S店技师", "新能源车维修", "工业机器人调试", "自动化设备维护"],
+            "undergraduate_employability": "strong",
+            "career_notes": "专科即可入行，制造业需求量大；新能源汽车方向近年需求快速增长；薪资与技能等级和工厂层次相关。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": ["undergraduate_employment_strong"],
+            "postgraduate_dependency": "low",
+            "school_dependency": "low",
+            "city_dependency": "medium",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": [],
+            "adjustment_regret_risk": "low",
+            "risk_notes": "需接受车间/工厂环境；技能证书（数控中级工/电工证）对就业有显著加分。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "接受工厂环境，动手能力强，目标制造业技术岗或汽车行业。",
+            "not_recommended_conditions": "强排斥工厂/车间；只接受写字楼坐班工作。",
+            "alternatives": ["电气自动化技术", "发电厂及电力系统", "工业机器人技术"],
+        },
+    },
+    {
+        "keywords": [
+            "学前教育", "幼儿教育", "幼师",
+        ],
+        "discipline_gate": "文史",
+        "study_profile": {
+            "ability_tags": ["communication_high"],
+            "learning_notes": "学前心理、儿童文学、音乐/美术/体育基础课；实习在幼儿园。",
+            "lab_required": False,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["public_sector", "enterprise_tech"],
+            "representative_exits": ["公立幼儿园教师（考编）", "私立幼儿园", "早教机构", "儿童培训机构"],
+            "undergraduate_employability": "strong",
+            "career_notes": "需求量大但薪资分化大：公办编制较稳定，私立幼儿园流动性高；考编难度因城市而异。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": ["license_dependent"],
+            "postgraduate_dependency": "low",
+            "school_dependency": "low",
+            "city_dependency": "medium",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": ["lifestyle_impact_high"],
+            "adjustment_regret_risk": "high",
+            "risk_notes": "调剂进入需确认考生接受幼儿日常互动强度；薪资与公私立差异大。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "喜爱与幼儿互动，目标公立幼儿园编制，可接受考编竞争。",
+            "not_recommended_conditions": "排斥儿童/嘈杂环境；对薪资期望较高且无编制意愿。",
+            "alternatives": ["护理", "社区管理与服务", "健康服务与管理"],
+        },
+    },
+    {
+        "keywords": [
+            "计算机应用技术", "大数据技术", "软件技术", "云计算技术与应用",
+            "移动应用开发", "网络技术", "信息安全技术应用", "人工智能技术应用",
+        ],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["math_high", "programming_high"],
+            "learning_notes": "编程语言、数据库、网络、云平台；以实训项目为主，与本科计算机深度理论要求有差异。",
+            "lab_required": False,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["internet_tech", "enterprise_tech"],
+            "representative_exits": ["软件开发初级岗", "运维/测试", "数据采集/处理", "企业IT支持"],
+            "undergraduate_employability": "medium",
+            "career_notes": "专科计算机就业竞争激烈，需与本科生竞争；技能+项目经验比学历更重要；头部大厂难进，中小企业门槛较低。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": ["school_dependency_high"],
+            "postgraduate_dependency": "low",
+            "school_dependency": "medium",
+            "city_dependency": "high",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": ["hot_name_weak_training"],
+            "adjustment_regret_risk": "medium",
+            "risk_notes": "专科IT就业质量与学校实训条件强相关；需确认学校有实质性项目实训资源。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "有编程兴趣，接受持续自学，目标中小软件企业或运维测试岗。",
+            "not_recommended_conditions": "无编程兴趣；期望凭学历找到头部大厂岗位（专科竞争力不足）。",
+            "alternatives": ["数控技术", "电气自动化技术", "工业机器人技术"],
+        },
+    },
+    # ── 文史/综合类补充 ────────────────────────────────────────────────────────
     {
         "keywords": ["法学"],
         "discipline_gate": "文史",
@@ -357,8 +612,403 @@ _MAJOR_KB: list[dict[str, Any]] = [
             "alternatives": ["行政管理", "公共事业管理", "工商管理"],
         },
     },
+    {
+        "keywords": ["食品科学与工程", "食品质量与安全", "食品科学"],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["chemistry_high", "biology_high"],
+            "learning_notes": "食品化学、微生物学、食品工艺学、食品分析检测；实验和工厂实习为主。",
+            "lab_required": True,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["manufacturing_tech", "public_sector"],
+            "representative_exits": ["食品企业质检/研发", "市场监督管理部门", "第三方检测机构", "卫生检疫"],
+            "undergraduate_employability": "medium",
+            "career_notes": "本科就业中等，食品/质检行业需求稳定；考公市场监管岗位可报。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": [],
+            "postgraduate_dependency": "low",
+            "school_dependency": "medium",
+            "city_dependency": "low",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": [],
+            "adjustment_regret_risk": "low",
+            "risk_notes": "食品行业需求基本稳定，但高端研发岗位较少。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "目标食品行业质检/研发/考公市场监管方向，接受工厂/实验室环境。",
+            "not_recommended_conditions": "期望互联网/IT行业高薪；排斥实验室和工厂环境。",
+            "alternatives": ["化学工程与工艺", "生物工程", "药学"],
+        },
+    },
+    {
+        "keywords": ["教育技术学", "教育技术"],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["programming_high", "communication_high"],
+            "learning_notes": "教育学基础、多媒体技术、教学设计、编程基础；偏教育+IT交叉。",
+            "lab_required": False,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["public_sector", "enterprise_tech"],
+            "representative_exits": ["中小学信息技术教师", "教育科技企业", "在线教育平台", "企业培训部门"],
+            "undergraduate_employability": "weak",
+            "career_notes": "本科就业弱，需读研或主动转向IT方向提升竞争力；师范院校路径略优。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": ["postgraduate_value_high"],
+            "postgraduate_dependency": "medium",
+            "school_dependency": "medium",
+            "city_dependency": "medium",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": ["ordinary_university_caution"],
+            "adjustment_regret_risk": "medium",
+            "risk_notes": "非师范院校雇主认可度低；需主动积累IT技能弥补专业定位模糊。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "接受教育行业，同时有编程兴趣，目标教育技术产品开发或教师。",
+            "not_recommended_conditions": "非师范院校且无编程兴趣；期望本科即高薪就业。",
+            "alternatives": ["计算机科学与技术", "软件工程", "信息管理与信息系统"],
+        },
+    },
+    {
+        "keywords": ["测绘工程", "测绘类", "遥感"],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["math_high", "physics_high"],
+            "learning_notes": "测量学、GPS/GIS、遥感、工程制图；大量外业实习。",
+            "lab_required": True,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["manufacturing_tech", "state_owned_enterprise", "public_sector"],
+            "representative_exits": ["测绘院/勘测设计院", "自然资源局", "基建国企", "GIS/遥感企业"],
+            "undergraduate_employability": "medium",
+            "career_notes": "本科就业中等，基建/测绘院为主要去向；外业工作比重大，工作环境较艰苦。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": [],
+            "postgraduate_dependency": "low",
+            "school_dependency": "medium",
+            "city_dependency": "low",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": ["lifestyle_impact_high"],
+            "adjustment_regret_risk": "medium",
+            "risk_notes": "外业（野外测量）占比较高，需确认考生接受户外工作环境；测绘院编制竞争大。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "接受野外测量/户外工作，目标测绘院/基建国企/自然资源部门。",
+            "not_recommended_conditions": "只接受室坐班；体力较差或排斥户外工作。",
+            "alternatives": ["土木工程", "地理信息科学", "工程管理"],
+        },
+    },
+    {
+        "keywords": ["汉语言文学", "中文"],
+        "discipline_gate": "文史",
+        "study_profile": {
+            "ability_tags": ["expression_high", "communication_high"],
+            "learning_notes": "古代文学、现代汉语、写作、文学理论；阅读和写作量大。",
+            "lab_required": False,
+            "internship_required": False,
+        },
+        "career_profile": {
+            "exit_tags": ["public_sector"],
+            "representative_exits": ["考公（文秘/宣传岗）", "中小学语文教师", "新闻媒体/编辑", "企业文化宣传"],
+            "undergraduate_employability": "medium",
+            "career_notes": "考公/教师/文秘为主要出路；考研中等依赖；万金油专业但竞争大。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": [],
+            "postgraduate_dependency": "medium",
+            "school_dependency": "medium",
+            "city_dependency": "medium",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": ["ordinary_university_caution"],
+            "adjustment_regret_risk": "medium",
+            "risk_notes": "就业面广但深度有限；普通院校竞争力弱，需结合考公或教师资格证规划。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "明确考公/教师/文秘方向，写作和表达能力较好。",
+            "not_recommended_conditions": "期望高薪技术岗；阅读和写作能力弱。",
+            "alternatives": ["新闻学", "法学", "行政管理"],
+        },
+    },
+    {
+        "keywords": ["公共管理", "公共事业管理", "行政管理"],
+        "discipline_gate": "文史",
+        "study_profile": {
+            "ability_tags": ["expression_high", "communication_high"],
+            "learning_notes": "管理学基础、公共政策、行政法、人力资源管理；理论为主。",
+            "lab_required": False,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["public_sector"],
+            "representative_exits": ["考公考编", "政府/事业单位文职", "社区管理", "企业行政/HR"],
+            "undergraduate_employability": "weak",
+            "career_notes": "考公导向专业，本科就业弱；非考公路径企业竞争力有限。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": ["postgraduate_value_high"],
+            "postgraduate_dependency": "medium",
+            "school_dependency": "high",
+            "city_dependency": "high",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": ["ordinary_university_caution"],
+            "adjustment_regret_risk": "high",
+            "risk_notes": "非985/211平台就业竞争力弱；如果不考公，职业路径模糊。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "明确考公考编目标，学校平台较高，接受体制内文职工作。",
+            "not_recommended_conditions": "不想考公考编；学校层级低；期望企业高薪。",
+            "alternatives": ["法学", "汉语言文学", "工商管理"],
+        },
+    },
+    {
+        "keywords": ["思想政治教育", "思政"],
+        "discipline_gate": "文史",
+        "study_profile": {
+            "ability_tags": ["expression_high", "communication_high"],
+            "learning_notes": "马克思主义理论、政治学、教育学、伦理学；理论和写作为主。",
+            "lab_required": False,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["public_sector"],
+            "representative_exits": ["中小学政治教师", "考公（党政/宣传岗）", "高校辅导员", "党校"],
+            "undergraduate_employability": "medium",
+            "career_notes": "教师/考公/辅导员为三大出口；就业中等，政策导向下需求稳定。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": [],
+            "postgraduate_dependency": "medium",
+            "school_dependency": "medium",
+            "city_dependency": "medium",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": [],
+            "adjustment_regret_risk": "medium",
+            "risk_notes": "出口较为明确但选择面窄；非师范院校需主动争取教师资格证。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "目标中小学政治教师/考公/辅导员，接受体制内工作环境。",
+            "not_recommended_conditions": "排斥体制内工作；期望企业高薪；对政治理论无兴趣。",
+            "alternatives": ["行政管理", "汉语言文学", "法学"],
+        },
+    },
+    {
+        "keywords": ["电子信息工程", "电子信息类"],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["math_high", "physics_high"],
+            "learning_notes": "电路分析、信号处理、嵌入式系统、通信原理；实验和项目开发为主。",
+            "lab_required": True,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["manufacturing_tech", "enterprise_tech"],
+            "representative_exits": ["电子制造企业（华为/中兴/大疆）", "通信运营商", "嵌入式/硬件工程师", "集成电路设计公司"],
+            "undergraduate_employability": "strong",
+            "career_notes": "本科就业强，电子/通信/芯片等行业需求旺盛；211以上平台优质岗位更多。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": [],
+            "postgraduate_dependency": "low",
+            "school_dependency": "medium",
+            "city_dependency": "high",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": [],
+            "adjustment_regret_risk": "low",
+            "risk_notes": "行业需求大，电子/通信/芯片/物联网多方向。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "数理基础好，对电子硬件、嵌入式开发、通信系统感兴趣。",
+            "not_recommended_conditions": "排斥硬件和电路实验；仅对纯软件开发感兴趣。",
+            "alternatives": ["通信工程", "自动化", "计算机科学与技术"],
+        },
+    },
+    {
+        "keywords": ["通信工程", "通信类"],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["math_high", "physics_high"],
+            "learning_notes": "信号与系统、通信原理、电磁场、网络技术；理论和实验并重。",
+            "lab_required": True,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["manufacturing_tech", "enterprise_tech", "state_owned_enterprise"],
+            "representative_exits": ["通信设备商（华为/中兴/爱立信）", "三大运营商", "互联网公司网络工程岗", "军工/研究所通信岗"],
+            "undergraduate_employability": "strong",
+            "career_notes": "本科就业强，通信行业是国家级基础设施行业，需求稳定。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": [],
+            "postgraduate_dependency": "low",
+            "school_dependency": "medium",
+            "city_dependency": "high",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": [],
+            "adjustment_regret_risk": "low",
+            "risk_notes": "行业周期性较弱，5G/6G持续投入；但需关注就业城市分布（集中在深圳/北京/南京/成都）。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "数理基础好，对通信技术/网络架构感兴趣，能接受硬件课程。",
+            "not_recommended_conditions": "排斥硬件和电磁场课程；期望纯软件开发职业。",
+            "alternatives": ["电子信息工程", "计算机科学与技术", "自动化"],
+        },
+    },
+    {
+        "keywords": ["化学", "化学类"],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["chemistry_high", "math_high"],
+            "learning_notes": "无机化学、有机化学、分析化学、物理化学；大量实验课程。",
+            "lab_required": True,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["public_sector"],
+            "representative_exits": ["中学化学教师", "化工企业检测/研发", "环境监测站", "质监/药监部门"],
+            "undergraduate_employability": "weak",
+            "career_notes": "本科就业弱，主要出路为教师或化工企业基础岗；读研后研发/药企方向提升明显。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": ["postgraduate_value_high"],
+            "postgraduate_dependency": "high",
+            "school_dependency": "high",
+            "city_dependency": "medium",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": ["ordinary_university_caution"],
+            "adjustment_regret_risk": "medium",
+            "risk_notes": "纯化学专业不读研就业面窄；实验室安全风险需注意。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "计划读研读博、目标科研/教师/化工研发，对化学有强烈兴趣。",
+            "not_recommended_conditions": "必须本科就业且期望高薪；排斥实验室和化学试剂。",
+            "alternatives": ["化学工程与工艺", "药学", "材料科学与工程"],
+        },
+    },
+    {
+        "keywords": ["化学工程与工艺", "化学工程", "化工与制药类"],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["chemistry_high", "math_high"],
+            "learning_notes": "化工原理、反应工程、分离过程、化工设计；实验+工厂实习。",
+            "lab_required": True,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["manufacturing_tech", "state_owned_enterprise"],
+            "representative_exits": ["石化/炼化央企", "新能源材料企业", "医药化工", "环保工程公司"],
+            "undergraduate_employability": "medium",
+            "career_notes": "本科就业中等，石化/材料/医药等行业需求大；工厂环境为主。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": [],
+            "postgraduate_dependency": "low",
+            "school_dependency": "medium",
+            "city_dependency": "low",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": ["lifestyle_impact_high"],
+            "adjustment_regret_risk": "medium",
+            "risk_notes": "工厂/化工厂工作环境较艰苦，城市多偏远；需接受倒班。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "接受工厂/化工园区工作环境，目标石化/材料/制药央企。",
+            "not_recommended_conditions": "排斥工厂和化工环境；期望互联网/IT高薪。",
+            "alternatives": ["材料科学与工程", "药学", "环境工程"],
+        },
+    },
+    {
+        "keywords": ["数学与应用数学", "数学类"],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["math_high", "programming_high"],
+            "learning_notes": "数学分析、高等代数、概率论、数值计算；理论为主，部分编程。",
+            "lab_required": False,
+            "internship_required": False,
+        },
+        "career_profile": {
+            "exit_tags": ["enterprise_tech", "public_sector"],
+            "representative_exits": ["IT/金融/量化（转计算机/算法岗）", "中学数学教师", "政府/统计局", "继续深造读研读博"],
+            "undergraduate_employability": "medium",
+            "career_notes": "本科就业中等，需主动转计算机/金融/数据分析方向；纯数学岗极少。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": ["postgraduate_value_high"],
+            "postgraduate_dependency": "medium",
+            "school_dependency": "high",
+            "city_dependency": "high",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": ["ordinary_university_caution"],
+            "adjustment_regret_risk": "medium",
+            "risk_notes": "无编程基础仅学数学就业受限；普通院校需主动辅修计算机。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "数理基础极好，计划读研转AI/金融/计算机方向，或目标中学教师。",
+            "not_recommended_conditions": "只接受纯数学研究且不想读博；期望本科即高薪。",
+            "alternatives": ["计算机科学与技术", "统计学", "信息与计算科学"],
+        },
+    },
+    {
+        "keywords": ["地质类", "地质工程", "资源勘查工程", "勘查"],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["physics_high", "chemistry_high"],
+            "learning_notes": "矿物学、岩石学、构造地质、勘查技术；野外实习占比高。",
+            "lab_required": True,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["manufacturing_tech", "state_owned_enterprise"],
+            "representative_exits": ["地质勘查院", "矿业央企", "自然资源部门", "工程勘察企业"],
+            "undergraduate_employability": "medium",
+            "career_notes": "本科就业中等偏弱，野外工作时间多；资源型地区和央企为主。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": [],
+            "postgraduate_dependency": "low",
+            "school_dependency": "high",
+            "city_dependency": "low",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": ["lifestyle_impact_high"],
+            "adjustment_regret_risk": "medium",
+            "risk_notes": "野外作业占比高，工作环境艰苦；行业受资源周期影响。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "接受野外勘查工作环境，目标矿业/地勘国企或自然资源部门。",
+            "not_recommended_conditions": "排斥野外和现场工作；期望城市坐班；体力较差。",
+            "alternatives": ["采矿工程", "土木工程", "测绘工程"],
+        },
+    },
 ]
-
 
 def _find_kb_entry(major_name: str, major_category: str = "") -> dict[str, Any] | None:
     """Find the best-matching knowledge-base entry for a given major name/category."""
@@ -553,7 +1203,6 @@ def main() -> int:
     elif args.input:
         payload = load_data(args.input)
         candidate = payload.get("candidate_profile")
-        from .common import list_from_payload
         units = list_from_payload(payload, "admission_units")
         result = {"results": analyze_units(units, candidate)}
     else:

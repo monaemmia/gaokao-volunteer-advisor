@@ -112,6 +112,13 @@ This is often the most important insight:
 
 See `../../shared/references/data_sources.md` — sections 5, 6.
 
+## Shared Resources
+
+| File | Purpose |
+|------|---------|
+| `../../shared/schemas/university_profile.schema.json` | University profile output schema |
+| `../../shared/references/university_profile_methodology.md` | University profile methodology |
+
 ## Boundaries
 
 - Do not assume a school's current status from memory — verify 双一流/985/211 status from official sources.

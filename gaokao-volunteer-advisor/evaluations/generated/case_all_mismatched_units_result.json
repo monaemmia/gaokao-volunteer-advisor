@@ -1,0 +1,1165 @@
+{
+  "case_id": "all_units_mismatched_edge_case",
+  "candidate_validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  },
+  "source_validation": {
+    "valid": true,
+    "source_count": 3,
+    "results": [
+      {
+        "source_id": "src_province_policy_hn_2026",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "source_id": "src_admission_plan_hn_2026",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "source_id": "src_historical_rank_hn_2023_2025",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      }
+    ]
+  },
+  "unit_schema_errors": {
+    "hunu_clinical_2026": [],
+    "hnust_nursing_2026": [],
+    "hnu_cs_2026": [],
+    "hnwl_cs_2026": []
+  },
+  "hard_filter_results": [
+    {
+      "unit_id": "hunu_clinical_2026",
+      "status": "exclude",
+      "failed_reasons": [
+        "考生选科不满足招生单元选科要求。",
+        "外语语种不满足招生要求。",
+        "考生不服从专业调剂，但该招生单元存在专业调剂；若专业分数不够将被退档，不得作为保底。"
+      ],
+      "review_required": [],
+      "matched_rules": [
+        "selected_subject_not_match",
+        "foreign_language_not_match",
+        "candidate_refused_adjustment"
+      ]
+    },
+    {
+      "unit_id": "hnust_nursing_2026",
+      "status": "exclude",
+      "failed_reasons": [
+        "考生选科不满足招生单元选科要求。",
+        "专业组或招生单元包含考生绝对排斥专业，不得作为保底。",
+        "招生单元内专业整体不符合考生偏好。",
+        "考生不服从专业调剂，但该招生单元存在专业调剂；若专业分数不够将被退档，不得作为保底。"
+      ],
+      "review_required": [],
+      "matched_rules": [
+        "selected_subject_not_match",
+        "group_contains_absolutely_rejected_major",
+        "group_all_majors_unacceptable",
+        "candidate_refused_adjustment"
+      ]
+    },
+    {
+      "unit_id": "hnu_cs_2026",
+      "status": "exclude",
+      "failed_reasons": [
+        "考生选科不满足招生单元选科要求。",
+        "考生不服从专业调剂，但该招生单元存在专业调剂；若专业分数不够将被退档，不得作为保底。"
+      ],
+      "review_required": [],
+      "matched_rules": [
+        "selected_subject_not_match",
+        "candidate_refused_adjustment"
+      ]
+    },
+    {
+      "unit_id": "hnwl_cs_2026",
+      "status": "pass",
+      "failed_reasons": [],
+      "review_required": [],
+      "matched_rules": []
+    }
+  ],
+  "risk_results": [
+    {
+      "unit_id": "hunu_clinical_2026",
+      "admission_risk": "S0",
+      "admission_risk_label": "禁止填报",
+      "adjustment_risk": "T1",
+      "adjustment_risk_label": "低调剂风险",
+      "confidence": "low",
+      "base_level": "S1",
+      "risk_tags": [
+        "all_majors_acceptable",
+        "hard_filter_exclude"
+      ],
+      "risk_reasons": [
+        "考生位次弱于近年最宽松录取位次，录取风险较高。",
+        "考生选科不满足招生单元选科要求。",
+        "外语语种不满足招生要求。",
+        "考生不服从专业调剂，但该招生单元存在专业调剂；若专业分数不够将被退档，不得作为保底。",
+        "招生单元内专业整体可接受。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 110000,
+        "strictest_min_rank": 40000,
+        "median_min_rank": 42000,
+        "loosest_min_rank": 45000,
+        "rank_gap_to_median": 68000,
+        "historical_records_count": 3,
+        "rank_variance_pct": 0.059,
+        "rank_range": 5000,
+        "is_volatile": false,
+        "volatile_warning": null,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.0,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": false,
+      "can_be_safety": false,
+      "not_as_safety_reasons": [],
+      "manual_review_items": [],
+      "out_of_province_warning": false,
+      "out_of_province_notes": null,
+      "source_ids": [
+        "src_admission_plan_hn_2026",
+        "src_province_policy_hn_2026",
+        "src_historical_rank_hn_2023_2025"
+      ]
+    },
+    {
+      "unit_id": "hnust_nursing_2026",
+      "admission_risk": "S0",
+      "admission_risk_label": "禁止填报",
+      "adjustment_risk": "T4",
+      "adjustment_risk_label": "不可接受",
+      "confidence": "low",
+      "base_level": "S1",
+      "risk_tags": [
+        "group_contains_absolutely_rejected_major",
+        "hard_filter_exclude"
+      ],
+      "risk_reasons": [
+        "考生位次弱于近年最宽松录取位次，录取风险较高。",
+        "考生选科不满足招生单元选科要求。",
+        "专业组或招生单元包含考生绝对排斥专业，不得作为保底。",
+        "招生单元内专业整体不符合考生偏好。",
+        "考生不服从专业调剂，但该招生单元存在专业调剂；若专业分数不够将被退档，不得作为保底。",
+        "招生单元包含考生绝对排斥专业。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 110000,
+        "strictest_min_rank": 100000,
+        "median_min_rank": 105000,
+        "loosest_min_rank": 108000,
+        "rank_gap_to_median": 5000,
+        "historical_records_count": 3,
+        "rank_variance_pct": 0.039,
+        "rank_range": 8000,
+        "is_volatile": false,
+        "volatile_warning": null,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.0,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": false,
+      "can_be_safety": false,
+      "not_as_safety_reasons": [
+        "招生单元包含考生绝对排斥专业。"
+      ],
+      "manual_review_items": [],
+      "out_of_province_warning": false,
+      "out_of_province_notes": null,
+      "source_ids": [
+        "src_admission_plan_hn_2026",
+        "src_province_policy_hn_2026",
+        "src_historical_rank_hn_2023_2025"
+      ]
+    },
+    {
+      "unit_id": "hnu_cs_2026",
+      "admission_risk": "S0",
+      "admission_risk_label": "禁止填报",
+      "adjustment_risk": "T2",
+      "adjustment_risk_label": "中调剂风险",
+      "confidence": "low",
+      "base_level": "S1",
+      "risk_tags": [
+        "hard_filter_exclude",
+        "has_adjustment"
+      ],
+      "risk_reasons": [
+        "考生位次弱于近年最宽松录取位次，录取风险较高。",
+        "历史录取位次呈逐年放宽趋势（差值5000），建议参考趋势而非历史均值预测录取风险。",
+        "考生选科不满足招生单元选科要求。",
+        "考生不服从专业调剂，但该招生单元存在专业调剂；若专业分数不够将被退档，不得作为保底。",
+        "存在专业调剂，需结合组内专业接受度判断。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 110000,
+        "strictest_min_rank": 20000,
+        "median_min_rank": 22000,
+        "loosest_min_rank": 25000,
+        "rank_gap_to_median": 88000,
+        "historical_records_count": 3,
+        "rank_variance_pct": 0.113,
+        "rank_range": 5000,
+        "is_volatile": false,
+        "volatile_warning": null,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.0,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": false,
+      "can_be_safety": false,
+      "not_as_safety_reasons": [],
+      "manual_review_items": [],
+      "out_of_province_warning": false,
+      "out_of_province_notes": null,
+      "source_ids": [
+        "src_admission_plan_hn_2026",
+        "src_province_policy_hn_2026",
+        "src_historical_rank_hn_2023_2025"
+      ]
+    },
+    {
+      "unit_id": "hnwl_cs_2026",
+      "admission_risk": "S4",
+      "admission_risk_label": "稳妥",
+      "adjustment_risk": "T0",
+      "adjustment_risk_label": "无调剂风险",
+      "confidence": "high",
+      "base_level": "S4",
+      "risk_tags": [
+        "no_adjustment"
+      ],
+      "risk_reasons": [
+        "考生位次优于近年最严录取位次，基础录取风险较低。",
+        "该招生单元无专业调剂或专业确定性较高。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 110000,
+        "strictest_min_rank": 125000,
+        "median_min_rank": 128000,
+        "loosest_min_rank": 130000,
+        "rank_gap_to_median": -18000,
+        "historical_records_count": 3,
+        "rank_variance_pct": 0.02,
+        "rank_range": 5000,
+        "is_volatile": false,
+        "volatile_warning": null,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.0,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": true,
+      "can_be_safety": true,
+      "not_as_safety_reasons": [],
+      "manual_review_items": [],
+      "out_of_province_warning": false,
+      "out_of_province_notes": null,
+      "source_ids": [
+        "src_admission_plan_hn_2026",
+        "src_province_policy_hn_2026",
+        "src_historical_rank_hn_2023_2025"
+      ]
+    }
+  ],
+  "fit_scores": [
+    {
+      "unit_id": "hunu_clinical_2026",
+      "strategy_type": "safety_first",
+      "detected_strategy": "safety_first",
+      "scores": {
+        "admission_safety": 0.0,
+        "adjustment_safety": 9.0,
+        "major_exit_fit": 5.0,
+        "personal_preference": 9.0,
+        "family_fit": 8.0,
+        "school_platform": 6.5,
+        "school_major_strength": 6.0,
+        "city_industry_fit": 5.0
+      },
+      "total_score": 5.3,
+      "per_strategy_scores": {
+        "safety_first": 5.3,
+        "employment_first": 4.6,
+        "school_platform": 5.38,
+        "major_first": 5.12,
+        "city_first": 4.45,
+        "public_sector": 4.35
+      },
+      "positive_factors": [
+        "调剂风险 T1",
+        "专业在偏好列表中",
+        "费用明显低于预算"
+      ],
+      "negative_factors": [
+        "录取风险 S0（低置信度：数据或章程不足，-2分惩罚）"
+      ],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S0（低置信度：数据或章程不足，-2分惩罚）",
+        "adjustment_safety": "调剂风险 T1",
+        "major_exit_fit": "无明确目标专业匹配信号",
+        "personal_preference": "专业在偏好列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知；保研率40%（高保研池）",
+        "school_major_strength": "偏好专业有专业实力支持",
+        "city_industry_fit": "城市/省份匹配：湖南"
+      }
+    },
+    {
+      "unit_id": "hnust_nursing_2026",
+      "strategy_type": "safety_first",
+      "detected_strategy": "safety_first",
+      "scores": {
+        "admission_safety": 0.0,
+        "adjustment_safety": 0.0,
+        "major_exit_fit": 5.0,
+        "personal_preference": 2.0,
+        "family_fit": 8.0,
+        "school_platform": 5.8,
+        "school_major_strength": 5.0,
+        "city_industry_fit": 5.0
+      },
+      "total_score": 1.93,
+      "per_strategy_scores": {
+        "safety_first": 1.93,
+        "employment_first": 4.38,
+        "school_platform": 4.98,
+        "major_first": 3.54,
+        "city_first": 4.33,
+        "public_sector": 3.93
+      },
+      "positive_factors": [
+        "费用明显低于预算"
+      ],
+      "negative_factors": [
+        "录取风险 S0（低置信度：数据或章程不足，-2分惩罚）",
+        "调剂风险 T4",
+        "专业在排斥列表中"
+      ],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S0（低置信度：数据或章程不足，-2分惩罚）",
+        "adjustment_safety": "调剂风险 T4",
+        "major_exit_fit": "无明确目标专业匹配信号",
+        "personal_preference": "专业在排斥列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知；保研率15%（中等保研池）",
+        "school_major_strength": "专业实力信息不足",
+        "city_industry_fit": "城市/省份匹配：湖南"
+      }
+    },
+    {
+      "unit_id": "hnu_cs_2026",
+      "strategy_type": "safety_first",
+      "detected_strategy": "safety_first",
+      "scores": {
+        "admission_safety": 0.0,
+        "adjustment_safety": 6.0,
+        "major_exit_fit": 5.0,
+        "personal_preference": 5.0,
+        "family_fit": 8.0,
+        "school_platform": 6.5,
+        "school_major_strength": 5.0,
+        "city_industry_fit": 5.0
+      },
+      "total_score": 3.95,
+      "per_strategy_scores": {
+        "safety_first": 3.95,
+        "employment_first": 4.45,
+        "school_platform": 5.22,
+        "major_first": 4.47,
+        "city_first": 4.4,
+        "public_sector": 4.15
+      },
+      "positive_factors": [
+        "费用明显低于预算"
+      ],
+      "negative_factors": [
+        "录取风险 S0（低置信度：数据或章程不足，-2分惩罚）"
+      ],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S0（低置信度：数据或章程不足，-2分惩罚）",
+        "adjustment_safety": "调剂风险 T2",
+        "major_exit_fit": "无明确目标专业匹配信号",
+        "personal_preference": "专业未在偏好/排斥列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知；保研率50%（高保研池）",
+        "school_major_strength": "专业实力信息不足",
+        "city_industry_fit": "城市/省份匹配：湖南"
+      }
+    },
+    {
+      "unit_id": "hnwl_cs_2026",
+      "strategy_type": "safety_first",
+      "detected_strategy": "safety_first",
+      "scores": {
+        "admission_safety": 8.0,
+        "adjustment_safety": 10.0,
+        "major_exit_fit": 5.0,
+        "personal_preference": 5.0,
+        "family_fit": 8.0,
+        "school_platform": 5.0,
+        "school_major_strength": 5.0,
+        "city_industry_fit": 5.0
+      },
+      "total_score": 7.6,
+      "per_strategy_scores": {
+        "safety_first": 7.6,
+        "employment_first": 5.9,
+        "school_platform": 5.9,
+        "major_first": 6.2,
+        "city_first": 5.45,
+        "public_sector": 5.6
+      },
+      "positive_factors": [
+        "录取风险 S4（高置信度）",
+        "调剂风险 T0",
+        "费用明显低于预算"
+      ],
+      "negative_factors": [],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S4（高置信度）",
+        "adjustment_safety": "调剂风险 T0",
+        "major_exit_fit": "无明确目标专业匹配信号",
+        "personal_preference": "专业未在偏好/排斥列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知",
+        "school_major_strength": "专业实力信息不足",
+        "city_industry_fit": "城市/省份匹配：湖南"
+      }
+    }
+  ],
+  "major_exit_profiles": [
+    {
+      "major_name": "临床医学",
+      "major_category": "临床医学类",
+      "major_code": "100201",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "biology_high",
+          "stress_high",
+          "communication_high"
+        ],
+        "learning_notes": "基础医学、临床各科、实习轮转；学制五年，规培后需考执照。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "hospital_clinical",
+          "hospital_tech"
+        ],
+        "representative_exits": [
+          "医院临床医师（规培后）",
+          "专科医院",
+          "卫生机构"
+        ],
+        "undergraduate_employability": "weak",
+        "career_notes": "本科就业弱，通常需读研（专硕）或规培后方能稳定就业；培养周期长。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "postgraduate_dependency_high",
+          "license_dependent",
+          "long_investment"
+        ],
+        "postgraduate_dependency": "high",
+        "school_dependency": "medium",
+        "city_dependency": "medium",
+        "family_resource_dependency": "medium"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "明确志向从医，家庭可支持至少8年培养周期。"
+        ],
+        "not_recommended_for": [
+          "家庭要求本科即就业",
+          "不能接受高强度临床学习压力。"
+        ],
+        "candidate_fit_score": 5.0,
+        "candidate_fit_notes": "与考生目标基本匹配"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "medical_major_confusion"
+        ],
+        "adjustment_regret_risk": "high",
+        "risk_notes": "调剂进入医学类专业后悔风险极高；需家庭充分了解培养周期。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "明确志向从医，家庭可支持至少8年培养周期。",
+        "not_recommended_conditions": "家庭要求本科即就业；不能接受高强度临床学习压力。",
+        "alternatives": [
+          "医学检验技术",
+          "护理学（如接受）",
+          "生物医学工程"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "护理学",
+      "major_category": "护理学类",
+      "major_code": "101101",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "biology_high",
+          "stress_high",
+          "communication_high"
+        ],
+        "learning_notes": "基础护理、临床专科护理、人际沟通；实习轮转时间长，需轮班。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "hospital_clinical",
+          "hospital_tech"
+        ],
+        "representative_exits": [
+          "医院临床护理岗",
+          "社区卫生院",
+          "老年护理机构",
+          "公共卫生"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "本科就业率高，但工作强度大，需值夜班；薪资与职称挂钩，晋升周期较长。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong",
+          "license_dependent"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "low",
+        "city_dependency": "medium",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "明确接受临床护理工作，可接受三班倒和高强度环境，有从事医疗行业的意愿。"
+        ],
+        "not_recommended_for": [
+          "排斥血液/临床场景",
+          "家庭对护理有抵触",
+          "只是因为'好就业'被动调剂。"
+        ],
+        "candidate_fit_score": 1.0,
+        "candidate_fit_notes": "专业类型在考生绝对排斥列表中"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "medical_major_confusion",
+          "lifestyle_impact_high"
+        ],
+        "adjustment_regret_risk": "high",
+        "risk_notes": "调剂进入护理后悔风险极高；需确认考生接受临床轮班和护理工作环境；望名生义风险——'护理'不等于护士长或医疗管理，而是一线临床护理。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "明确接受临床护理工作，可接受三班倒和高强度环境，有从事医疗行业的意愿。",
+        "not_recommended_conditions": "排斥血液/临床场景；家庭对护理有抵触；只是因为'好就业'被动调剂。",
+        "alternatives": [
+          "医学检验技术",
+          "卫生检验与检疫",
+          "健康服务与管理"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "药学",
+      "major_category": "药学类",
+      "major_code": "100701",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "chemistry_high",
+          "biology_high"
+        ],
+        "learning_notes": "药理学、药物分析、药剂学；实验和GMP实习为主。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "hospital_tech",
+          "manufacturing_tech"
+        ],
+        "representative_exits": [
+          "医院药剂科",
+          "药店/连锁药房",
+          "制药企业质检岗",
+          "医药代表（不推荐）"
+        ],
+        "undergraduate_employability": "medium",
+        "career_notes": "专科就业面广但薪资中等；医院药剂岗位竞争激烈，药房和制药企业是主要去向；执业药师证含金量高。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "license_dependent"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "low",
+        "city_dependency": "medium",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "目标医院药剂科或医药行业，接受化学实验，家庭要求稳定就业。"
+        ],
+        "not_recommended_for": [
+          "排斥化学实验",
+          "期望薪资较高且不愿备考执业药师。"
+        ],
+        "candidate_fit_score": 1.0,
+        "candidate_fit_notes": "专业类型在考生绝对排斥列表中"
+      },
+      "risk_profile": {
+        "risk_tags": [],
+        "adjustment_regret_risk": "low",
+        "risk_notes": "专科药学出口稳定，执业药师备考可显著提升竞争力。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "目标医院药剂科或医药行业，接受化学实验，家庭要求稳定就业。",
+        "not_recommended_conditions": "排斥化学实验；期望薪资较高且不愿备考执业药师。",
+        "alternatives": [
+          "医学检验技术",
+          "中药学",
+          "健康服务与管理"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "计算机科学与技术",
+      "major_category": "计算机类",
+      "major_code": "080901",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "math_high",
+          "programming_high",
+          "stress_high"
+        ],
+        "learning_notes": "数学（高数/线代/离散/概率）、编程语言、算法、操作系统、数据库。",
+        "lab_required": false,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "internet_tech",
+          "enterprise_tech",
+          "public_sector"
+        ],
+        "representative_exits": [
+          "互联网大厂",
+          "软件企业",
+          "银行科技部门",
+          "政府信息化岗",
+          "考公（部分岗）"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "本科就业出口极广，但行情与供需波动有关；头部岗位竞争激烈。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong",
+          "school_dependency_high"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "high",
+        "city_dependency": "high",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "数学和逻辑能力较强，接受编程学习，可接受竞争激烈环境。"
+        ],
+        "not_recommended_for": [
+          "明确排斥编程",
+          "或家庭无法支持读研且普通院校竞争力不足。"
+        ],
+        "candidate_fit_score": 5.0,
+        "candidate_fit_notes": "与考生目标基本匹配"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "hot_name_weak_training"
+        ],
+        "adjustment_regret_risk": "medium",
+        "risk_notes": "不同学校培养质量差异大；普通院校需关注实训条件。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "数学和逻辑能力较强，接受编程学习，可接受竞争激烈环境。",
+        "not_recommended_conditions": "明确排斥编程；或家庭无法支持读研且普通院校竞争力不足。",
+        "alternatives": [
+          "信息管理与信息系统",
+          "电子信息工程",
+          "通信工程"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    }
+  ],
+  "volunteer_plan": {
+    "candidate_summary": {
+      "province": "湖南",
+      "year": 2026,
+      "subject_category": "物理类",
+      "score": 480,
+      "rank": 110000,
+      "target_batch": "本科批",
+      "risk_preference": "保守"
+    },
+    "rule_summary": {
+      "generated_by": "decision_engine.plan_generator",
+      "hard_filter_result_count": 4,
+      "risk_result_count": 4
+    },
+    "strategy_summary": {
+      "preferred_majors": [
+        "临床医学"
+      ],
+      "career_goals": [
+        "医生"
+      ],
+      "budget_per_year": 15000
+    },
+    "major_directions": [
+      {
+        "name": "临床医学"
+      }
+    ],
+    "city_directions": [],
+    "school_pool": [
+      {
+        "unit_id": "hnwl_cs_2026",
+        "university_name": "湖南文理学院样例",
+        "major_or_group": "计算机组"
+      }
+    ],
+    "excluded_units": [
+      {
+        "unit_id": "hunu_clinical_2026",
+        "university_name": "湖南师范大学样例",
+        "major_or_group": "临床医学组",
+        "action": "exclude",
+        "reason": "考生选科不满足招生单元选科要求。；外语语种不满足招生要求。；考生不服从专业调剂，但该招生单元存在专业调剂；若专业分数不够将被退档，不得作为保底。",
+        "rule_id": "selected_subject_not_match、foreign_language_not_match、candidate_refused_adjustment",
+        "manual_review_possible": false
+      },
+      {
+        "unit_id": "hnust_nursing_2026",
+        "university_name": "湖南科技大学样例",
+        "major_or_group": "医学混合组",
+        "action": "exclude",
+        "reason": "考生选科不满足招生单元选科要求。；专业组或招生单元包含考生绝对排斥专业，不得作为保底。；招生单元内专业整体不符合考生偏好。；考生不服从专业调剂，但该招生单元存在专业调剂；若专业分数不够将被退档，不得作为保底。",
+        "rule_id": "selected_subject_not_match、group_contains_absolutely_rejected_major、group_all_majors_unacceptable、candidate_refused_adjustment",
+        "manual_review_possible": false
+      },
+      {
+        "unit_id": "hnu_cs_2026",
+        "university_name": "湖南大学样例",
+        "major_or_group": "计算机科学与技术组",
+        "action": "exclude",
+        "reason": "考生选科不满足招生单元选科要求。；考生不服从专业调剂，但该招生单元存在专业调剂；若专业分数不够将被退档，不得作为保底。",
+        "rule_id": "selected_subject_not_match、candidate_refused_adjustment",
+        "manual_review_possible": false
+      }
+    ],
+    "plans": [
+      {
+        "plan_name": "保底优先方案",
+        "strategy_type": "safety_first",
+        "strategy_description": "优先确保存在真实保底，再配置稳妥和冲刺候选。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "hnwl_cs_2026",
+            "university_name": "湖南文理学院样例",
+            "admission_unit": "计算机组",
+            "city": "",
+            "major_or_group": "计算机组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T0考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hn_2026",
+              "src_province_policy_hn_2026",
+              "src_historical_rank_hn_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+          "当前候选池缺少稳层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "风险偏好保守或家庭容错低"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "就业优先方案",
+        "strategy_type": "employment_first",
+        "strategy_description": "优先保留就业路径清晰、专业出口较明确的候选。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "hnwl_cs_2026",
+            "university_name": "湖南文理学院样例",
+            "admission_unit": "计算机组",
+            "city": "",
+            "major_or_group": "计算机组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T0考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hn_2026",
+              "src_province_policy_hn_2026",
+              "src_historical_rank_hn_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+          "当前候选池缺少稳层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "本科就业优先、重视国企或行业路径"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "学校平台方案",
+        "strategy_type": "school_platform",
+        "strategy_description": "在风险可控基础上优先考虑学校平台和上探空间。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "hnwl_cs_2026",
+            "university_name": "湖南文理学院样例",
+            "admission_unit": "计算机组",
+            "city": "",
+            "major_or_group": "计算机组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T0考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hn_2026",
+              "src_province_policy_hn_2026",
+              "src_historical_rank_hn_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+          "当前候选池缺少稳层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "愿意接受适度风险以换取学校平台"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "专业优先方案",
+        "strategy_type": "major_first",
+        "strategy_description": "专业匹配度优先，优选偏好专业内的院校，减少调剂暴露。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "hnwl_cs_2026",
+            "university_name": "湖南文理学院样例",
+            "admission_unit": "计算机组",
+            "city": "",
+            "major_or_group": "计算机组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T0考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hn_2026",
+              "src_province_policy_hn_2026",
+              "src_historical_rank_hn_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+          "当前候选池缺少稳层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "专业方向明确、不愿被调剂出目标专业"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "城市优先方案",
+        "strategy_type": "city_first",
+        "strategy_description": "优先保证城市匹配，在目标城市内选择最优院校组合。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "hnwl_cs_2026",
+            "university_name": "湖南文理学院样例",
+            "admission_unit": "计算机组",
+            "city": "",
+            "major_or_group": "计算机组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T0考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hn_2026",
+              "src_province_policy_hn_2026",
+              "src_historical_rank_hn_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+          "当前候选池缺少稳层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "有明确城市偏好或家庭就近要求"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "公职路径方案",
+        "strategy_type": "public_sector",
+        "strategy_description": "优先支持公务员/选调/教师/医疗公职路径的院校专业组合。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "hnwl_cs_2026",
+            "university_name": "湖南文理学院样例",
+            "admission_unit": "计算机组",
+            "city": "",
+            "major_or_group": "计算机组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T0考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_hn_2026",
+              "src_province_policy_hn_2026",
+              "src_historical_rank_hn_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+          "当前候选池缺少稳层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "目标公务员、选调生、教师编制、医疗事业单位"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      }
+    ],
+    "key_risk_warnings": [
+      "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。",
+      "当前候选池缺少稳层志愿，需要补充招生单元或人工复核。"
+    ],
+    "fallback_guidance": {
+      "current_batch": "本科批",
+      "mechanism": "平行志愿投档规则下，每批次只有一次投档机会。若被退档（未达专业录取线且不服从调剂），可参加本批次征集志愿，或进入下一批次录取（如有）。",
+      "at_risk_volunteer_count": 0,
+      "has_real_safety": true,
+      "volatile_unit_count": 0,
+      "summary": "当前方案有0个纯冲刺志愿，已配置真实保底。",
+      "supplementary_checklist": [
+        "查阅本省本科批征集志愿的公告时间和渠道（省教育考试院官网/官方小程序）。",
+        "征集志愿院校多为同批次计划未完成的学校，可选空间有限，应提前收集备选名单。",
+        "不服从调剂被退档后，不得再次投档本批次的同一院校（非征集场次）。",
+        "若本批次全部落空，确认是否还有下一批次可报，并提前准备下一批次院校候选清单。"
+      ]
+    },
+    "final_review_checklist": [
+      "核对所有招生单元是否绑定当年官方招生计划。",
+      "核对所有保底项是否同时满足录取风险和调剂风险要求。",
+      "核对专业组内是否存在考生绝对排斥专业。",
+      "核对服从调剂范围是否含绝对排斥专业，确认退档风险已向家庭说明。",
+      "核对历史位次波动较大（大小年）的招生单元，不得仅凭单年数据判断录取概率。",
+      "提前了解本批次征集志愿的时间和渠道，若批次内未能录取应立即关注征集志愿公告。",
+      "核对报告文本不得出现录取承诺。"
+    ],
+    "source_ids": [
+      "src_admission_plan_hn_2026",
+      "src_historical_rank_hn_2023_2025",
+      "src_province_policy_hn_2026"
+    ]
+  },
+  "explanation_result": {
+    "case_id": "test_edge_all_mismatch_001",
+    "strategy_explanation": "根据考生偏好（保守）和目标方向（临床医学），结合职业目标（医生），生成以下候选方案：保底优先方案、就业优先方案、学校平台方案、专业优先方案、城市优先方案、公职路径方案。",
+    "unit_explanations": [
+      {
+        "unit_id": "hnwl_cs_2026",
+        "university_name": "湖南文理学院样例",
+        "major_or_group": "计算机组",
+        "category": "保",
+        "recommendation_reason": "考生位次优于近年最严录取位次，基础录取风险较低。",
+        "admission_risk_explanation": "录取风险：稳妥（S4）。风险依据：考生位次优于近年最严录取位次，基础录取风险较低。；该招生单元无专业调剂或专业确定性较高。",
+        "adjustment_risk_explanation": "调剂风险：无调剂风险（T0）。",
+        "fit_highlights": [
+          "adjustment_safety=10.0（调剂风险 T0）",
+          "admission_safety=8.0（录取风险 S4（高置信度））",
+          "family_fit=8.0（费用明显低于预算）"
+        ],
+        "concerns": [],
+        "data_limitations": [],
+        "source_citations": {}
+      }
+    ],
+    "excluded_unit_explanations": [
+      {
+        "unit_id": "hunu_clinical_2026",
+        "university_name": "湖南师范大学样例",
+        "major_or_group": "临床医学组",
+        "action": "exclude",
+        "exclusion_rule": "selected_subject_not_match、foreign_language_not_match、candidate_refused_adjustment",
+        "family_explanation": "该招生单元已被排除，不进入最终方案。考生选科不满足招生单元选科要求。；外语语种不满足招生要求。；考生不服从专业调剂，但该招生单元存在专业调剂；若专业分数不够将被退档，不得作为保底。",
+        "rescuable": false
+      },
+      {
+        "unit_id": "hnust_nursing_2026",
+        "university_name": "湖南科技大学样例",
+        "major_or_group": "医学混合组",
+        "action": "exclude",
+        "exclusion_rule": "selected_subject_not_match、group_contains_absolutely_rejected_major、group_all_majors_unacceptable、candidate_refused_adjustment",
+        "family_explanation": "该招生单元已被排除，不进入最终方案。考生选科不满足招生单元选科要求。；专业组或招生单元包含考生绝对排斥专业，不得作为保底。；招生单元内专业整体不符合考生偏好。；考生不服从专业调剂，但该招生单元存在专业调剂；若专业分数不够将被退档，不得作为保底。",
+        "rescuable": false
+      },
+      {
+        "unit_id": "hnu_cs_2026",
+        "university_name": "湖南大学样例",
+        "major_or_group": "计算机科学与技术组",
+        "action": "exclude",
+        "exclusion_rule": "selected_subject_not_match、candidate_refused_adjustment",
+        "family_explanation": "该招生单元已被排除，不进入最终方案。考生选科不满足招生单元选科要求。；考生不服从专业调剂，但该招生单元存在专业调剂；若专业分数不够将被退档，不得作为保底。",
+        "rescuable": false
+      }
+    ],
+    "volatile_unit_notes": [],
+    "final_notes": "当前方案有0个纯冲刺志愿，已配置真实保底。",
+    "generated_by": "decision_engine.explanation_builder"
+  },
+  "final_review": {
+    "passed": true,
+    "blocking_issues": [],
+    "high_risk_issues": [
+      "保底优先方案 缺少冲层志愿。",
+      "保底优先方案 缺少稳层志愿。",
+      "就业优先方案 缺少冲层志愿。",
+      "就业优先方案 缺少稳层志愿。",
+      "学校平台方案 缺少冲层志愿。",
+      "学校平台方案 缺少稳层志愿。",
+      "专业优先方案 缺少冲层志愿。",
+      "专业优先方案 缺少稳层志愿。",
+      "城市优先方案 缺少冲层志愿。",
+      "城市优先方案 缺少稳层志愿。",
+      "公职路径方案 缺少冲层志愿。",
+      "公职路径方案 缺少稳层志愿。"
+    ],
+    "data_gaps": [],
+    "manual_review_items": [],
+    "revision_suggestions": []
+  },
+  "summary": {
+    "candidate_valid": true,
+    "sources_valid": true,
+    "admission_unit_count": 4,
+    "excluded_count": 3,
+    "final_plan_blocked_count": 0,
+    "safety_candidate_count": 1,
+    "manual_review_count": 0,
+    "plan_count": 6,
+    "total_strategy_count": 6,
+    "volunteer_plan_schema_error_count": 0,
+    "final_review_passed": true,
+    "final_review_blocking_count": 0,
+    "scored_unit_count": 4,
+    "major_exit_kb_gap_count": 0,
+    "explanation_unit_count": 1,
+    "explanation_excluded_count": 3,
+    "volatile_unit_note_count": 0
+  }
+}

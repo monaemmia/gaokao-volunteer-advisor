@@ -42,7 +42,13 @@ def run_demo(
     elif source_documents:
         source_validation = validate_sources(source_documents)
     else:
-        source_validation = {"valid": False, "source_count": 0, "results": []}
+        # No source documents provided. Valid only when there are also no admission units
+        # (profiler-only / draft mode). If units exist without sources, treat as invalid.
+        source_validation = {
+            "valid": len(admission_units) == 0,
+            "source_count": 0,
+            "results": [],
+        }
 
     unit_schema_errors = {
         unit.get("unit_id", f"unit_{index}"): validate_schema(unit, "admission_unit")
@@ -91,7 +97,8 @@ def run_demo(
             "final_plan_blocked_count": sum(1 for item in hard_filter_results if item["status"] == "not_final_plan"),
             "safety_candidate_count": sum(1 for item in risk_results if item["can_be_safety"]),
             "manual_review_count": sum(1 for item in hard_filter_results if item["review_required"]),
-            "plan_count": len(volunteer_plan.get("plans") or []),
+            "plan_count": sum(1 for p in (volunteer_plan.get("plans") or []) if p.get("volunteers")),
+            "total_strategy_count": len(volunteer_plan.get("plans") or []),
             "volunteer_plan_schema_error_count": len(volunteer_plan.get("schema_errors") or []),
             "final_review_passed": final_review["passed"],
             "final_review_blocking_count": len(final_review.get("blocking_issues") or []),
@@ -136,7 +143,9 @@ def main() -> int:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     has_schema_errors = any(result["unit_schema_errors"].values())
     has_plan_errors = bool(result["volunteer_plan"].get("schema_errors"))
-    return 0 if result["candidate_validation"]["valid"] and not has_schema_errors and not has_plan_errors else 1
+    candidate_ok = result["candidate_validation"]["valid"]
+    sources_ok = result["source_validation"]["valid"]
+    return 0 if candidate_ok and sources_ok and not has_schema_errors and not has_plan_errors else 1
 
 
 if __name__ == "__main__":

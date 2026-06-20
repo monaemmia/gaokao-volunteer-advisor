@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "explanation_result.schema.json",
+  "title": "Explanation Result",
+  "description": "Human-readable explanation result from gaokao-explanation-builder",
+  "type": "object",
+  "required": ["case_id", "strategy_explanation", "unit_explanations"],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "description": "Case identifier"
+    },
+    "strategy_explanation": {
+      "type": "string",
+      "description": "Overall strategy explanation text for family"
+    },
+    "unit_explanations": {
+      "type": "array",
+      "description": "Per-unit detailed explanations",
+      "items": {
+        "type": "object",
+        "required": ["unit_id"],
+        "properties": {
+          "unit_id": { "type": "string" },
+          "university_name": { "type": "string" },
+          "major_or_group": { "type": "string" },
+          "category": { "type": "string" },
+          "admission_risk_label": { "type": "string" },
+          "adjustment_risk_label": { "type": "string" },
+          "recommendation_text": { "type": "string" },
+          "risk_notes": { "type": "string" },
+          "fit_highlights": { "type": "array", "items": { "type": "string" } },
+          "watch_points": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "excluded_unit_explanations": {
+      "type": "array",
+      "description": "Explanations for excluded units",
+      "items": {
+        "type": "object",
+        "required": ["unit_id"],
+        "properties": {
+          "unit_id": { "type": "string" },
+          "university_name": { "type": "string" },
+          "action": { "type": "string" },
+          "exclusion_reason": { "type": "string" }
+        }
+      }
+    },
+    "volatile_unit_notes": {
+      "type": "array",
+      "description": "Notes about units with volatile historical rank data",
+      "items": { "type": "string" }
+    },
+    "final_notes": {
+      "type": "string",
+      "description": "Final overall notes including fallback guidance"
+    },
+    "generated_by": {
+      "type": "string",
+      "description": "Generator identifier"
+    }
+  }
+}

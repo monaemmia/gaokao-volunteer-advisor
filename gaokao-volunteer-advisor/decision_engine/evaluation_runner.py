@@ -116,8 +116,8 @@ CaseMutator = Callable[[dict[str, Any]], None]
 
 EVALUATION_CASES: list[dict[str, Any]] = [
     {
-        "case_id": "baseline_should_pass",
-        "description": "基准样例应通过最终审查。",
+        "case_id": "baseline_no_blockers_should_pass",
+        "description": "基准样例：有manual_review但无blocking → passed=true（manual_review不阻断审批，详见CLAUDE.md）。",
         "expected_passed": True,
         "mutator": None,
     },

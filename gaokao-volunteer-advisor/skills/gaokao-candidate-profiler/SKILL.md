@@ -13,12 +13,26 @@ Convert user-provided information into a structured `candidate_profile`. This is
 
 ## Workflow
 
-1. **先解析后补问**：无论用户提供多少信息，先提取所有可解析的字段，然后只追问 A 层中仍然缺失的字段。不要询问用户已经说过的内容。
-2. Once A-layer is complete, collect B-layer strategy fields.
-3. Capture C-layer refinements when offered — do not ask for them all at once.
-4. Before asking about `absolutely_rejected_majors` vs `rejected_majors`, explain the difference: 绝对排斥 = 即使被调剂也会退档；排斥 = 不希望但可接受。分类错误会导致 not_as_safety 或 exclude 误判。
-5. Classify candidate type and strategy priorities based on collected data.
-6. Validate profile with the deterministic script when structured data is available.
+**Note**: In the full planning workflow, this skill runs AFTER `gaokao-intake-diagnostic` and `gaokao-major-funnel`. When `direction_profile` is available from the funnel, major preferences and exclusions are already determined — do not re-ask them.
+
+1. **先检查 direction_profile**：如果 `gaokao-major-funnel` 已输出 `direction_profile`，直接从中填充以下字段，不要重新询问：
+   - `preferred_majors` ← `direction_profile.primary_directions + secondary_directions`
+   - `rejected_majors` ← `direction_profile.soft_excluded`
+   - `absolutely_rejected_majors` ← `direction_profile.hard_excluded`
+   - 默认策略 ← `direction_profile.suggested_strategy`
+
+2. **先解析后补问**：无论用户提供多少信息，先提取所有可解析的字段，然后只追问 A 层中仍然缺失的字段。不要询问用户已经说过的内容。
+
+3. Once A-layer is complete, collect remaining B-layer fields not yet covered by direction_profile.
+
+4. Capture C-layer refinements when offered — do not ask for them all at once.
+
+5. 如果没有运行过 `gaokao-major-funnel`（单独调用此技能时）：
+   - Before asking about `absolutely_rejected_majors` vs `rejected_majors`, explain the difference: 绝对排斥 = 即使被调剂也会退档；排斥 = 不希望但可接受。分类错误会导致 not_as_safety 或 exclude 误判。
+   - Ask about major preferences using open-ended questions before presenting categories.
+
+6. Validate profile with the deterministic script when structured data is available. The script now auto-infers `exam_model` and validates score-rank consistency — do not ask users for `exam_model` manually; instead report what the system inferred.
+
 7. Emit explicit stop conditions and downstream risk notes for any missing fields.
 
 ---

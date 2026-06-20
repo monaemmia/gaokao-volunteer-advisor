@@ -43,11 +43,11 @@ From the official document, extract:
 
 #### 志愿单元类型（必须确认）
 
-| Type | Description | Examples |
+| Type | Description | Examples (verified against province_exam_model.yaml) |
 |------|-------------|---------|
-| 院校专业组 | Major group bundle per school | 广东、重庆、江苏、海南、湖南 |
-| 专业+院校志愿 | Each major+school is a separate slot | 浙江 |
-| 院校志愿 | One slot per school; adjustment within all school majors | 河北、甘肃等 |
+| 院校专业组 | Major group bundle per school | 广东、江苏、福建、湖北、湖南、河北、甘肃、广西、贵州、安徽、云南、四川、陕西、黑龙江、吉林、北京、天津、海南 |
+| 专业+院校志愿 | Each major+school is a separate slot | 浙江、山东、辽宁、重庆 |
+| 院校志愿 | One slot per school; adjustment within all school majors | 内蒙古、西藏、新疆、青海、宁夏（传统文理省份） |
 
 This determines the structure of ALL admission units collected in `gaokao-admission-unit`.
 
@@ -79,13 +79,21 @@ If prior-year rules are available for comparison, flag any changes (e.g., slot c
   "source_url": "...",
   "source_confirmed": true,
   "volunteer_unit_type": "major_group | major_plus_school | school",
-  "max_slots_per_batch": 45,
-  "parallel_filing": true,
+  "batches": [
+    {
+      "batch_code": "bk",
+      "batch_name": "本科批",
+      "batch_type": "本科",
+      "volunteer_unit_type": "major_group",
+      "max_slots": 45
+    }
+  ],
+  "parallel_volunteer": true,
   "same_score_tiebreak": "语文→数学→外语→选科依次比较",
   "withdrawal_conditions": "不服从专业调剂且分数不足录取最低要求",
   "collection_volunteer": {
     "available": true,
-    "timing_note": "一本批次放榜后约5天内，具体时间以省考试院公告为准",
+    "timing_note": "本科批放榜后约5天内，具体时间以省考试院公告为准",
     "channel_note": "省教育考试院官网及官方志愿填报系统",
     "eligibility": "本批次被退档或从未被投档的考生"
   }

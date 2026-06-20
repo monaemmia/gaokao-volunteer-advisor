@@ -1,0 +1,2005 @@
+{
+  "case_id": "confused_candidate_no_preference",
+  "candidate_validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "career_goals: missing; career-path fit explanation will be weak"
+    ]
+  },
+  "source_validation": {
+    "valid": true,
+    "source_count": 3,
+    "results": [
+      {
+        "source_id": "src_province_policy_js_2026",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "source_id": "src_admission_plan_js_2026",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "source_id": "src_historical_rank_js_2023_2025",
+        "valid": true,
+        "errors": [],
+        "warnings": []
+      }
+    ]
+  },
+  "unit_schema_errors": {
+    "njupt_cs_2026_js": [],
+    "njtech_chem_2026_js": [],
+    "njau_food_2026_js": [],
+    "jsnu_edu_2026_js": [],
+    "czu_food_2026_js": [],
+    "jslg_edtech_2026_js": []
+  },
+  "hard_filter_results": [
+    {
+      "unit_id": "njupt_cs_2026_js",
+      "status": "pass",
+      "failed_reasons": [],
+      "review_required": [],
+      "matched_rules": []
+    },
+    {
+      "unit_id": "njtech_chem_2026_js",
+      "status": "pass",
+      "failed_reasons": [],
+      "review_required": [],
+      "matched_rules": []
+    },
+    {
+      "unit_id": "njau_food_2026_js",
+      "status": "exclude",
+      "failed_reasons": [
+        "考生选科不满足招生单元选科要求。"
+      ],
+      "review_required": [
+        "缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。"
+      ],
+      "matched_rules": [
+        "admission_charter_missing",
+        "selected_subject_not_match"
+      ]
+    },
+    {
+      "unit_id": "jsnu_edu_2026_js",
+      "status": "pass",
+      "failed_reasons": [],
+      "review_required": [],
+      "matched_rules": []
+    },
+    {
+      "unit_id": "czu_food_2026_js",
+      "status": "pass",
+      "failed_reasons": [],
+      "review_required": [],
+      "matched_rules": []
+    },
+    {
+      "unit_id": "jslg_edtech_2026_js",
+      "status": "pass",
+      "failed_reasons": [],
+      "review_required": [],
+      "matched_rules": []
+    }
+  ],
+  "risk_results": [
+    {
+      "unit_id": "njupt_cs_2026_js",
+      "admission_risk": "S1",
+      "admission_risk_label": "极高风险",
+      "adjustment_risk": "T2",
+      "adjustment_risk_label": "中调剂风险",
+      "confidence": "high",
+      "base_level": "S1",
+      "risk_tags": [
+        "has_adjustment"
+      ],
+      "risk_reasons": [
+        "考生位次弱于近年最宽松录取位次，录取风险较高。",
+        "存在专业调剂，需结合组内专业接受度判断。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 80000,
+        "strictest_min_rank": 38000,
+        "median_min_rank": 42000,
+        "loosest_min_rank": 45000,
+        "rank_gap_to_median": 38000,
+        "historical_records_count": 3,
+        "rank_variance_pct": 0.084,
+        "rank_range": 7000,
+        "is_volatile": false,
+        "volatile_warning": null,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.0,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": false,
+      "can_be_safety": false,
+      "not_as_safety_reasons": [],
+      "manual_review_items": [],
+      "out_of_province_warning": false,
+      "out_of_province_notes": null,
+      "source_ids": [
+        "src_admission_plan_js_2026",
+        "src_province_policy_js_2026",
+        "src_historical_rank_js_2023_2025"
+      ]
+    },
+    {
+      "unit_id": "njtech_chem_2026_js",
+      "admission_risk": "S3",
+      "admission_risk_label": "偏冲",
+      "adjustment_risk": "T2",
+      "adjustment_risk_label": "中调剂风险",
+      "confidence": "high",
+      "base_level": "S3",
+      "risk_tags": [
+        "has_adjustment"
+      ],
+      "risk_reasons": [
+        "考生位次优于近年中位录取位次，但未优于最严年份。",
+        "存在专业调剂，需结合组内专业接受度判断。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 80000,
+        "strictest_min_rank": 78000,
+        "median_min_rank": 82000,
+        "loosest_min_rank": 85000,
+        "rank_gap_to_median": -2000,
+        "historical_records_count": 3,
+        "rank_variance_pct": 0.043,
+        "rank_range": 7000,
+        "is_volatile": false,
+        "volatile_warning": null,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.0,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": true,
+      "can_be_stable": true,
+      "can_be_safety": false,
+      "not_as_safety_reasons": [],
+      "manual_review_items": [],
+      "out_of_province_warning": false,
+      "out_of_province_notes": null,
+      "source_ids": [
+        "src_admission_plan_js_2026",
+        "src_province_policy_js_2026",
+        "src_historical_rank_js_2023_2025"
+      ]
+    },
+    {
+      "unit_id": "njau_food_2026_js",
+      "admission_risk": "S0",
+      "admission_risk_label": "禁止填报",
+      "adjustment_risk": "T2",
+      "adjustment_risk_label": "中调剂风险",
+      "confidence": "low",
+      "base_level": "S4",
+      "risk_tags": [
+        "charter_missing",
+        "hard_filter_exclude",
+        "has_adjustment"
+      ],
+      "risk_reasons": [
+        "考生位次优于近年最严录取位次，基础录取风险较低。",
+        "考生选科不满足招生单元选科要求。",
+        "存在专业调剂，需结合组内专业接受度判断。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 80000,
+        "strictest_min_rank": 85000,
+        "median_min_rank": 88000,
+        "loosest_min_rank": 90000,
+        "rank_gap_to_median": -8000,
+        "historical_records_count": 3,
+        "rank_variance_pct": 0.029,
+        "rank_range": 5000,
+        "is_volatile": false,
+        "volatile_warning": null,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.0,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": false,
+      "can_be_safety": false,
+      "not_as_safety_reasons": [],
+      "manual_review_items": [
+        "缺少招生章程来源，无法验证调剂范围、体检限制、单科要求。获得章程后需人工复核方可作为保底。"
+      ],
+      "out_of_province_warning": false,
+      "out_of_province_notes": null,
+      "source_ids": [
+        "src_admission_plan_js_2026",
+        "src_province_policy_js_2026",
+        "src_historical_rank_js_2023_2025"
+      ]
+    },
+    {
+      "unit_id": "jsnu_edu_2026_js",
+      "admission_risk": "S5",
+      "admission_risk_label": "保底",
+      "adjustment_risk": "T2",
+      "adjustment_risk_label": "中调剂风险",
+      "confidence": "high",
+      "base_level": "S5",
+      "risk_tags": [
+        "has_adjustment"
+      ],
+      "risk_reasons": [
+        "考生位次明显优于近年最严录取位次，具备保底候选基础。",
+        "存在专业调剂，需结合组内专业接受度判断。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 80000,
+        "strictest_min_rank": 95000,
+        "median_min_rank": 100000,
+        "loosest_min_rank": 105000,
+        "rank_gap_to_median": -20000,
+        "historical_records_count": 3,
+        "rank_variance_pct": 0.05,
+        "rank_range": 10000,
+        "is_volatile": false,
+        "volatile_warning": null,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.0,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": false,
+      "can_be_safety": false,
+      "not_as_safety_reasons": [
+        "调剂风险不满足保底要求。"
+      ],
+      "manual_review_items": [],
+      "out_of_province_warning": false,
+      "out_of_province_notes": null,
+      "source_ids": [
+        "src_admission_plan_js_2026",
+        "src_province_policy_js_2026",
+        "src_historical_rank_js_2023_2025"
+      ]
+    },
+    {
+      "unit_id": "czu_food_2026_js",
+      "admission_risk": "S4",
+      "admission_risk_label": "稳妥",
+      "adjustment_risk": "T0",
+      "adjustment_risk_label": "无调剂风险",
+      "confidence": "high",
+      "base_level": "S4",
+      "risk_tags": [
+        "no_adjustment"
+      ],
+      "risk_reasons": [
+        "考生位次优于近年最严录取位次，基础录取风险较低。",
+        "该招生单元无专业调剂或专业确定性较高。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 80000,
+        "strictest_min_rank": 90000,
+        "median_min_rank": 92000,
+        "loosest_min_rank": 95000,
+        "rank_gap_to_median": -12000,
+        "historical_records_count": 3,
+        "rank_variance_pct": 0.027,
+        "rank_range": 5000,
+        "is_volatile": false,
+        "volatile_warning": null,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.0,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": true,
+      "can_be_safety": true,
+      "not_as_safety_reasons": [],
+      "manual_review_items": [],
+      "out_of_province_warning": false,
+      "out_of_province_notes": null,
+      "source_ids": [
+        "src_admission_plan_js_2026",
+        "src_province_policy_js_2026",
+        "src_historical_rank_js_2023_2025"
+      ]
+    },
+    {
+      "unit_id": "jslg_edtech_2026_js",
+      "admission_risk": "S5",
+      "admission_risk_label": "保底",
+      "adjustment_risk": "T0",
+      "adjustment_risk_label": "无调剂风险",
+      "confidence": "high",
+      "base_level": "S5",
+      "risk_tags": [
+        "no_adjustment"
+      ],
+      "risk_reasons": [
+        "考生位次明显优于近年最严录取位次，具备保底候选基础。",
+        "该招生单元无专业调剂或专业确定性较高。"
+      ],
+      "rank_analysis": {
+        "candidate_rank": 80000,
+        "strictest_min_rank": 105000,
+        "median_min_rank": 108000,
+        "loosest_min_rank": 110000,
+        "rank_gap_to_median": -28000,
+        "historical_records_count": 3,
+        "rank_variance_pct": 0.023,
+        "rank_range": 5000,
+        "is_volatile": false,
+        "volatile_warning": null,
+        "data_level": "rank"
+      },
+      "change_analysis": {
+        "plan_change_rate": 0.0,
+        "group_structure_changed": null,
+        "subject_requirement_changed": null,
+        "campus_changed": null
+      },
+      "can_be_rush": false,
+      "can_be_stable": false,
+      "can_be_safety": true,
+      "not_as_safety_reasons": [],
+      "manual_review_items": [],
+      "out_of_province_warning": false,
+      "out_of_province_notes": null,
+      "source_ids": [
+        "src_admission_plan_js_2026",
+        "src_province_policy_js_2026",
+        "src_historical_rank_js_2023_2025"
+      ]
+    }
+  ],
+  "fit_scores": [
+    {
+      "unit_id": "njupt_cs_2026_js",
+      "strategy_type": "safety_first",
+      "detected_strategy": "safety_first",
+      "scores": {
+        "admission_safety": 1.0,
+        "adjustment_safety": 6.0,
+        "major_exit_fit": 5.0,
+        "personal_preference": 5.0,
+        "family_fit": 8.0,
+        "school_platform": 6.5,
+        "school_major_strength": 5.0,
+        "city_industry_fit": 5.0
+      },
+      "total_score": 4.3,
+      "per_strategy_scores": {
+        "safety_first": 4.3,
+        "employment_first": 4.65,
+        "school_platform": 5.38,
+        "major_first": 4.62,
+        "city_first": 4.55,
+        "public_sector": 4.35
+      },
+      "positive_factors": [
+        "费用明显低于预算"
+      ],
+      "negative_factors": [
+        "录取风险 S1（高置信度）"
+      ],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S1（高置信度）",
+        "adjustment_safety": "调剂风险 T2",
+        "major_exit_fit": "无明确目标专业匹配信号",
+        "personal_preference": "专业未在偏好/排斥列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知；保研率30%（高保研池）",
+        "school_major_strength": "专业实力信息不足",
+        "city_industry_fit": "城市/省份匹配：江苏"
+      }
+    },
+    {
+      "unit_id": "njtech_chem_2026_js",
+      "strategy_type": "safety_first",
+      "detected_strategy": "safety_first",
+      "scores": {
+        "admission_safety": 6.0,
+        "adjustment_safety": 6.0,
+        "major_exit_fit": 5.0,
+        "personal_preference": 5.0,
+        "family_fit": 8.0,
+        "school_platform": 5.8,
+        "school_major_strength": 5.0,
+        "city_industry_fit": 5.0
+      },
+      "total_score": 5.98,
+      "per_strategy_scores": {
+        "safety_first": 5.98,
+        "employment_first": 5.58,
+        "school_platform": 5.88,
+        "major_first": 5.34,
+        "city_first": 5.23,
+        "public_sector": 5.28
+      },
+      "positive_factors": [
+        "费用明显低于预算"
+      ],
+      "negative_factors": [],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S3（高置信度）",
+        "adjustment_safety": "调剂风险 T2",
+        "major_exit_fit": "无明确目标专业匹配信号",
+        "personal_preference": "专业未在偏好/排斥列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知；保研率25%（中等保研池）",
+        "school_major_strength": "专业实力信息不足",
+        "city_industry_fit": "城市/省份匹配：江苏"
+      }
+    },
+    {
+      "unit_id": "njau_food_2026_js",
+      "strategy_type": "safety_first",
+      "detected_strategy": "safety_first",
+      "scores": {
+        "admission_safety": 0.0,
+        "adjustment_safety": 6.0,
+        "major_exit_fit": 5.0,
+        "personal_preference": 5.0,
+        "family_fit": 8.0,
+        "school_platform": 6.5,
+        "school_major_strength": 5.0,
+        "city_industry_fit": 5.0
+      },
+      "total_score": 3.95,
+      "per_strategy_scores": {
+        "safety_first": 3.95,
+        "employment_first": 4.45,
+        "school_platform": 5.22,
+        "major_first": 4.47,
+        "city_first": 4.4,
+        "public_sector": 4.15
+      },
+      "positive_factors": [
+        "费用明显低于预算"
+      ],
+      "negative_factors": [
+        "录取风险 S0（低置信度：数据或章程不足，-2分惩罚）"
+      ],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S0（低置信度：数据或章程不足，-2分惩罚）",
+        "adjustment_safety": "调剂风险 T2",
+        "major_exit_fit": "无明确目标专业匹配信号",
+        "personal_preference": "专业未在偏好/排斥列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知；保研率35%（高保研池）",
+        "school_major_strength": "专业实力信息不足",
+        "city_industry_fit": "城市/省份匹配：江苏"
+      }
+    },
+    {
+      "unit_id": "jsnu_edu_2026_js",
+      "strategy_type": "safety_first",
+      "detected_strategy": "safety_first",
+      "scores": {
+        "admission_safety": 9.0,
+        "adjustment_safety": 6.0,
+        "major_exit_fit": 5.0,
+        "personal_preference": 5.0,
+        "family_fit": 8.0,
+        "school_platform": 5.8,
+        "school_major_strength": 5.0,
+        "city_industry_fit": 5.0
+      },
+      "total_score": 7.03,
+      "per_strategy_scores": {
+        "safety_first": 7.03,
+        "employment_first": 6.18,
+        "school_platform": 6.33,
+        "major_first": 5.79,
+        "city_first": 5.68,
+        "public_sector": 5.88
+      },
+      "positive_factors": [
+        "录取风险 S5（高置信度）",
+        "费用明显低于预算"
+      ],
+      "negative_factors": [],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S5（高置信度）",
+        "adjustment_safety": "调剂风险 T2",
+        "major_exit_fit": "无明确目标专业匹配信号",
+        "personal_preference": "专业未在偏好/排斥列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知；保研率20%（中等保研池）",
+        "school_major_strength": "专业实力信息不足",
+        "city_industry_fit": "城市/省份匹配：江苏"
+      }
+    },
+    {
+      "unit_id": "czu_food_2026_js",
+      "strategy_type": "safety_first",
+      "detected_strategy": "safety_first",
+      "scores": {
+        "admission_safety": 8.0,
+        "adjustment_safety": 10.0,
+        "major_exit_fit": 5.0,
+        "personal_preference": 5.0,
+        "family_fit": 8.0,
+        "school_platform": 5.8,
+        "school_major_strength": 5.0,
+        "city_industry_fit": 5.0
+      },
+      "total_score": 7.68,
+      "per_strategy_scores": {
+        "safety_first": 7.68,
+        "employment_first": 5.98,
+        "school_platform": 6.18,
+        "major_first": 6.24,
+        "city_first": 5.53,
+        "public_sector": 5.68
+      },
+      "positive_factors": [
+        "录取风险 S4（高置信度）",
+        "调剂风险 T0",
+        "费用明显低于预算"
+      ],
+      "negative_factors": [],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S4（高置信度）",
+        "adjustment_safety": "调剂风险 T0",
+        "major_exit_fit": "无明确目标专业匹配信号",
+        "personal_preference": "专业未在偏好/排斥列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知；保研率20%（中等保研池）",
+        "school_major_strength": "专业实力信息不足",
+        "city_industry_fit": "城市/省份匹配：江苏"
+      }
+    },
+    {
+      "unit_id": "jslg_edtech_2026_js",
+      "strategy_type": "safety_first",
+      "detected_strategy": "safety_first",
+      "scores": {
+        "admission_safety": 9.0,
+        "adjustment_safety": 10.0,
+        "major_exit_fit": 5.0,
+        "personal_preference": 5.0,
+        "family_fit": 8.0,
+        "school_platform": 5.8,
+        "school_major_strength": 5.0,
+        "city_industry_fit": 5.0
+      },
+      "total_score": 8.03,
+      "per_strategy_scores": {
+        "safety_first": 8.03,
+        "employment_first": 6.18,
+        "school_platform": 6.33,
+        "major_first": 6.39,
+        "city_first": 5.68,
+        "public_sector": 5.88
+      },
+      "positive_factors": [
+        "录取风险 S5（高置信度）",
+        "调剂风险 T0",
+        "费用明显低于预算"
+      ],
+      "negative_factors": [],
+      "dimension_notes": {
+        "admission_safety": "录取风险 S5（高置信度）",
+        "adjustment_safety": "调剂风险 T0",
+        "major_exit_fit": "无明确目标专业匹配信号",
+        "personal_preference": "专业未在偏好/排斥列表中",
+        "family_fit": "费用明显低于预算",
+        "school_platform": "学校平台层级：未知；保研率15%（中等保研池）",
+        "school_major_strength": "专业实力信息不足",
+        "city_industry_fit": "城市/省份匹配：江苏"
+      }
+    }
+  ],
+  "major_exit_profiles": [
+    {
+      "major_name": "计算机科学与技术",
+      "major_category": "计算机类",
+      "major_code": "080901",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "math_high",
+          "programming_high",
+          "stress_high"
+        ],
+        "learning_notes": "数学（高数/线代/离散/概率）、编程语言、算法、操作系统、数据库。",
+        "lab_required": false,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "internet_tech",
+          "enterprise_tech",
+          "public_sector"
+        ],
+        "representative_exits": [
+          "互联网大厂",
+          "软件企业",
+          "银行科技部门",
+          "政府信息化岗",
+          "考公（部分岗）"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "本科就业出口极广，但行情与供需波动有关；头部岗位竞争激烈。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "undergraduate_employment_strong",
+          "school_dependency_high"
+        ],
+        "postgraduate_dependency": "low",
+        "school_dependency": "high",
+        "city_dependency": "high",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "数学和逻辑能力较强，接受编程学习，可接受竞争激烈环境。"
+        ],
+        "not_recommended_for": [
+          "明确排斥编程",
+          "或家庭无法支持读研且普通院校竞争力不足。"
+        ],
+        "candidate_fit_score": 5.0,
+        "candidate_fit_notes": "与考生目标基本匹配"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "hot_name_weak_training"
+        ],
+        "adjustment_regret_risk": "medium",
+        "risk_notes": "不同学校培养质量差异大；普通院校需关注实训条件。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "数学和逻辑能力较强，接受编程学习，可接受竞争激烈环境。",
+        "not_recommended_conditions": "明确排斥编程；或家庭无法支持读研且普通院校竞争力不足。",
+        "alternatives": [
+          "信息管理与信息系统",
+          "电子信息工程",
+          "通信工程"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "通信工程",
+      "major_category": "电子信息类",
+      "major_code": "080703",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "math_high",
+          "physics_high"
+        ],
+        "learning_notes": "电路分析、信号处理、嵌入式系统、通信原理；实验和项目开发为主。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "manufacturing_tech",
+          "enterprise_tech"
+        ],
+        "representative_exits": [
+          "电子制造企业（华为/中兴/大疆）",
+          "通信运营商",
+          "嵌入式/硬件工程师",
+          "集成电路设计公司"
+        ],
+        "undergraduate_employability": "strong",
+        "career_notes": "本科就业强，电子/通信/芯片等行业需求旺盛；211以上平台优质岗位更多。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [],
+        "postgraduate_dependency": "low",
+        "school_dependency": "medium",
+        "city_dependency": "high",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "数理基础好，对电子硬件、嵌入式开发、通信系统感兴趣。"
+        ],
+        "not_recommended_for": [
+          "排斥硬件和电路实验",
+          "仅对纯软件开发感兴趣。"
+        ],
+        "candidate_fit_score": 5.0,
+        "candidate_fit_notes": "与考生目标基本匹配"
+      },
+      "risk_profile": {
+        "risk_tags": [],
+        "adjustment_regret_risk": "low",
+        "risk_notes": "行业需求大，电子/通信/芯片/物联网多方向。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "数理基础好，对电子硬件、嵌入式开发、通信系统感兴趣。",
+        "not_recommended_conditions": "排斥硬件和电路实验；仅对纯软件开发感兴趣。",
+        "alternatives": [
+          "通信工程",
+          "自动化",
+          "计算机科学与技术"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "化学工程与工艺",
+      "major_category": "化工与制药类",
+      "major_code": "081301",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "chemistry_high",
+          "math_high"
+        ],
+        "learning_notes": "无机化学、有机化学、分析化学、物理化学；大量实验课程。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "public_sector"
+        ],
+        "representative_exits": [
+          "中学化学教师",
+          "化工企业检测/研发",
+          "环境监测站",
+          "质监/药监部门"
+        ],
+        "undergraduate_employability": "weak",
+        "career_notes": "本科就业弱，主要出路为教师或化工企业基础岗；读研后研发/药企方向提升明显。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "postgraduate_value_high"
+        ],
+        "postgraduate_dependency": "high",
+        "school_dependency": "high",
+        "city_dependency": "medium",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "计划读研读博、目标科研/教师/化工研发，对化学有强烈兴趣。"
+        ],
+        "not_recommended_for": [
+          "必须本科就业且期望高薪",
+          "排斥实验室和化学试剂。"
+        ],
+        "candidate_fit_score": 5.0,
+        "candidate_fit_notes": "与考生目标基本匹配"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "ordinary_university_caution"
+        ],
+        "adjustment_regret_risk": "medium",
+        "risk_notes": "纯化学专业不读研就业面窄；实验室安全风险需注意。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "计划读研读博、目标科研/教师/化工研发，对化学有强烈兴趣。",
+        "not_recommended_conditions": "必须本科就业且期望高薪；排斥实验室和化学试剂。",
+        "alternatives": [
+          "化学工程与工艺",
+          "药学",
+          "材料科学与工程"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "材料科学与工程",
+      "major_category": "材料类",
+      "major_code": "080401",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "chemistry_high",
+          "physics_high"
+        ],
+        "learning_notes": "材料力学、材料热处理、金属/高分子/陶瓷材料；实验工作量较大。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "manufacturing_tech",
+          "state_owned_enterprise"
+        ],
+        "representative_exits": [
+          "新能源电池材料企业",
+          "冶金钢铁央企",
+          "航空航天材料单位",
+          "研究院所",
+          "半导体材料企业"
+        ],
+        "undergraduate_employability": "medium",
+        "career_notes": "本科就业路径窄，以研究院/国企技术岗为主；新能源方向近年需求回升。读研比例较高。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "postgraduate_value_high",
+          "school_dependency_medium"
+        ],
+        "postgraduate_dependency": "medium",
+        "school_dependency": "medium",
+        "city_dependency": "low",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "接受实验室/工厂工作环境，目标新能源/钢铁/航空国企，可支持读研。"
+        ],
+        "not_recommended_for": [
+          "只想本科就业且排斥制造业",
+          "排斥化学和实验类课程。"
+        ],
+        "candidate_fit_score": 5.0,
+        "candidate_fit_notes": "与考生目标基本匹配"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "ordinary_university_caution",
+          "employment_cycle_risk"
+        ],
+        "adjustment_regret_risk": "medium",
+        "risk_notes": "材料就业面相对窄，普通院校本科竞争力偏弱；行业与制造业景气度关联度高。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "接受实验室/工厂工作环境，目标新能源/钢铁/航空国企，可支持读研。",
+        "not_recommended_conditions": "只想本科就业且排斥制造业；排斥化学和实验类课程。",
+        "alternatives": [
+          "化学工程与工艺",
+          "电气工程及其自动化",
+          "机械工程"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "食品科学与工程",
+      "major_category": "食品科学与工程类",
+      "major_code": "082701",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "chemistry_high",
+          "biology_high"
+        ],
+        "learning_notes": "食品化学、微生物学、食品工艺学、食品分析检测；实验和工厂实习为主。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "manufacturing_tech",
+          "public_sector"
+        ],
+        "representative_exits": [
+          "食品企业质检/研发",
+          "市场监督管理部门",
+          "第三方检测机构",
+          "卫生检疫"
+        ],
+        "undergraduate_employability": "medium",
+        "career_notes": "本科就业中等，食品/质检行业需求稳定；考公市场监管岗位可报。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [],
+        "postgraduate_dependency": "low",
+        "school_dependency": "medium",
+        "city_dependency": "low",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "目标食品行业质检/研发/考公市场监管方向，接受工厂/实验室环境。"
+        ],
+        "not_recommended_for": [
+          "期望互联网/IT行业高薪",
+          "排斥实验室和工厂环境。"
+        ],
+        "candidate_fit_score": 5.0,
+        "candidate_fit_notes": "与考生目标基本匹配"
+      },
+      "risk_profile": {
+        "risk_tags": [],
+        "adjustment_regret_risk": "low",
+        "risk_notes": "食品行业需求基本稳定，但高端研发岗位较少。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "目标食品行业质检/研发/考公市场监管方向，接受工厂/实验室环境。",
+        "not_recommended_conditions": "期望互联网/IT行业高薪；排斥实验室和工厂环境。",
+        "alternatives": [
+          "化学工程与工艺",
+          "生物工程",
+          "药学"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "食品质量与安全",
+      "major_category": "食品科学与工程类",
+      "major_code": "082702",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "chemistry_high",
+          "biology_high"
+        ],
+        "learning_notes": "食品化学、微生物学、食品工艺学、食品分析检测；实验和工厂实习为主。",
+        "lab_required": true,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "manufacturing_tech",
+          "public_sector"
+        ],
+        "representative_exits": [
+          "食品企业质检/研发",
+          "市场监督管理部门",
+          "第三方检测机构",
+          "卫生检疫"
+        ],
+        "undergraduate_employability": "medium",
+        "career_notes": "本科就业中等，食品/质检行业需求稳定；考公市场监管岗位可报。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [],
+        "postgraduate_dependency": "low",
+        "school_dependency": "medium",
+        "city_dependency": "low",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "目标食品行业质检/研发/考公市场监管方向，接受工厂/实验室环境。"
+        ],
+        "not_recommended_for": [
+          "期望互联网/IT行业高薪",
+          "排斥实验室和工厂环境。"
+        ],
+        "candidate_fit_score": 5.0,
+        "candidate_fit_notes": "与考生目标基本匹配"
+      },
+      "risk_profile": {
+        "risk_tags": [],
+        "adjustment_regret_risk": "low",
+        "risk_notes": "食品行业需求基本稳定，但高端研发岗位较少。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "目标食品行业质检/研发/考公市场监管方向，接受工厂/实验室环境。",
+        "not_recommended_conditions": "期望互联网/IT行业高薪；排斥实验室和工厂环境。",
+        "alternatives": [
+          "化学工程与工艺",
+          "生物工程",
+          "药学"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    },
+    {
+      "major_name": "教育技术学",
+      "major_category": "教育学类",
+      "major_code": "040104",
+      "discipline_gate": "理工",
+      "study_profile": {
+        "ability_tags": [
+          "programming_high",
+          "communication_high"
+        ],
+        "learning_notes": "教育学基础、多媒体技术、教学设计、编程基础；偏教育+IT交叉。",
+        "lab_required": false,
+        "internship_required": true
+      },
+      "career_profile": {
+        "exit_tags": [
+          "public_sector",
+          "enterprise_tech"
+        ],
+        "representative_exits": [
+          "中小学信息技术教师",
+          "教育科技企业",
+          "在线教育平台",
+          "企业培训部门"
+        ],
+        "undergraduate_employability": "weak",
+        "career_notes": "本科就业弱，需读研或主动转向IT方向提升竞争力；师范院校路径略优。"
+      },
+      "dependency_profile": {
+        "education_dependency_tags": [
+          "postgraduate_value_high"
+        ],
+        "postgraduate_dependency": "medium",
+        "school_dependency": "medium",
+        "city_dependency": "medium",
+        "family_resource_dependency": "low"
+      },
+      "fit_profile": {
+        "recommended_for": [
+          "接受教育行业，同时有编程兴趣，目标教育技术产品开发或教师。"
+        ],
+        "not_recommended_for": [
+          "非师范院校且无编程兴趣",
+          "期望本科即高薪就业。"
+        ],
+        "candidate_fit_score": 5.0,
+        "candidate_fit_notes": "与考生目标基本匹配"
+      },
+      "risk_profile": {
+        "risk_tags": [
+          "ordinary_university_caution"
+        ],
+        "adjustment_regret_risk": "medium",
+        "risk_notes": "非师范院校雇主认可度低；需主动积累IT技能弥补专业定位模糊。"
+      },
+      "decision_notes": {
+        "recommended_conditions": "接受教育行业，同时有编程兴趣，目标教育技术产品开发或教师。",
+        "not_recommended_conditions": "非师范院校且无编程兴趣；期望本科即高薪就业。",
+        "alternatives": [
+          "计算机科学与技术",
+          "软件工程",
+          "信息管理与信息系统"
+        ]
+      },
+      "evidence": {
+        "source_ids": [],
+        "rule_based": true,
+        "gaps": []
+      }
+    }
+  ],
+  "volunteer_plan": {
+    "candidate_summary": {
+      "province": "江苏",
+      "year": 2026,
+      "subject_category": "物理类",
+      "score": 550,
+      "rank": 80000,
+      "target_batch": "本科批",
+      "risk_preference": "未知"
+    },
+    "rule_summary": {
+      "generated_by": "decision_engine.plan_generator",
+      "hard_filter_result_count": 6,
+      "risk_result_count": 6
+    },
+    "strategy_summary": {
+      "preferred_majors": [],
+      "career_goals": [],
+      "budget_per_year": 25000
+    },
+    "major_directions": [],
+    "city_directions": [],
+    "school_pool": [
+      {
+        "unit_id": "njupt_cs_2026_js",
+        "university_name": "南京邮电大学样例",
+        "major_or_group": "计算机与通信组"
+      },
+      {
+        "unit_id": "njtech_chem_2026_js",
+        "university_name": "南京工业大学样例",
+        "major_or_group": "化工与材料组"
+      },
+      {
+        "unit_id": "jsnu_edu_2026_js",
+        "university_name": "江苏师范大学样例",
+        "major_or_group": "教育技术组"
+      },
+      {
+        "unit_id": "czu_food_2026_js",
+        "university_name": "常州大学样例",
+        "major_or_group": "食品工程组"
+      },
+      {
+        "unit_id": "jslg_edtech_2026_js",
+        "university_name": "江苏理工学院样例",
+        "major_or_group": "教育技术组"
+      }
+    ],
+    "excluded_units": [
+      {
+        "unit_id": "njau_food_2026_js",
+        "university_name": "南京农业大学样例",
+        "major_or_group": "食品科学与工程组",
+        "action": "exclude",
+        "reason": "考生选科不满足招生单元选科要求。",
+        "rule_id": "admission_charter_missing、selected_subject_not_match",
+        "manual_review_possible": false
+      }
+    ],
+    "plans": [
+      {
+        "plan_name": "保底优先方案",
+        "strategy_type": "safety_first",
+        "strategy_description": "优先确保存在真实保底，再配置稳妥和冲刺候选。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "jslg_edtech_2026_js",
+            "university_name": "江苏理工学院样例",
+            "admission_unit": "教育技术组",
+            "city": "",
+            "major_or_group": "教育技术组",
+            "category": "保",
+            "admission_risk": "S5",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；调剂风险 T0考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "czu_food_2026_js",
+            "university_name": "常州大学样例",
+            "admission_unit": "食品工程组",
+            "city": "",
+            "major_or_group": "食品工程组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T0考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 3,
+            "unit_id": "jsnu_edu_2026_js",
+            "university_name": "江苏师范大学样例",
+            "admission_unit": "教育技术组",
+            "city": "",
+            "major_or_group": "教育技术组",
+            "category": "备选",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；费用明显低于预算考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "不可作为保底：调剂风险不满足保底要求。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 4,
+            "unit_id": "njtech_chem_2026_js",
+            "university_name": "南京工业大学样例",
+            "admission_unit": "化工与材料组",
+            "city": "",
+            "major_or_group": "化工与材料组",
+            "category": "稳",
+            "admission_risk": "S3",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：费用明显低于预算考生位次优于近年中位录取位次，但未优于最严年份。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 5,
+            "unit_id": "njupt_cs_2026_js",
+            "university_name": "南京邮电大学样例",
+            "admission_unit": "计算机与通信组",
+            "city": "",
+            "major_or_group": "计算机与通信组",
+            "category": "备选",
+            "admission_risk": "S1",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：费用明显低于预算考生位次弱于近年最宽松录取位次，录取风险较高。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "风险偏好保守或家庭容错低"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "就业优先方案",
+        "strategy_type": "employment_first",
+        "strategy_description": "优先保留就业路径清晰、专业出口较明确的候选。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "jslg_edtech_2026_js",
+            "university_name": "江苏理工学院样例",
+            "admission_unit": "教育技术组",
+            "city": "",
+            "major_or_group": "教育技术组",
+            "category": "保",
+            "admission_risk": "S5",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；调剂风险 T0考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "jsnu_edu_2026_js",
+            "university_name": "江苏师范大学样例",
+            "admission_unit": "教育技术组",
+            "city": "",
+            "major_or_group": "教育技术组",
+            "category": "备选",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；费用明显低于预算考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "不可作为保底：调剂风险不满足保底要求。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 3,
+            "unit_id": "czu_food_2026_js",
+            "university_name": "常州大学样例",
+            "admission_unit": "食品工程组",
+            "city": "",
+            "major_or_group": "食品工程组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T0考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 4,
+            "unit_id": "njtech_chem_2026_js",
+            "university_name": "南京工业大学样例",
+            "admission_unit": "化工与材料组",
+            "city": "",
+            "major_or_group": "化工与材料组",
+            "category": "稳",
+            "admission_risk": "S3",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：费用明显低于预算考生位次优于近年中位录取位次，但未优于最严年份。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 5,
+            "unit_id": "njupt_cs_2026_js",
+            "university_name": "南京邮电大学样例",
+            "admission_unit": "计算机与通信组",
+            "city": "",
+            "major_or_group": "计算机与通信组",
+            "category": "备选",
+            "admission_risk": "S1",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：费用明显低于预算与就业优先、电网或国企路径相关。考生位次弱于近年最宽松录取位次，录取风险较高。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "本科就业优先、重视国企或行业路径"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "学校平台方案",
+        "strategy_type": "school_platform",
+        "strategy_description": "在风险可控基础上优先考虑学校平台和上探空间。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "jslg_edtech_2026_js",
+            "university_name": "江苏理工学院样例",
+            "admission_unit": "教育技术组",
+            "city": "",
+            "major_or_group": "教育技术组",
+            "category": "保",
+            "admission_risk": "S5",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；调剂风险 T0考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "jsnu_edu_2026_js",
+            "university_name": "江苏师范大学样例",
+            "admission_unit": "教育技术组",
+            "city": "",
+            "major_or_group": "教育技术组",
+            "category": "备选",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；费用明显低于预算考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "不可作为保底：调剂风险不满足保底要求。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 3,
+            "unit_id": "czu_food_2026_js",
+            "university_name": "常州大学样例",
+            "admission_unit": "食品工程组",
+            "city": "",
+            "major_or_group": "食品工程组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T0考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 4,
+            "unit_id": "njtech_chem_2026_js",
+            "university_name": "南京工业大学样例",
+            "admission_unit": "化工与材料组",
+            "city": "",
+            "major_or_group": "化工与材料组",
+            "category": "稳",
+            "admission_risk": "S3",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：费用明显低于预算考生位次优于近年中位录取位次，但未优于最严年份。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 5,
+            "unit_id": "njupt_cs_2026_js",
+            "university_name": "南京邮电大学样例",
+            "admission_unit": "计算机与通信组",
+            "city": "",
+            "major_or_group": "计算机与通信组",
+            "category": "备选",
+            "admission_risk": "S1",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：费用明显低于预算考生位次弱于近年最宽松录取位次，录取风险较高。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "愿意接受适度风险以换取学校平台"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "专业优先方案",
+        "strategy_type": "major_first",
+        "strategy_description": "专业匹配度优先，优选偏好专业内的院校，减少调剂暴露。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "jslg_edtech_2026_js",
+            "university_name": "江苏理工学院样例",
+            "admission_unit": "教育技术组",
+            "city": "",
+            "major_or_group": "教育技术组",
+            "category": "保",
+            "admission_risk": "S5",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；调剂风险 T0考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "czu_food_2026_js",
+            "university_name": "常州大学样例",
+            "admission_unit": "食品工程组",
+            "city": "",
+            "major_or_group": "食品工程组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T0考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 3,
+            "unit_id": "jsnu_edu_2026_js",
+            "university_name": "江苏师范大学样例",
+            "admission_unit": "教育技术组",
+            "city": "",
+            "major_or_group": "教育技术组",
+            "category": "备选",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；费用明显低于预算考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "不可作为保底：调剂风险不满足保底要求。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 4,
+            "unit_id": "njtech_chem_2026_js",
+            "university_name": "南京工业大学样例",
+            "admission_unit": "化工与材料组",
+            "city": "",
+            "major_or_group": "化工与材料组",
+            "category": "稳",
+            "admission_risk": "S3",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：费用明显低于预算考生位次优于近年中位录取位次，但未优于最严年份。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 5,
+            "unit_id": "njupt_cs_2026_js",
+            "university_name": "南京邮电大学样例",
+            "admission_unit": "计算机与通信组",
+            "city": "",
+            "major_or_group": "计算机与通信组",
+            "category": "备选",
+            "admission_risk": "S1",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：费用明显低于预算考生位次弱于近年最宽松录取位次，录取风险较高。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "专业方向明确、不愿被调剂出目标专业"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "城市优先方案",
+        "strategy_type": "city_first",
+        "strategy_description": "优先保证城市匹配，在目标城市内选择最优院校组合。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "jslg_edtech_2026_js",
+            "university_name": "江苏理工学院样例",
+            "admission_unit": "教育技术组",
+            "city": "",
+            "major_or_group": "教育技术组",
+            "category": "保",
+            "admission_risk": "S5",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；调剂风险 T0考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "jsnu_edu_2026_js",
+            "university_name": "江苏师范大学样例",
+            "admission_unit": "教育技术组",
+            "city": "",
+            "major_or_group": "教育技术组",
+            "category": "备选",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；费用明显低于预算考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "不可作为保底：调剂风险不满足保底要求。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 3,
+            "unit_id": "czu_food_2026_js",
+            "university_name": "常州大学样例",
+            "admission_unit": "食品工程组",
+            "city": "",
+            "major_or_group": "食品工程组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T0考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 4,
+            "unit_id": "njtech_chem_2026_js",
+            "university_name": "南京工业大学样例",
+            "admission_unit": "化工与材料组",
+            "city": "",
+            "major_or_group": "化工与材料组",
+            "category": "稳",
+            "admission_risk": "S3",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：费用明显低于预算考生位次优于近年中位录取位次，但未优于最严年份。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 5,
+            "unit_id": "njupt_cs_2026_js",
+            "university_name": "南京邮电大学样例",
+            "admission_unit": "计算机与通信组",
+            "city": "",
+            "major_or_group": "计算机与通信组",
+            "category": "备选",
+            "admission_risk": "S1",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：费用明显低于预算考生位次弱于近年最宽松录取位次，录取风险较高。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "有明确城市偏好或家庭就近要求"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      },
+      {
+        "plan_name": "公职路径方案",
+        "strategy_type": "public_sector",
+        "strategy_description": "优先支持公务员/选调/教师/医疗公职路径的院校专业组合。",
+        "volunteers": [
+          {
+            "order": 1,
+            "unit_id": "jslg_edtech_2026_js",
+            "university_name": "江苏理工学院样例",
+            "admission_unit": "教育技术组",
+            "city": "",
+            "major_or_group": "教育技术组",
+            "category": "保",
+            "admission_risk": "S5",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；调剂风险 T0考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 2,
+            "unit_id": "jsnu_edu_2026_js",
+            "university_name": "江苏师范大学样例",
+            "admission_unit": "教育技术组",
+            "city": "",
+            "major_or_group": "教育技术组",
+            "category": "备选",
+            "admission_risk": "S5",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：录取风险 S5（高置信度）；费用明显低于预算考生位次明显优于近年最严录取位次，具备保底候选基础。",
+            "risk_warning": "不可作为保底：调剂风险不满足保底要求。",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 3,
+            "unit_id": "czu_food_2026_js",
+            "university_name": "常州大学样例",
+            "admission_unit": "食品工程组",
+            "city": "",
+            "major_or_group": "食品工程组",
+            "category": "保",
+            "admission_risk": "S4",
+            "adjustment_risk": "T0",
+            "recommendation_reason": "优势：录取风险 S4（高置信度）；调剂风险 T0考生位次优于近年最严录取位次，基础录取风险较低。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 4,
+            "unit_id": "njtech_chem_2026_js",
+            "university_name": "南京工业大学样例",
+            "admission_unit": "化工与材料组",
+            "city": "",
+            "major_or_group": "化工与材料组",
+            "category": "稳",
+            "admission_risk": "S3",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：费用明显低于预算考生位次优于近年中位录取位次，但未优于最严年份。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          },
+          {
+            "order": 5,
+            "unit_id": "njupt_cs_2026_js",
+            "university_name": "南京邮电大学样例",
+            "admission_unit": "计算机与通信组",
+            "city": "",
+            "major_or_group": "计算机与通信组",
+            "category": "备选",
+            "admission_risk": "S1",
+            "adjustment_risk": "T2",
+            "recommendation_reason": "优势：费用明显低于预算考生位次弱于近年最宽松录取位次，录取风险较高。",
+            "risk_warning": "",
+            "manual_review_items": [],
+            "source_ids": [
+              "src_admission_plan_js_2026",
+              "src_province_policy_js_2026",
+              "src_historical_rank_js_2023_2025"
+            ]
+          }
+        ],
+        "overall_warning": [
+          "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。"
+        ],
+        "suitable_for": [
+          "目标公务员、选调生、教师编制、医疗事业单位"
+        ],
+        "not_suitable_for": [
+          "需要保证录取或规避所有不确定性的家庭"
+        ]
+      }
+    ],
+    "key_risk_warnings": [
+      "当前候选池缺少冲层志愿，需要补充招生单元或人工复核。"
+    ],
+    "fallback_guidance": {
+      "current_batch": "本科批",
+      "mechanism": "平行志愿投档规则下，每批次只有一次投档机会。若被退档（未达专业录取线且不服从调剂），可参加本批次征集志愿，或进入下一批次录取（如有）。",
+      "at_risk_volunteer_count": 0,
+      "has_real_safety": true,
+      "volatile_unit_count": 0,
+      "summary": "当前方案有0个纯冲刺志愿，已配置真实保底。",
+      "supplementary_checklist": [
+        "查阅本省本科批征集志愿的公告时间和渠道（省教育考试院官网/官方小程序）。",
+        "征集志愿院校多为同批次计划未完成的学校，可选空间有限，应提前收集备选名单。",
+        "不服从调剂被退档后，不得再次投档本批次的同一院校（非征集场次）。",
+        "若本批次全部落空，确认是否还有下一批次可报，并提前准备下一批次院校候选清单。"
+      ]
+    },
+    "final_review_checklist": [
+      "核对所有招生单元是否绑定当年官方招生计划。",
+      "核对所有保底项是否同时满足录取风险和调剂风险要求。",
+      "核对专业组内是否存在考生绝对排斥专业。",
+      "核对服从调剂范围是否含绝对排斥专业，确认退档风险已向家庭说明。",
+      "核对历史位次波动较大（大小年）的招生单元，不得仅凭单年数据判断录取概率。",
+      "提前了解本批次征集志愿的时间和渠道，若批次内未能录取应立即关注征集志愿公告。",
+      "核对报告文本不得出现录取承诺。"
+    ],
+    "source_ids": [
+      "src_admission_plan_js_2026",
+      "src_historical_rank_js_2023_2025",
+      "src_province_policy_js_2026"
+    ]
+  },
+  "explanation_result": {
+    "case_id": "test_confused_001",
+    "strategy_explanation": "根据考生偏好（未知），生成以下候选方案：保底优先方案、就业优先方案、学校平台方案、专业优先方案、城市优先方案、公职路径方案。",
+    "unit_explanations": [
+      {
+        "unit_id": "njupt_cs_2026_js",
+        "university_name": "南京邮电大学样例",
+        "major_or_group": "计算机与通信组",
+        "category": "备选",
+        "recommendation_reason": "考生位次弱于近年最宽松录取位次，录取风险较高。",
+        "admission_risk_explanation": "录取风险：极高风险（S1）。风险依据：考生位次弱于近年最宽松录取位次，录取风险较高。；存在专业调剂，需结合组内专业接受度判断。",
+        "adjustment_risk_explanation": "调剂风险：中调剂风险（T2）。",
+        "fit_highlights": [
+          "family_fit=8.0（费用明显低于预算）"
+        ],
+        "concerns": [
+          "admission_safety偏低（1.0）：录取风险 S1（高置信度）"
+        ],
+        "data_limitations": [],
+        "source_citations": {}
+      },
+      {
+        "unit_id": "njtech_chem_2026_js",
+        "university_name": "南京工业大学样例",
+        "major_or_group": "化工与材料组",
+        "category": "稳",
+        "recommendation_reason": "考生位次优于近年中位录取位次，但未优于最严年份。",
+        "admission_risk_explanation": "录取风险：偏冲（S3）。风险依据：考生位次优于近年中位录取位次，但未优于最严年份。；存在专业调剂，需结合组内专业接受度判断。",
+        "adjustment_risk_explanation": "调剂风险：中调剂风险（T2）。",
+        "fit_highlights": [
+          "family_fit=8.0（费用明显低于预算）"
+        ],
+        "concerns": [],
+        "data_limitations": [],
+        "source_citations": {}
+      },
+      {
+        "unit_id": "jsnu_edu_2026_js",
+        "university_name": "江苏师范大学样例",
+        "major_or_group": "教育技术组",
+        "category": "备选",
+        "recommendation_reason": "考生位次明显优于近年最严录取位次，具备保底候选基础。",
+        "admission_risk_explanation": "录取风险：保底（S5）。风险依据：考生位次明显优于近年最严录取位次，具备保底候选基础。；存在专业调剂，需结合组内专业接受度判断。",
+        "adjustment_risk_explanation": "调剂风险：中调剂风险（T2）。不可用作保底：调剂风险不满足保底要求。",
+        "fit_highlights": [
+          "admission_safety=9.0（录取风险 S5（高置信度））",
+          "family_fit=8.0（费用明显低于预算）"
+        ],
+        "concerns": [],
+        "data_limitations": [],
+        "source_citations": {}
+      },
+      {
+        "unit_id": "czu_food_2026_js",
+        "university_name": "常州大学样例",
+        "major_or_group": "食品工程组",
+        "category": "保",
+        "recommendation_reason": "考生位次优于近年最严录取位次，基础录取风险较低。",
+        "admission_risk_explanation": "录取风险：稳妥（S4）。风险依据：考生位次优于近年最严录取位次，基础录取风险较低。；该招生单元无专业调剂或专业确定性较高。",
+        "adjustment_risk_explanation": "调剂风险：无调剂风险（T0）。",
+        "fit_highlights": [
+          "adjustment_safety=10.0（调剂风险 T0）",
+          "admission_safety=8.0（录取风险 S4（高置信度））",
+          "family_fit=8.0（费用明显低于预算）"
+        ],
+        "concerns": [],
+        "data_limitations": [],
+        "source_citations": {}
+      },
+      {
+        "unit_id": "jslg_edtech_2026_js",
+        "university_name": "江苏理工学院样例",
+        "major_or_group": "教育技术组",
+        "category": "保",
+        "recommendation_reason": "考生位次明显优于近年最严录取位次，具备保底候选基础。",
+        "admission_risk_explanation": "录取风险：保底（S5）。风险依据：考生位次明显优于近年最严录取位次，具备保底候选基础。；该招生单元无专业调剂或专业确定性较高。",
+        "adjustment_risk_explanation": "调剂风险：无调剂风险（T0）。",
+        "fit_highlights": [
+          "adjustment_safety=10.0（调剂风险 T0）",
+          "admission_safety=9.0（录取风险 S5（高置信度））",
+          "family_fit=8.0（费用明显低于预算）"
+        ],
+        "concerns": [],
+        "data_limitations": [],
+        "source_citations": {}
+      }
+    ],
+    "excluded_unit_explanations": [
+      {
+        "unit_id": "njau_food_2026_js",
+        "university_name": "南京农业大学样例",
+        "major_or_group": "食品科学与工程组",
+        "action": "exclude",
+        "exclusion_rule": "admission_charter_missing、selected_subject_not_match",
+        "family_explanation": "该招生单元已被排除，不进入最终方案。考生选科不满足招生单元选科要求。",
+        "rescuable": false
+      }
+    ],
+    "volatile_unit_notes": [],
+    "final_notes": "当前方案有0个纯冲刺志愿，已配置真实保底。",
+    "generated_by": "decision_engine.explanation_builder"
+  },
+  "final_review": {
+    "passed": true,
+    "blocking_issues": [],
+    "high_risk_issues": [
+      "保底优先方案 缺少冲层志愿。",
+      "就业优先方案 缺少冲层志愿。",
+      "学校平台方案 缺少冲层志愿。",
+      "专业优先方案 缺少冲层志愿。",
+      "城市优先方案 缺少冲层志愿。",
+      "公职路径方案 缺少冲层志愿。"
+    ],
+    "data_gaps": [],
+    "manual_review_items": [],
+    "revision_suggestions": []
+  },
+  "summary": {
+    "candidate_valid": true,
+    "sources_valid": true,
+    "admission_unit_count": 6,
+    "excluded_count": 1,
+    "final_plan_blocked_count": 0,
+    "safety_candidate_count": 2,
+    "manual_review_count": 1,
+    "plan_count": 6,
+    "total_strategy_count": 6,
+    "volunteer_plan_schema_error_count": 0,
+    "final_review_passed": true,
+    "final_review_blocking_count": 0,
+    "scored_unit_count": 6,
+    "major_exit_kb_gap_count": 0,
+    "explanation_unit_count": 5,
+    "explanation_excluded_count": 1,
+    "volatile_unit_note_count": 0
+  }
+}

@@ -154,11 +154,13 @@ See `../../shared/references/data_sources.md` — sections 2, 3, 4.
 
 ## Script Entry (Optional)
 
-When data is already structured as JSON:
+When structured candidate and province-rule data is already available, candidate validation can be run:
 
 ```powershell
 python -m decision_engine.validate_candidate --input <case.json> --output <result.json>
 ```
+
+**Note**: There is no standalone admission-unit Python script. Admission-unit data is collected online by this skill (Steps 1–3), then validated when downstream scripts (`hard_filter`, `risk_ranker`, `fit_scorer`, `plan_generator`) consume the `admission_units` list from the case file.
 
 ---
 

@@ -7,6 +7,7 @@ import json
 from typing import Any
 
 from .common import (
+    ROOT,
     all_overlap,
     has_overlap,
     list_from_payload,
@@ -17,10 +18,20 @@ from .common import (
 )
 
 
+def _infer_traditional_subjects(candidate: dict[str, Any]) -> set[str]:
+    """Infer implicit subject set for traditional 文理省份 when selected_subjects is missing."""
+    subject_category = str(candidate.get("subject_category") or "")
+    if "理科" in subject_category or "理工" in subject_category:
+        return {"物理", "化学", "生物"}
+    if "文科" in subject_category or "文史" in subject_category:
+        return {"政治", "历史", "地理"}
+    return set()
+
+
 STATUS_PRIORITY = {
     "pass": 0,
-    "not_as_safety": 1,
-    "manual_review_required": 2,
+    "manual_review_required": 1,  # needs review but still usable as 保底 after review
+    "not_as_safety": 2,           # hard constraint: usable in plan but NEVER as 保底
     "not_final_plan": 3,
     "exclude": 4,
 }
@@ -46,8 +57,18 @@ def _add(
 
 
 def evaluate_unit(candidate: dict[str, Any], unit: dict[str, Any]) -> dict[str, Any]:
+    unit_id = unit.get("unit_id")
+    if unit_id is None:
+        return {
+            "unit_id": None,
+            "status": "manual_review_required",
+            "failed_reasons": [],
+            "review_required": ["招生单元缺少 unit_id，无法进行后续匹配。请检查数据来源并补充唯一标识。"],
+            "matched_rules": ["unit_id_missing"],
+            "schema_errors": ["unit_id: required field is missing — cannot proceed with downstream matching"],
+        }
     result = {
-        "unit_id": unit.get("unit_id"),
+        "unit_id": unit_id,
         "status": "pass",
         "failed_reasons": [],
         "review_required": [],
@@ -65,10 +86,13 @@ def evaluate_unit(candidate: dict[str, Any], unit: dict[str, Any]) -> dict[str, 
         _add(result, "manual_review_required", "source_level_low", "招生单元缺少高权威官方来源，需要人工复核。", True)
 
     selected_subjects = set(candidate.get("selected_subjects") or [])
+    effective_subjects = selected_subjects
+    if not selected_subjects:
+        effective_subjects = _infer_traditional_subjects(candidate)
     subject_requirement = unit.get("selected_subject_requirement")
     if subject_requirement is None:
         _add(result, "manual_review_required", "subject_requirement_unknown", "选科要求未知，需要核对招生计划。", True)
-    elif subject_requirement and not set(subject_requirement).issubset(selected_subjects):
+    elif subject_requirement and not set(subject_requirement).issubset(effective_subjects):
         _add(result, "exclude", "selected_subject_not_match", "考生选科不满足招生单元选科要求。")
 
     physical_limits = candidate.get("physical_exam_limits") or []
@@ -100,7 +124,7 @@ def evaluate_unit(candidate: dict[str, Any], unit: dict[str, Any]) -> dict[str, 
         else:
             _add(result, "manual_review_required", "tuition_exceeds_soft_budget", "费用超过家庭预期预算，需要确认。", True)
 
-    if unit.get("campus") and unit.get("campus") in (candidate.get("rejected_campuses") or []):
+    if unit.get("campus") and str(unit["campus"]).strip() in [str(c).strip() for c in (candidate.get("rejected_campuses") or [])]:
         _add(result, "exclude", "rejected_campus", "招生单元所在校区为考生明确不接受校区。")
 
     unit_majors = text_values(unit.get("majors") or ([unit.get("major_name")] if unit.get("major_name") else []))

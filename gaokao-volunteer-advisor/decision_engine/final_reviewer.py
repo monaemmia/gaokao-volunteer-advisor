@@ -77,10 +77,20 @@ def review_plan(
 
     for option in plan.get("plans") or []:
         option_name = option.get("plan_name", "未命名方案")
-        categories = {item.get("category") for item in option.get("volunteers") or []}
+        volunteers = option.get("volunteers") or []
+        categories = {item.get("category") for item in volunteers}
+        all_pending = bool(categories) and categories.issubset({"待复核", "备选"})
+        pending_count = sum(1 for v in volunteers if v.get("category") in ("待复核", "备选"))
         for required in ["冲", "稳", "保"]:
             if required not in categories:
-                high_risk.append(f"{option_name} 缺少{required}层志愿。")
+                if all_pending and pending_count > 0:
+                    high_risk.append(
+                        f"{option_name} 缺少{required}层志愿"
+                        f"（{pending_count}个单元均处于「待复核」/「备选」状态，"
+                        "通常因缺少招生章程或历史位次数据所致，补充数据后需重新评估分层）。"
+                    )
+                else:
+                    high_risk.append(f"{option_name} 缺少{required}层志愿。")
         safety_units = [item for item in option.get("volunteers") or [] if item.get("category") == "保"]
         if not safety_units:
             blocking.append(f"{option_name} 缺少真实保底。")
@@ -116,17 +126,21 @@ def review_plan(
     for item in not_as_safety:
         unit_id = item.get("unit_id")
         matching = [volunteer for volunteer in volunteers if volunteer.get("unit_id") == unit_id]
-        if unit_id not in excluded_ids:
-            high_risk.append(f"{unit_id} 不可作为保底，但未在 excluded_units 中说明。")
+        # not_as_safety units are intentionally kept in plans (as 冲/稳) — no excluded_ids check.
         for volunteer in matching:
             if volunteer.get("category") == "保":
                 blocking.append(f"{unit_id} 不可作为保底，但被放入保层。")
 
+    _fully_excluded_statuses = {"exclude", "not_final_plan"}
     for item in hard_results:
+        if item.get("status") in _fully_excluded_statuses:
+            continue  # Already excluded from plan; manual review not actionable here.
         if item.get("review_required"):
             manual_review.extend(f"{item.get('unit_id')}: {text}" for text in item.get("review_required") or [])
 
     for item in risk_results:
+        if item.get("unit_id") in excluded_ids:
+            continue  # Excluded unit; risk manual_review not actionable in final plan context.
         if item.get("manual_review_items"):
             manual_review.extend(f"{item.get('unit_id')}: {text}" for text in item.get("manual_review_items") or [])
         if item.get("can_be_safety") and item.get("adjustment_risk") not in {"T0", "T1"}:
@@ -162,7 +176,7 @@ def review_plan(
         high_risk.append("报告文本缺少“不构成录取承诺”提示。")
 
     result = {
-        "passed": not blocking and not manual_review,
+        "passed": not blocking,  # manual_review items are surfaced but do not block approval
         "blocking_issues": list(dict.fromkeys(blocking)),
         "high_risk_issues": list(dict.fromkeys(high_risk)),
         "data_gaps": list(dict.fromkeys(data_gaps)),

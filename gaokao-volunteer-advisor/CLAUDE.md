@@ -256,6 +256,15 @@ All schemas are JSON Schema Draft202012. Validation uses `jsonschema.Draft202012
 | Major exit profile | `shared/schemas/major_exit_profile.schema.json` |
 | Volunteer plan | `shared/schemas/volunteer_plan.schema.json` |
 | Final review result | `shared/schemas/final_review_result.schema.json` |
+| Source document | `shared/schemas/source_document.schema.json` |
+| Province rule | `shared/schemas/province_rule.schema.json` |
+| Data package manifest | `shared/schemas/data_package_manifest.schema.json` |
+| Explanation result | `shared/schemas/explanation_result.schema.json` |
+| Career path | `shared/schemas/career_path.schema.json` |
+| City profile | `shared/schemas/city_profile.schema.json` |
+| University profile | `shared/schemas/university_profile.schema.json` |
+| Strategy profile | `shared/schemas/strategy_profile.schema.json` |
+| Workflow state | `shared/schemas/workflow_state.schema.json` |
 
 ## Safety rules (never violate)
 
@@ -294,7 +303,7 @@ Steps must execute in order. Steps 2–4 include online search — skills active
 | Candidate validation failed | Stop; request missing A-layer fields |
 | Province rules not searched this session (assumed from memory) | `data_not_verified`; final reviewer blocks |
 | Final review `passed = false` | Output blocking issues; do not write final report |
-| Any `manual_review_required` unresolved | Flag in workflow_state; cannot approve |
+| `manual_review_required` items present | Surface in `manual_review_items`; non-blocking — plan may still pass |
 | Safety unit confidence = none or low (< 2 years data) | Cannot use as 保底 |
 
 ## Routing by request type
@@ -310,5 +319,26 @@ Steps must execute in order. Steps 2–4 include online search — skills active
 
 ## Known expected behaviors
 
-- `case_ordinary_family_employment.json`: `final_review_passed = false` — the `ynu_material_2026_sample` unit's `adjustment_major_list` contains `护理学` (an absolutely rejected major), correctly triggering `manual_review_required`. This is intentional.
+- `case_ordinary_family_employment.json`: `final_review_passed = true` with `manual_review_count = 5` — manual_review items are surfaced but do NOT block approval (only `blocking_issues` block). The `ynu_material_2026_sample` charter-missing and adjustment-range warnings surface as `manual_review_items`, not blockers.
 - `case_package_xref_test.json`: `final_review_passed = false` — `src_charter_ynu_2025_MISSING` is an unresolved source ID by design to test the cross-validation path.
+- `case_yunnan_400_female.json`: profiler-only case (no admission units, no source documents). `candidate_valid = true`, `sources_valid = true`. `final_review_passed = false` with 6 blocking (all plans missing 保底) — expected, since no units have been matched yet.
+
+## Behavioral rules (codified in decision_engine)
+
+### passed logic (`final_reviewer.py`)
+`passed = not blocking` — `manual_review_items` are surfaced for human follow-up but do **not** block plan approval. Only `blocking_issues` (S0 in final order, missing 保底, schema error, source validation failure, forbidden promise, hard filter violation) set `passed = false`.
+
+### 大小年 detection (`risk_ranker.py`)
+A monotonic rank trend (consistently improving or worsening over years) is **not** flagged as 大小年 volatile, even if the year-over-year range is large. Only non-monotonic (up-then-down or down-then-up) series trigger `is_volatile = true` and S-level downgrade. Monotonic trends with large range emit a directional trend note instead.
+
+### not_as_safety semantics (`hard_filter.py`, `plan_generator.py`)
+Units with `not_as_safety` status (e.g., absolutely rejected major, charter missing) participate in plans as 冲/稳 but must **never** appear as 保底. They are **not** added to `excluded_units` — they are usable, just not for 保底.
+
+### STATUS_PRIORITY (`hard_filter.py`)
+```
+pass=0 < manual_review_required=1 < not_as_safety=2 < not_final_plan=3 < exclude=4
+```
+When multiple rules fire on the same unit, the highest-priority (highest number) status wins. `not_as_safety` overrides `manual_review_required` so that an absolutely-rejected-major unit is never misclassified as merely needing review.
+
+### major_exit_analyzer KB (`major_exit_analyzer.py`)
+Built-in KB covers 本科 majors and the following 专科 clusters: 医学技术类（检验/影像/口腔/眼视光）、药学类、康复治疗、电力电气类、机械制造类、学前教育、计算机应用/大数据/软件技术。KB gaps trigger `evidence.gaps` flag so the skill knows to search school-specific data online.

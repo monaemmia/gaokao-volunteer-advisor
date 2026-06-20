@@ -1,0 +1,359 @@
+# Province exam model knowledge base
+# Maps each province to its reform year, exam model, and batch structure.
+# Used by validate_candidate.py to auto-infer exam_model and detect first-year reform risk.
+#
+# reform_year: the first gaokao year under the new system for this province
+# model: "传统文理" | "3+3" | "3+1+2"
+# batch_merge: batches that have been merged into a unified batch (for old-name detection)
+# subject_category_aliases: old names → normalized names under the new model
+#
+# Source: 教育部历年普通高校招生工作规定、各省招考院公告
+# IMPORTANT: verify against official provincial announcements before using in final reports.
+#
+# ── volunteer_entry 格式映射（中文 ↔ schema英文） ──────────────────
+#   "院校+专业组"     → major_group      (院校专业组)
+#   "专业+院校"       → major_plus_school (专业+院校志愿)
+#   "院校志愿"        → school           (传统院校志愿)
+# These Chinese format strings are used in this YAML for readability.
+# When producing province_rule JSON output, map to the schema's English enum.
+
+provinces:
+
+  # ── 第一批改革省份（2017，3+3）──────────────────────────────────
+  上海:
+    reform_year: 2017
+    model: "3+3"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+      "一本": "本科批"
+      "二本": "本科批"
+    subject_category_aliases:
+      "理科": "不区分文理"
+      "文科": "不区分文理"
+
+  浙江:
+    reform_year: 2017
+    model: "3+3"
+    volunteer_entry: "专业+院校"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理科": "不区分文理"
+      "文科": "不区分文理"
+
+  # ── 第二批改革省份（2020，3+3）──────────────────────────────────
+  北京:
+    reform_year: 2020
+    model: "3+3"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理科": "不区分文理"
+      "文科": "不区分文理"
+
+  天津:
+    reform_year: 2020
+    model: "3+3"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理科": "不区分文理"
+      "文科": "不区分文理"
+
+  海南:
+    reform_year: 2020
+    model: "3+3"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理科": "不区分文理"
+      "文科": "不区分文理"
+
+  山东:
+    reform_year: 2020
+    model: "3+3"
+    volunteer_entry: "专业+院校"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理科": "不区分文理"
+      "文科": "不区分文理"
+
+  # ── 第三批改革省份（2021，3+1+2）──────────────────────────────
+  河北:
+    reform_year: 2021
+    model: "3+1+2"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+      "一本": "本科批"
+      "二本": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+
+  辽宁:
+    reform_year: 2021
+    model: "3+1+2"
+    volunteer_entry: "专业+院校"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+
+  江苏:
+    reform_year: 2021
+    model: "3+1+2"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+
+  福建:
+    reform_year: 2021
+    model: "3+1+2"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+
+  湖北:
+    reform_year: 2021
+    model: "3+1+2"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+
+  湖南:
+    reform_year: 2021
+    model: "3+1+2"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+
+  广东:
+    reform_year: 2021
+    model: "3+1+2"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+
+  重庆:
+    reform_year: 2021
+    model: "3+1+2"
+    volunteer_entry: "专业+院校"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+
+  # ── 第四批改革省份（2022，3+1+2）──────────────────────────────
+  广西:
+    reform_year: 2024
+    model: "3+1+2"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+
+  贵州:
+    reform_year: 2024
+    model: "3+1+2"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+
+  # ── 第五批改革省份（2025，3+1+2）──────────────────────────────
+  云南:
+    reform_year: 2025
+    model: "3+1+2"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+      "一本": "本科批"
+      "二本": "本科批"
+      "本科一批A": "本科批"
+      "本科一批B": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "物理": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+      "历史": "历史类"
+
+  四川:
+    reform_year: 2025
+    model: "3+1+2"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+      "一本": "本科批"
+      "二本": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "物理": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+      "历史": "历史类"
+
+  陕西:
+    reform_year: 2025
+    model: "3+1+2"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+
+  甘肃:
+    reform_year: 2025
+    model: "3+1+2"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+
+  黑龙江:
+    reform_year: 2025
+    model: "3+1+2"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+
+  吉林:
+    reform_year: 2025
+    model: "3+1+2"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+
+  安徽:
+    reform_year: 2024
+    model: "3+1+2"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+
+  # ── 尚未改革省份（传统文理） ─────────────────────────────────────
+  # 以下省份截至本文件更新时仍使用传统文理分科，但可能在后续年份改革。
+  # 使用前务必以省招考院官方公告为准。
+  内蒙古:
+    reform_year: 9999  # 暂未公布改革年份
+    model: "传统文理"
+    volunteer_entry: "院校+专业组"
+    subject_category_aliases: {}
+
+  西藏:
+    reform_year: 9999
+    model: "传统文理"
+    volunteer_entry: "院校志愿"
+    subject_category_aliases: {}
+
+  新疆:
+    reform_year: 9999
+    model: "传统文理"
+    volunteer_entry: "院校志愿"
+    subject_category_aliases: {}
+
+  青海:
+    reform_year: 9999
+    model: "传统文理"
+    volunteer_entry: "院校志愿"
+    subject_category_aliases: {}
+
+  宁夏:
+    reform_year: 9999
+    model: "传统文理"
+    volunteer_entry: "院校志愿"
+    subject_category_aliases: {}

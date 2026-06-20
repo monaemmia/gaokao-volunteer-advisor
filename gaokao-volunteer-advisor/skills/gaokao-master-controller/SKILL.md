@@ -22,10 +22,57 @@ Coordinate the full Gaokao volunteer planning workflow. Search for latest data a
 
 ## Full Planning Workflow
 
-### Step 1 — Candidate Profiling
+### Step 0 — Data Integrity Validation
+Run `validate_candidate` (Python script) on any candidate data already provided.
+
+Key checks (added in Phase 1 restructure):
+- **Province + year → exam model auto-inference**: system infers exam_model from `province_exam_model.yaml`. If user-reported model conflicts with inference, block and ask user to verify.
+- **Score-rank consistency**: if verified checkpoint data exists for this province/year/subject_category, validate the score-rank pair. Deviation > 30% from expected → ERROR, must resolve before continuing.
+- **Batch name normalization**: old batch names (本科一批/二批) are auto-mapped to current names (本科批) for merged-batch provinces.
+- **Reform first year flag**: if this is the province's first year of new gaokao, add `new_reform_year` warning to all downstream risk assessments.
+
+If any ERROR (not just warnings) from Step 0 → stop and resolve with user before proceeding.
+
+---
+
+### Step 0.5 — Intake Diagnostic (Methodology Routing)
+Invoke `gaokao-intake-diagnostic`.
+
+Determine which methodology path (A–E) fits this candidate:
+- **A**: 就业导向（张雪峰八连问）— must employ after undergrad
+- **B**: 兴趣探索（霍兰德）— strong personal interest exists
+- **C**: 行业赛道 — family has industry foresight
+- **D**: 三维交集 — no strong signals, balanced default
+- **E**: 家庭资源匹配 — family has industry contacts
+
+**Short-circuit**: if the candidate has already provided clear signals (named career goal, named industry resource, etc.), skip the diagnostic questions and route directly.
+
+Output: `diagnostic_result`
+
+---
+
+### Step 0.8 — Major Direction Funnel
+Invoke `gaokao-major-funnel`.
+
+Run the path-specific question sequence from `diagnostic_result`. Ask one question at a time. Stop when enough direction signals are collected.
+
+Output: `direction_profile` containing:
+- `primary_directions`: top 2-3 major directions to target
+- `secondary_directions`: acceptable alternatives
+- `soft_excluded` / `hard_excluded`: majors to avoid
+- `suggested_strategy`: feeds into plan-generator strategy selection
+
+Pass `direction_profile` to Step 1.
+
+---
+
+### Step 1 — Candidate Profiling (Gap Fill Only)
 Invoke `gaokao-candidate-profiler`.
 
-Collect: province, year, score, rank, subject category, target batch, budget, major preferences, career goals, family constraints, risk preference.
+At this point, major preferences, exclusions, and strategy are already determined by Steps 0.5–0.8. The profiler only needs to collect remaining **A-layer and B-layer fields** that are still missing:
+- Required if missing: score, rank, province, year, subject_category, target_batch
+- Collect if missing: budget, family_constraints, can_accept_adjustment, physical_exam_limits
+- Do NOT re-ask about major preferences — they come from direction_profile
 
 **Hard stops** (cannot continue without):
 - Province — determines all subsequent data searches
@@ -192,6 +239,10 @@ Scripts are optional acceleration tools — the workflow above applies with or w
 | `../../shared/references/master_workflow.md` | Detailed workflow reference |
 | `../../shared/references/safety_rules.md` | Forbidden language patterns |
 | `../../shared/references/decision_engine_usage.md` | Script CLI entries |
+| `../../shared/config/province_exam_model.yaml` | Province exam model + reform year config |
+| `../../shared/config/rank_checkpoints.yaml` | Score-rank consistency checkpoints |
+| `../../shared/schemas/workflow_state.schema.json` | Workflow state tracking schema |
+| `../../shared/schemas/strategy_profile.schema.json` | Strategy profile schema |
 
 ## Boundaries
 

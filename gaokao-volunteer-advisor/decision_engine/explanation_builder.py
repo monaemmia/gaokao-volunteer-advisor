@@ -6,7 +6,14 @@ import argparse
 import json
 from typing import Any
 
-from .common import list_from_payload, load_data, validate_schema, write_json
+from .common import (
+    ADJUSTMENT_LABELS,
+    ADMISSION_LABELS,
+    list_from_payload,
+    load_data,
+    validate_schema,
+    write_json,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -27,27 +34,11 @@ def _join(items: list[str], sep: str = "；") -> str:
 
 
 def _risk_label(level: str | None) -> str:
-    labels = {
-        "S0": "禁止录取",
-        "S1": "极高风险",
-        "S2": "冲刺",
-        "S3": "偏冲",
-        "S4": "稳妥",
-        "S5": "保底",
-        "S6": "过度保守",
-    }
-    return labels.get(level or "", level or "未知")
+    return ADMISSION_LABELS.get(level or "", level or "未知")
 
 
 def _adj_label(level: str | None) -> str:
-    labels = {
-        "T0": "无调剂",
-        "T1": "低调剂风险",
-        "T2": "中等调剂风险",
-        "T3": "高调剂风险",
-        "T4": "不可接受",
-    }
-    return labels.get(level or "", level or "未知")
+    return ADJUSTMENT_LABELS.get(level or "", level or "未知")
 
 
 # ---------------------------------------------------------------------------
@@ -109,14 +100,15 @@ def _explain_adjustment_risk(risk: dict[str, Any]) -> str:
 def _explain_fit_highlights(fit_score: dict[str, Any] | None) -> list[str]:
     if not fit_score:
         return []
-    dimensions = fit_score.get("dimensions") or {}
+    # fit_scorer outputs flat dicts: "scores" + "dimension_notes" (not nested "dimensions")
+    scores = fit_score.get("scores") or {}
+    notes = fit_score.get("dimension_notes") or {}
     highlights = []
-    for dim, val in sorted(dimensions.items(), key=lambda x: -(x[1].get("score", 0) if isinstance(x[1], dict) else 0)):
-        if not isinstance(val, dict):
+    for dim, score in sorted(scores.items(), key=lambda x: -x[1]):
+        if not isinstance(score, (int, float)):
             continue
-        score = val.get("score")
-        note = val.get("note") or ""
-        if score is not None and score >= 7.0:
+        if score >= 7.0:
+            note = notes.get(dim) or ""
             highlights.append(f"{dim}={score:.1f}（{note}）" if note else f"{dim}={score:.1f}")
         if len(highlights) >= 3:
             break
@@ -134,13 +126,13 @@ def _explain_concerns(risk: dict[str, Any], hard: dict[str, Any], fit_score: dic
         concerns.append("需复核：" + r)
     # Low-scoring fit dimensions
     if fit_score:
-        dimensions = fit_score.get("dimensions") or {}
-        for dim, val in dimensions.items():
-            if not isinstance(val, dict):
+        scores = fit_score.get("scores") or {}
+        notes = fit_score.get("dimension_notes") or {}
+        for dim, score in scores.items():
+            if not isinstance(score, (int, float)):
                 continue
-            score = val.get("score")
-            note = val.get("note") or ""
-            if score is not None and score < 4.0:
+            if score < 4.0:
+                note = notes.get(dim) or ""
                 concerns.append(f"{dim}偏低（{score:.1f}）：{note}" if note else f"{dim}偏低（{score:.1f}）")
     return concerns[:4]
 
@@ -373,6 +365,9 @@ def build_explanations(
         "final_notes": final_notes,
         "generated_by": "decision_engine.explanation_builder",
     }
+    schema_errors = validate_schema(result, "explanation_result")
+    if schema_errors:
+        result["schema_errors"] = schema_errors
     return result
 
 

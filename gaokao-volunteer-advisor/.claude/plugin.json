@@ -17,8 +17,10 @@
     "minVersion": "2.0.0",
     "entrypoint": "CLAUDE.md",
     "commands": {
-      "gaokao-master-controller": "Run the full 12-step Gaokao volunteer planning workflow",
-      "gaokao-candidate-profiler": "Build structured candidate profile and strategy profile",
+      "gaokao-master-controller": "Run the full planning workflow (includes intake diagnostic, major funnel, and downstream engine)",
+      "gaokao-intake-diagnostic": "5-question methodology routing — determines which major-direction path (A–E) fits the candidate",
+      "gaokao-major-funnel": "Adaptive major-direction funnel — runs path A/B/C/D/E to output direction_profile",
+      "gaokao-candidate-profiler": "Build structured candidate profile — receives direction_profile from funnel and fills remaining fields",
       "gaokao-province-rules": "Interpret province-specific volunteer filing rules",
       "gaokao-source-governance": "Classify and validate Gaokao data sources",
       "gaokao-admission-unit": "Match candidates to real admission units/plans",

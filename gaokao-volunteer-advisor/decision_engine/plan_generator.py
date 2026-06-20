@@ -214,8 +214,21 @@ def generate_plan(
     usable_rows = []
     excluded_units = []
     for unit_id, unit in units_by_id.items():
-        hard = hard_by_id[unit_id]
-        risk = risk_by_id[unit_id]
+        hard = hard_by_id.get(unit_id)
+        risk = risk_by_id.get(unit_id)
+        if hard is None or risk is None:
+            excluded_units.append(
+                {
+                    "unit_id": unit_id,
+                    "university_name": unit.get("university_name", ""),
+                    "major_or_group": _major_or_group(unit),
+                    "action": "data_gap",
+                    "reason": "缺少硬过滤或风险评估结果，无法纳入志愿方案。请确保该单元已通过前置步骤处理。",
+                    "rule_id": "missing_hard_or_risk_result",
+                    "manual_review_possible": True,
+                }
+            )
+            continue
         if hard["status"] in {"exclude", "not_final_plan"}:
             excluded_units.append(
                 {
@@ -243,18 +256,9 @@ def generate_plan(
                 }
             )
             continue
-        if hard["status"] == "not_as_safety":
-            excluded_units.append(
-                {
-                    "unit_id": unit_id,
-                    "university_name": unit.get("university_name", ""),
-                    "major_or_group": _major_or_group(unit),
-                    "action": "not_as_safety",
-                    "reason": "；".join(hard.get("failed_reasons") or []),
-                    "rule_id": "、".join(hard.get("matched_rules") or []),
-                    "manual_review_possible": True,
-                }
-            )
+        # not_as_safety: unit is usable in plans (as 冲/稳) but NOT as 保底.
+        # The constraint is communicated via risk_warning in each volunteer entry.
+        # Do NOT add to excluded_units — the unit genuinely participates in plans.
         usable_rows.append((unit, risk, hard))
 
     plans = [

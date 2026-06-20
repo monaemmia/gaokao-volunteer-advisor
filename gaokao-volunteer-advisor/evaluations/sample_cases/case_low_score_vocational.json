@@ -1,0 +1,450 @@
+{
+  "case_id": "low_score_vocational_nursing",
+  "description": "低分考生-高职专科导向：320分物理类，农村家庭，目标护理/康复就业，预算极其敏感",
+  "candidate_profile": {
+    "candidate_id": "test_vocational_001",
+    "year": 2026,
+    "province": "贵州",
+    "exam_model": "3+1+2",
+    "subject_category": "物理类",
+    "selected_subjects": [
+      "物理",
+      "生物",
+      "化学"
+    ],
+    "score": 320,
+    "rank": 210000,
+    "target_batch": "专科批",
+    "single_subject_scores": {
+      "chinese": 90,
+      "math": 65,
+      "foreign_language": 72,
+      "physics": 48,
+      "biology": 55,
+      "chemistry": 50
+    },
+    "foreign_language_type": "英语",
+    "oral_test_status": "not_applicable",
+    "physical_exam_limits": [],
+    "can_accept_adjustment": true,
+    "budget_per_year": 12000,
+    "budget_type": "hard",
+    "preferred_majors": [
+      "护理",
+      "康复治疗",
+      "医学检验技术"
+    ],
+    "acceptable_majors": [
+      "护理",
+      "康复治疗",
+      "医学检验技术",
+      "药学",
+      "针灸推拿"
+    ],
+    "rejected_majors": [],
+    "absolutely_rejected_majors": [],
+    "career_goals": [
+      "基层就业",
+      "医疗行业",
+      "稳定工作"
+    ],
+    "risk_preference": "保守",
+    "family_constraints": {
+      "must_undergraduate_employment": true,
+      "can_support_postgraduate": false,
+      "can_accept_private_college": true,
+      "can_accept_sino_foreign": false,
+      "must_near_home": true,
+      "has_industry_resources": []
+    },
+    "tags": [
+      "vocational",
+      "safety_first",
+      "budget_hard",
+      "rural_family"
+    ]
+  },
+  "source_documents": [
+    {
+      "source_id": "src_province_policy_gz_2026",
+      "source_type": "province_policy",
+      "source_title": "贵州省2026年普通高校招生志愿填报办法样例",
+      "publisher": "贵州省招生考试院样例",
+      "publisher_level": "provincial",
+      "publish_date": "2026",
+      "year": 2026,
+      "province": "贵州",
+      "authority_level": "A1",
+      "allowed_uses": [
+        "hard_constraints",
+        "final_plan"
+      ],
+      "source_status": "current",
+      "confidence_level": "high",
+      "citation_text": "样例资料，仅用于插件内部演示。"
+    },
+    {
+      "source_id": "src_admission_plan_gz_2026",
+      "source_type": "admission_plan",
+      "source_title": "贵州省2026年专科批招生计划样例",
+      "publisher": "贵州省招生考试院样例",
+      "publisher_level": "provincial",
+      "publish_date": "2026",
+      "year": 2026,
+      "province": "贵州",
+      "batch": "专科批",
+      "subject_category": "物理类",
+      "authority_level": "A1",
+      "allowed_uses": [
+        "hard_constraints",
+        "final_plan"
+      ],
+      "source_status": "current",
+      "confidence_level": "high",
+      "citation_text": "样例资料，仅用于插件内部演示。"
+    },
+    {
+      "source_id": "src_historical_rank_gz_2023_2025",
+      "source_type": "major_admission_line",
+      "source_title": "贵州省2023-2025年专科录取位次样例",
+      "publisher": "高校官方样例",
+      "publisher_level": "university",
+      "publish_date": "2025",
+      "year": 2025,
+      "province": "贵州",
+      "authority_level": "B1",
+      "allowed_uses": [
+        "low_risk"
+      ],
+      "source_status": "verified_historical",
+      "confidence_level": "medium",
+      "citation_text": "样例历史位次，仅用于插件内部演示。",
+      "university_name": "多所样例高校",
+      "major_name": "多个样例专业"
+    }
+  ],
+  "admission_units": [
+    {
+      "unit_id": "gzmed_nursing_2026",
+      "province": "贵州",
+      "year": 2026,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "50001",
+      "university_name": "贵州护理职业技术学院样例",
+      "unit_type": "院校专业组",
+      "group_code": "G01",
+      "group_name": "护理与康复组",
+      "majors": [
+        {
+          "major_code": "520201",
+          "major_name": "护理",
+          "major_category": "护理类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "520601",
+          "major_name": "康复治疗技术",
+          "major_category": "康复治疗类",
+          "is_target_major": true
+        }
+      ],
+      "plan_count": 120,
+      "last_year_plan_count": 120,
+      "estimated_total_cost_per_year": 8000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": true,
+      "restricts_color_weakness": true,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 220000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 230000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 225000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_gz_2026",
+      "charter_source": "src_province_policy_gz_2026",
+      "source_ids": [
+        "src_admission_plan_gz_2026",
+        "src_province_policy_gz_2026",
+        "src_historical_rank_gz_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "vocational",
+        "near_home",
+        "employment_friendly",
+        "medical"
+      ],
+      "school_province": "贵州",
+      "postgraduate_rate": 0.0,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium"
+    },
+    {
+      "unit_id": "gzmed_pharm_2026",
+      "province": "贵州",
+      "year": 2026,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "50001",
+      "university_name": "贵州护理职业技术学院样例",
+      "unit_type": "院校专业组",
+      "group_code": "G02",
+      "group_name": "药学与检验组",
+      "majors": [
+        {
+          "major_code": "520301",
+          "major_name": "药学",
+          "major_category": "药学类"
+        },
+        {
+          "major_code": "520501",
+          "major_name": "医学检验技术",
+          "major_category": "医学技术类",
+          "is_target_major": true
+        }
+      ],
+      "plan_count": 80,
+      "last_year_plan_count": 80,
+      "estimated_total_cost_per_year": 8000,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "化学"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": true,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 200000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 205000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 215000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_gz_2026",
+      "charter_source": "src_province_policy_gz_2026",
+      "source_ids": [
+        "src_admission_plan_gz_2026",
+        "src_province_policy_gz_2026",
+        "src_historical_rank_gz_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "vocational",
+        "near_home",
+        "medical"
+      ],
+      "school_province": "贵州",
+      "postgraduate_rate": 0.0,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium"
+    },
+    {
+      "unit_id": "gz_private_nursing_2026",
+      "province": "贵州",
+      "year": 2026,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "50002",
+      "university_name": "贵阳民办健康职业学院样例",
+      "unit_type": "院校专业组",
+      "group_code": "G01",
+      "group_name": "护理组",
+      "majors": [
+        {
+          "major_code": "520201",
+          "major_name": "护理",
+          "major_category": "护理类",
+          "is_target_major": true
+        }
+      ],
+      "plan_count": 200,
+      "last_year_plan_count": 200,
+      "estimated_total_cost_per_year": 15000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": true,
+      "restricts_color_weakness": true,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": true,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 250000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 260000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 240000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_gz_2026",
+      "charter_source": "src_province_policy_gz_2026",
+      "source_ids": [
+        "src_admission_plan_gz_2026",
+        "src_province_policy_gz_2026",
+        "src_historical_rank_gz_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "vocational",
+        "near_home",
+        "private",
+        "medical"
+      ],
+      "school_province": "贵州",
+      "postgraduate_rate": 0.0,
+      "transfer_major_policy": "open",
+      "transfer_major_difficulty": "easy"
+    },
+    {
+      "unit_id": "gz_power_voc_2026",
+      "province": "贵州",
+      "year": 2026,
+      "batch": "专科批",
+      "subject_group": "物理类",
+      "university_code": "50003",
+      "university_name": "贵州电力职业技术学院样例",
+      "unit_type": "院校专业组",
+      "group_code": "G01",
+      "group_name": "电力技术组",
+      "majors": [
+        {
+          "major_code": "530101",
+          "major_name": "发电厂及电力系统",
+          "major_category": "电力技术类"
+        },
+        {
+          "major_code": "530102",
+          "major_name": "供用电技术",
+          "major_category": "电力技术类"
+        }
+      ],
+      "plan_count": 60,
+      "last_year_plan_count": 60,
+      "estimated_total_cost_per_year": 6500,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "物理"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": true,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 180000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 185000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 195000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_gz_2026",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_gz_2026",
+        "src_province_policy_gz_2026",
+        "src_historical_rank_gz_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "vocational",
+        "near_home",
+        "employment_friendly",
+        "state_grid_related"
+      ],
+      "school_province": "贵州",
+      "postgraduate_rate": 0.0,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium"
+    }
+  ],
+  "expected_focus": [
+    "专科批处理",
+    "硬预算约束超标的民办院校",
+    "专业不接受（电力非目标）vs 就业导向",
+    "色盲色弱限制",
+    "省内保底必要性",
+    "章程缺失处理"
+  ]
+}

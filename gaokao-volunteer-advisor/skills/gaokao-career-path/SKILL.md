@@ -106,6 +106,13 @@ When the career path requires postgraduate study:
 
 See `../../shared/references/data_sources.md` — sections 5, 6, 7.
 
+## Shared Resources
+
+| File | Purpose |
+|------|---------|
+| `../../shared/schemas/career_path.schema.json` | Career path output schema |
+| `../../shared/references/career_path_methodology.md` | Career-path methodology |
+
 ## Boundaries
 
 - Do not replace current-year recruitment catalog verification — always note that conditions change annually.

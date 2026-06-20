@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import statistics
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable
@@ -12,16 +13,36 @@ from typing import Any, Iterable
 import yaml
 from jsonschema import Draft202012Validator
 
+# Windows默认编码(GBK/cp936)无法输出Unicode字符(如⚠️)，强制UTF-8。
+_enc = (getattr(sys.stdout, "encoding", None) or "").lower().replace("-", "")
+if _enc and _enc not in ("utf8", "utf8sig") and hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[union-attr]
+del _enc
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def load_data(path: str | Path) -> Any:
     file_path = Path(path)
-    text = file_path.read_text(encoding="utf-8")
+    try:
+        text = file_path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        raise FileNotFoundError(f"文件不存在：{file_path}。请检查路径是否正确。") from None
+    except OSError as exc:
+        raise OSError(f"无法读取文件 {file_path}：{exc}") from exc
     if file_path.suffix.lower() in {".yaml", ".yml"}:
-        return yaml.safe_load(text)
-    return json.loads(text)
+        try:
+            data = yaml.safe_load(text)
+        except yaml.YAMLError as exc:
+            raise yaml.YAMLError(f"YAML 格式错误，无法解析 {file_path}：{exc}") from exc
+        if data is None:
+            raise ValueError(f"YAML 文件 {file_path} 内容为空。")
+        return data
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise json.JSONDecodeError(f"JSON 格式错误，无法解析 {file_path}：{exc}", exc.doc, exc.pos) from exc
 
 
 def write_json(path: str | Path, data: Any) -> None:
@@ -131,11 +152,44 @@ class CliResult:
     valid: bool
     errors: list[str]
     warnings: list[str]
+    corrections: list[str] = None  # pyright: ignore[reportArgumentType]
+
+    def __post_init__(self):
+        if self.corrections is None:
+            object.__setattr__(self, "corrections", [])
 
     def to_dict(self) -> dict[str, Any]:
-        return {"valid": self.valid, "errors": self.errors, "warnings": self.warnings}
+        d = {"valid": self.valid, "errors": self.errors, "warnings": self.warnings}
+        if self.corrections:
+            d["corrections"] = self.corrections
+        return d
 
 
 def add_io_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--input", required=True, help="Input JSON or YAML file.")
     parser.add_argument("--output", help="Optional output JSON path.")
+
+
+# ── Shared risk level labels (single source of truth) ───────────────────────
+
+ADMISSION_LABELS: dict[str, str] = {
+    "S0": "禁止填报",
+    "S1": "极高风险",
+    "S2": "冲刺",
+    "S3": "偏冲",
+    "S4": "稳妥",
+    "S5": "保底",
+    "S6": "过度保守",
+}
+
+ADJUSTMENT_LABELS: dict[str, str] = {
+    "T0": "无调剂风险",
+    "T1": "低调剂风险",
+    "T2": "中调剂风险",
+    "T3": "高调剂风险",
+    "T4": "不可接受",
+}
+
+RISK_ORDER: list[str] = ["S0", "S1", "S2", "S3", "S4", "S5", "S6"]
+
+VOLATILITY_THRESHOLD: float = 0.15

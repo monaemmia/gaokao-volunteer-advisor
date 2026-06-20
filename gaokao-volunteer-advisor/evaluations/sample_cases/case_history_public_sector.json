@@ -1,0 +1,444 @@
+{
+  "case_id": "history_category_public_sector",
+  "description": "历史类考生-考公导向：570分历史类，黑龙江，目标法学/汉语言/公共管理，家庭有公务员传统",
+  "candidate_profile": {
+    "candidate_id": "test_history_civil_001",
+    "year": 2026,
+    "province": "黑龙江",
+    "exam_model": "3+1+2",
+    "subject_category": "历史类",
+    "selected_subjects": [
+      "历史",
+      "政治",
+      "地理"
+    ],
+    "score": 570,
+    "rank": 4500,
+    "target_batch": "本科批",
+    "single_subject_scores": {
+      "chinese": 125,
+      "math": 105,
+      "foreign_language": 120,
+      "history": 85,
+      "politics": 82,
+      "geography": 53
+    },
+    "foreign_language_type": "英语",
+    "oral_test_status": "not_applicable",
+    "physical_exam_limits": [],
+    "can_accept_adjustment": true,
+    "budget_per_year": 25000,
+    "budget_type": "soft",
+    "preferred_majors": [
+      "法学",
+      "汉语言文学",
+      "公共管理类"
+    ],
+    "acceptable_majors": [
+      "法学",
+      "汉语言文学",
+      "公共管理类",
+      "新闻传播学类",
+      "思想政治教育"
+    ],
+    "rejected_majors": [
+      "护理学",
+      "会计学",
+      "工商管理类"
+    ],
+    "absolutely_rejected_majors": [
+      "护理学"
+    ],
+    "career_goals": [
+      "公务员",
+      "事业单位",
+      "国企"
+    ],
+    "risk_preference": "保守",
+    "family_constraints": {
+      "must_undergraduate_employment": false,
+      "can_support_postgraduate": true,
+      "can_accept_private_college": false,
+      "can_accept_sino_foreign": false,
+      "must_near_home": null,
+      "has_industry_resources": [
+        "家族有公务员传统"
+      ]
+    },
+    "tags": [
+      "public_sector",
+      "history_category",
+      "conservative"
+    ]
+  },
+  "source_documents": [
+    {
+      "source_id": "src_province_policy_hlj_2026",
+      "source_type": "province_policy",
+      "source_title": "黑龙江省2026年普通高校招生志愿填报办法样例",
+      "publisher": "黑龙江省招生考试院样例",
+      "publisher_level": "provincial",
+      "publish_date": "2026",
+      "year": 2026,
+      "province": "黑龙江",
+      "authority_level": "A1",
+      "allowed_uses": [
+        "hard_constraints",
+        "final_plan"
+      ],
+      "source_status": "current",
+      "confidence_level": "high",
+      "citation_text": "样例资料，仅用于插件内部演示。"
+    },
+    {
+      "source_id": "src_admission_plan_hlj_2026",
+      "source_type": "admission_plan",
+      "source_title": "黑龙江省2026年本科批招生计划样例",
+      "publisher": "黑龙江省招生考试院样例",
+      "publisher_level": "provincial",
+      "publish_date": "2026",
+      "year": 2026,
+      "province": "黑龙江",
+      "batch": "本科批",
+      "subject_category": "历史类",
+      "authority_level": "A1",
+      "allowed_uses": [
+        "hard_constraints",
+        "final_plan"
+      ],
+      "source_status": "current",
+      "confidence_level": "high",
+      "citation_text": "样例资料，仅用于插件内部演示。"
+    },
+    {
+      "source_id": "src_historical_rank_hlj_2023_2025",
+      "source_type": "major_admission_line",
+      "source_title": "黑龙江省2023-2025年历史类录取位次样例",
+      "publisher": "高校官方样例",
+      "publisher_level": "university",
+      "publish_date": "2025",
+      "year": 2025,
+      "province": "黑龙江",
+      "authority_level": "B1",
+      "allowed_uses": [
+        "low_risk"
+      ],
+      "source_status": "verified_historical",
+      "confidence_level": "medium",
+      "citation_text": "样例历史位次，仅用于插件内部演示。",
+      "university_name": "多所样例高校",
+      "major_name": "多个样例专业"
+    }
+  ],
+  "admission_units": [
+    {
+      "unit_id": "hlju_law_2026",
+      "province": "黑龙江",
+      "year": 2026,
+      "batch": "本科批",
+      "subject_group": "历史类",
+      "university_code": "10212",
+      "university_name": "黑龙江大学样例",
+      "unit_type": "院校专业组",
+      "group_code": "G01",
+      "group_name": "法学组",
+      "majors": [
+        {
+          "major_code": "030101",
+          "major_name": "法学",
+          "major_category": "法学类",
+          "is_target_major": true
+        }
+      ],
+      "plan_count": 45,
+      "last_year_plan_count": 45,
+      "estimated_total_cost_per_year": 6500,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "政治"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 5000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 4800,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 4500,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_hlj_2026",
+      "charter_source": "src_province_policy_hlj_2026",
+      "source_ids": [
+        "src_admission_plan_hlj_2026",
+        "src_province_policy_hlj_2026",
+        "src_historical_rank_hlj_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "law",
+        "public_sector",
+        "near_home"
+      ],
+      "school_province": "黑龙江",
+      "postgraduate_rate": 0.3,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium"
+    },
+    {
+      "unit_id": "hrbnu_chinese_2026",
+      "province": "黑龙江",
+      "year": 2026,
+      "batch": "本科批",
+      "subject_group": "历史类",
+      "university_code": "10231",
+      "university_name": "哈尔滨师范大学样例",
+      "unit_type": "院校专业组",
+      "group_code": "G02",
+      "group_name": "汉语言文学组",
+      "majors": [
+        {
+          "major_code": "050101",
+          "major_name": "汉语言文学",
+          "major_category": "中国语言文学类",
+          "is_target_major": true
+        }
+      ],
+      "plan_count": 35,
+      "last_year_plan_count": 35,
+      "estimated_total_cost_per_year": 5500,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 7000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 6800,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 6500,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_hlj_2026",
+      "charter_source": "src_province_policy_hlj_2026",
+      "source_ids": [
+        "src_admission_plan_hlj_2026",
+        "src_province_policy_hlj_2026",
+        "src_historical_rank_hlj_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "public_sector",
+        "near_home",
+        "education"
+      ],
+      "school_province": "黑龙江",
+      "postgraduate_rate": 0.2,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "medium"
+    },
+    {
+      "unit_id": "jlul_law_2026_hlj",
+      "province": "黑龙江",
+      "year": 2026,
+      "batch": "本科批",
+      "subject_group": "历史类",
+      "university_code": "10183",
+      "university_name": "吉林大学样例",
+      "unit_type": "院校专业组",
+      "group_code": "G03",
+      "group_name": "法学组",
+      "majors": [
+        {
+          "major_code": "030101",
+          "major_name": "法学",
+          "major_category": "法学类",
+          "is_target_major": true
+        }
+      ],
+      "plan_count": 8,
+      "last_year_plan_count": 8,
+      "estimated_total_cost_per_year": 7000,
+      "campus": "主校区",
+      "selected_subject_requirement": [],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 3000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 2800,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 3500,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_hlj_2026",
+      "charter_source": "src_province_policy_hlj_2026",
+      "source_ids": [
+        "src_admission_plan_hlj_2026",
+        "src_province_policy_hlj_2026",
+        "src_historical_rank_hlj_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "985",
+        "strong_law",
+        "public_sector",
+        "out_of_province"
+      ],
+      "school_province": "吉林",
+      "postgraduate_rate": 0.45,
+      "transfer_major_policy": "restricted",
+      "transfer_major_difficulty": "hard"
+    },
+    {
+      "unit_id": "hrbnu_pa_2026",
+      "province": "黑龙江",
+      "year": 2026,
+      "batch": "本科批",
+      "subject_group": "历史类",
+      "university_code": "10231",
+      "university_name": "哈尔滨师范大学样例",
+      "unit_type": "院校专业组",
+      "group_code": "G04",
+      "group_name": "公共管理与思政组",
+      "majors": [
+        {
+          "major_code": "120401",
+          "major_name": "公共事业管理",
+          "major_category": "公共管理类",
+          "is_target_major": true
+        },
+        {
+          "major_code": "030503",
+          "major_name": "思想政治教育",
+          "major_category": "马克思主义理论类"
+        }
+      ],
+      "plan_count": 40,
+      "last_year_plan_count": 40,
+      "estimated_total_cost_per_year": 5500,
+      "campus": "主校区",
+      "selected_subject_requirement": [
+        "政治"
+      ],
+      "single_subject_requirements": null,
+      "foreign_language_requirement": null,
+      "oral_test_required": false,
+      "physical_exam_requirements": [],
+      "restricts_color_blindness": false,
+      "restricts_color_weakness": false,
+      "adjustment_scope": "组内调剂",
+      "has_adjustment": true,
+      "is_sino_foreign": false,
+      "is_private": false,
+      "is_large_category": false,
+      "is_new_major": false,
+      "special_attribute": [],
+      "historical_admission": [
+        {
+          "year": 2023,
+          "min_rank": 9000,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2024,
+          "min_rank": 8500,
+          "data_level": "major_group_line"
+        },
+        {
+          "year": 2025,
+          "min_rank": 8000,
+          "data_level": "major_group_line"
+        }
+      ],
+      "source_level": "A1",
+      "official_plan_source": "src_admission_plan_hlj_2026",
+      "charter_source": null,
+      "source_ids": [
+        "src_admission_plan_hlj_2026",
+        "src_province_policy_hlj_2026",
+        "src_historical_rank_hlj_2023_2025"
+      ],
+      "source_conflict": false,
+      "tags": [
+        "public_sector",
+        "education",
+        "near_home"
+      ],
+      "school_province": "黑龙江",
+      "postgraduate_rate": 0.2,
+      "transfer_major_policy": "open",
+      "transfer_major_difficulty": "easy"
+    }
+  ],
+  "expected_focus": [
+    "历史类考公导向策略",
+    "法学专业出口分析",
+    "public_sector策略权重",
+    "985冲刺vs省内稳妥的平衡",
+    "省外小名额（吉大仅8人）"
+  ]
+}

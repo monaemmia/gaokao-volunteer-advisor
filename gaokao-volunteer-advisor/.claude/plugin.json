@@ -32,14 +32,16 @@
       "gaokao-career-path": "Reverse-plan from career goals to suitable majors",
       "gaokao-city-industry": "Analyze city industry fit for target majors",
       "gaokao-university-profile": "Profile university platform levels and characteristics",
-      "gaokao-annual-data-builder": "Build annual data layer for a province-year-batch",
       "gaokao-plan-generator": "Generate multi-strategy volunteer plans",
       "gaokao-explanation-builder": "Build human-readable explanations for recommendations",
       "gaokao-final-reviewer": "Final quality gate audit before report delivery",
-      "gaokao-report-writer": "Format approved results into Markdown reports"
+      "gaokao-report-writer": "Format approved results into Markdown reports",
+      "gaokao-holland-test": "Administer Holland RIASEC major-interest assessment",
+      "gaokao-vocational-upgrade-path": "Plan junior-college to bachelor upgrade pathways",
+      "gaokao-stakeholder-alignment": "Surface stakeholder conflicts without changing candidate-centered risk ordering"
     },
     "scripts": {
-      "demo": "python -m decision_engine.demo_pipeline --case evaluations/sample_cases/{case} --output evaluations/generated/{output}",
+      "demo": "python -m decision_engine.demo_pipeline --case {case} --output {output}",
       "validate-candidate": "python -m decision_engine.validate_candidate --input {input} --output {output}",
       "validate-source": "python -m decision_engine.validate_source --input {input} --output {output}",
       "hard-filter": "python -m decision_engine.hard_filter --input {input} --output {output}",

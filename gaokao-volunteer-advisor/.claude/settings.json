@@ -1,17 +1,17 @@
 {
-  "description": "Gaokao Volunteer Advisor - Claude Code plugin settings. Provides 21 custom slash commands and pre-approved permissions for the deterministic Python decision engine.",
+  "description": "Gaokao Volunteer Advisor - Claude Code plugin settings. Provides 22 custom slash commands and pre-approved permissions for the deterministic Python decision engine.",
   "hooks": {
     "UserPromptSubmit": [
       {
         "matcher": "^/(gaokao-)",
-        "command": "python \"c:\\Users\\monae\\Desktop\\高考志愿填报\\gaokao-volunteer-advisor\\.claude\\skill_router.py\"",
+        "command": "python \".claude\\skill_router.py\"",
         "description": "Route /gaokao-* slash commands to their corresponding skill SKILL.md definitions. Each skill follows a structured workflow with deterministic Python script backing.",
         "timeout": 10000
       }
     ],
     "Stop": [
       {
-        "command": "python -c \"print('Gaokao Volunteer Advisor session ended. Reports saved to evaluations/generated/ if pipeline was run.')\"",
+        "command": "python -c \"print('Gaokao Volunteer Advisor session ended.')\"",
         "description": "Reminder on session end about output locations"
       }
     ]
@@ -23,9 +23,7 @@
       "Bash(mkdir *)",
       "Read(gaokao-volunteer-advisor/**)",
       "Read(shared/**)",
-      "Read(evaluations/**)",
       "Read(skills/**)",
-      "Write(gaokao-volunteer-advisor/evaluations/generated/**)",
       "Edit(gaokao-volunteer-advisor/**)",
       "Glob(gaokao-volunteer-advisor/**)",
       "Grep(gaokao-volunteer-advisor/**)"

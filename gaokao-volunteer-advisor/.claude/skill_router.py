@@ -78,7 +78,6 @@ if __name__ == "__main__":
         "/gaokao-career-path": "gaokao-career-path",
         "/gaokao-city-industry": "gaokao-city-industry",
         "/gaokao-university-profile": "gaokao-university-profile",
-        "/gaokao-annual-data-builder": "gaokao-annual-data-builder",
         "/gaokao-plan-generator": "gaokao-plan-generator",
         "/gaokao-explanation-builder": "gaokao-explanation-builder",
         "/gaokao-final-reviewer": "gaokao-final-reviewer",

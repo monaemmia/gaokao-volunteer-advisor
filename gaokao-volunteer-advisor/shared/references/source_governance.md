@@ -74,7 +74,6 @@ data/
 ## 六、Skill 使用要求
 
 - `gaokao-source-governance` 负责采集、分级、记录和冲突标注。
-- `gaokao-annual-data-builder` 只能从已验证资料生成年度数据包。
 - `gaokao-province-rules` 只能从 A1/A0 资料写入省份适配器。
 - `gaokao-hard-filter` 必须拒绝没有官方资料支撑的硬性限制。
 - `gaokao-risk-ranker` 必须区分历史风险推断和当年计划可报性。

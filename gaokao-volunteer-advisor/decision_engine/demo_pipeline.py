@@ -1,9 +1,4 @@
-"""Run a minimal end-to-end decision-engine demo on a sample case.
-
-Supports an optional --package-manifest argument. When provided, source
-validation is extended with package cross-referencing via source_linker, and
-the final review receives the cross-validation result.
-"""
+"""Run a minimal end-to-end decision-engine demo on a case payload."""
 
 from __future__ import annotations
 
@@ -20,26 +15,17 @@ from .major_exit_analyzer import analyze_units
 from .plan_generator import generate_plan
 from .risk_ranker import rank_units
 from .validate_candidate import validate_candidate
-from .validate_source import validate_sources, validate_sources_with_package
+from .validate_source import validate_sources
 
 
-def run_demo(
-    case_payload: dict[str, Any],
-    package: dict[str, Any] | None = None,
-) -> dict[str, Any]:
+def run_demo(case_payload: dict[str, Any]) -> dict[str, Any]:
     candidate = case_payload["candidate_profile"]
     admission_units = list_from_payload(case_payload, "admission_units")
     source_documents = list_from_payload(case_payload, "source_documents")
 
     candidate_validation = validate_candidate(candidate).to_dict()
 
-    package_link_result: dict[str, Any] | None = None
-    if package:
-        from .source_linker import validate_case_against_package
-        pkg_xref = validate_case_against_package(case_payload, package)
-        source_validation = validate_sources_with_package(case_payload, package)
-        package_link_result = pkg_xref
-    elif source_documents:
+    if source_documents:
         source_validation = validate_sources(source_documents)
     else:
         # No source documents provided. Valid only when there are also no admission units
@@ -74,7 +60,6 @@ def run_demo(
         risk_results,
         candidate_validation,
         source_validation,
-        package_link_result=package_link_result,
     )
 
     result: dict[str, Any] = {
@@ -111,13 +96,6 @@ def run_demo(
             "volatile_unit_note_count": len(explanation_result.get("volatile_unit_notes") or []),
         },
     }
-    if package_link_result:
-        result["package_xref"] = package_link_result
-        result["summary"]["package_id"] = package_link_result.get("package_id")
-        result["summary"]["package_valid"] = package_link_result.get("valid")
-        result["summary"]["unresolved_source_count"] = len(
-            (package_link_result.get("link_result") or {}).get("unresolved_ids") or []
-        )
     return result
 
 
@@ -125,18 +103,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Run the minimal Gaokao advisor demo pipeline.")
     parser.add_argument("--case", required=True, help="Sample case JSON path.")
     parser.add_argument("--output", help="Optional output JSON path.")
-    parser.add_argument(
-        "--package-manifest",
-        help="Optional path to data package manifest.json for source cross-validation.",
-    )
     args = parser.parse_args()
-
-    package: dict[str, Any] | None = None
-    if args.package_manifest:
-        from .data_builder import load_package
-        package = load_package(args.package_manifest)
-
-    result = run_demo(load_data(args.case), package=package)
+    result = run_demo(load_data(args.case))
     if args.output:
         write_json(args.output, result)
     else:

@@ -16,18 +16,18 @@ Prevent wrong recommendations caused by:
 
 ```powershell
 # Analyze exit profile for a single major (望名生义检查)
-python -m decision_engine.major_exit_analyzer --major "人工智能" --output evaluations\generated\major_exit_ai.json
+python -m decision_engine.major_exit_analyzer --major "人工智能" --output major_exit_ai.json
 
-# Analyze all majors in a case, check real exit vs candidate expectations
+# Analyze all majors in a live-collected case payload
 python -m decision_engine.major_exit_analyzer \
-  --input evaluations\sample_cases\case_ordinary_family_employment.json \
-  --candidate evaluations\sample_cases\case_ordinary_family_employment.json \
-  --output evaluations\generated\major_exit_profiles.json
+  --input case.json \
+  --candidate case.json \
+  --output major_exit_profiles.json
 
 # Run hard filter to surface adjustment scope rejection conflicts
 python -m decision_engine.hard_filter \
-  --input evaluations\sample_cases\case_ordinary_family_employment.json \
-  --output evaluations\generated\hard_filter_results.json
+  --input case.json \
+  --output hard_filter_results.json
 ```
 
 ## 望名生义 High-Risk Pairs
@@ -83,4 +83,4 @@ When `transfer_major_policy` is `closed` or unknown, explicitly note that the ca
 
 - Do not replace full major-exit analysis (`gaokao-major-exit`); focus on confusion and risk flags.
 - Do not override hard_filter exclusion decisions; surface them clearly to the final reviewer.
-- `adjustment_major_list` is only available when the data package or charter has been parsed; if absent, flag as unknown.
+- `adjustment_major_list` is only available when the live-search workflow has parsed the relevant charter or plan data; if absent, flag as unknown.

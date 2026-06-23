@@ -23,7 +23,9 @@ python -m decision_engine.major_exit_analyzer --major "电气工程及其自动�
 
 If the major is in the KB, the script returns a full `MajorExitProfile` with `evidence.rule_based: true`.
 
-**KB coverage (deterministic analysis available):**
+**KB coverage — 35 条目（deterministic analysis available）:**
+
+本科：
 - 电气工程及其自动化 / 电气类
 - 自动化
 - 计算机科学与技术 / 软件工程 / 人工智能
@@ -34,6 +36,26 @@ If the major is in the KB, the script returns a full `MajorExitProfile` with `ev
 - 护理学
 - 材料科学与工程 / 材料类
 - 法学
+- 会计学 / 财务管理 / 工商管理 / 经济学 / 金融学等财经类
+- 旅游管理 / 酒店管理 / 会展经济与管理
+- 建筑学 / 城乡规划 / 风景园林
+- 行政管理 / 公共事业管理
+
+专科（含 vocational_pathway_info）：
+- 医学技术类（检验/影像/口腔/眼视光）
+- 药学类
+- 康复治疗技术
+- 电力系统自动化技术 / 电气自动化技术
+- 数控技术 / 机械制造类
+- 学前教育
+- 计算机应用技术 / 大数据技术 / 软件技术
+- 旅游与酒店专科
+- 建筑设计 / 建筑工程技术专科
+- 文秘 / 行政管理专科
+- 艺术设计专科
+- 农业技术专科（现代农业 / 园艺 / 畜牧兽医）
+
+KB 条目总计：**35 条**，其中 12 条含 `vocational_pathway_info`（专升本路径信息）。
 
 ---
 
@@ -44,6 +66,22 @@ KB entries give general patterns. For school-specific analysis (e.g., "this part
 1. **Employment quality report**: Search "[学校名称] [年份] 就业质量报告" — usually published on school employment office website
 2. **Postgraduate rate**: Search "[学校名称] [专业] 保研率" or check school research graduate school's 推免公示
 3. **Major strength ranking**: Search "[专业] 第五轮学科评估 [学校名称]" for discipline rating
+
+---
+
+### Step 2.5 — 专科考生：读取 vocational_pathway_info
+
+当 `candidate.target_batch` 含"专科"或 `candidate.upgrade_intent = "junior_to_bachelor"` 时，KB 条目中的 `vocational_pathway_info` 字段提供专升本路径数据：
+
+| 字段 | 含义 |
+|------|------|
+| `is_vocational_major` | 是否为专科专业 |
+| `transfer_rate_estimate` | 该专业方向的专升本升学率估算（0–1） |
+| `transfer_difficulty` | 升本难度：easy / medium / hard / unclear |
+| `top_bachelor_targets` | 常见升本目标本科专业列表 |
+| `transfer_pathway_notes` | 额外注意事项（如特殊考试科目、政策限制） |
+
+`vocational_pathway_info` 作为 `MajorExitProfile.vocational_pathway_info` 字段输出，供 `gaokao-vocational-upgrade-path` 技能读取。当字段缺失时，输出 `evidence.gaps: ["vocational_pathway_info missing"]`。
 
 ---
 

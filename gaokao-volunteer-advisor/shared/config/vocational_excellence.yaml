@@ -1,0 +1,178 @@
+# 国家双高计划职业院校参考表
+# 全国高水平高职学校和专业群建设计划（2019年首批、2023年更新）
+#
+# 数据来源：教育部 2023 年双高计划公示（以官网最新公示为准）
+# 用途：供 fit_scorer 参考，辅助 LLM 技能核对双高资质；不作为强制数据源。
+#       招生单元的 dual_high_classification 字段（A/B）由数据采集技能在线核对后填入。
+#
+# tier_A: 高水平学校建设单位 A类（约50所）
+# tier_B: 高水平学校建设单位 B类（约140所）
+#
+# IMPORTANT: 每年双高计划可能有院校调整，使用前务必以教育部官网为准。
+
+version: "2023"
+
+tier_A:
+  # 东部
+  - name: "深圳职业技术大学"
+    province: "广东"
+    strong_majors: ["电子信息", "计算机", "人工智能", "新能源"]
+  - name: "广州番禺职业技术学院"
+    province: "广东"
+    strong_majors: ["珠宝设计", "室内设计", "工商管理"]
+  - name: "北京电子科技职业学院"
+    province: "北京"
+    strong_majors: ["电子信息", "汽车", "新能源"]
+  - name: "北京工业职业技术学院"
+    province: "北京"
+    strong_majors: ["机械制造", "智能制造", "轨道交通"]
+  - name: "上海工程技术大学"
+    province: "上海"
+    strong_majors: ["轨道交通", "机械", "航空"]
+  - name: "上海电子信息职业技术学院"
+    province: "上海"
+    strong_majors: ["电子信息", "云计算", "大数据"]
+  - name: "宁波职业技术学院"
+    province: "浙江"
+    strong_majors: ["模具", "机电一体化", "物流管理"]
+  - name: "金华职业技术学院"
+    province: "浙江"
+    strong_majors: ["医疗器械", "机械", "电气"]
+  - name: "苏州工业职业技术学院"
+    province: "江苏"
+    strong_majors: ["机电一体化", "数控技术", "智能制造"]
+  - name: "无锡职业技术学院"
+    province: "江苏"
+    strong_majors: ["机械制造", "数控技术", "物联网"]
+  - name: "南京工业职业技术大学"
+    province: "江苏"
+    strong_majors: ["机械工程", "电气自动化", "工业机器人"]
+  - name: "常州工程职业技术学院"
+    province: "江苏"
+    strong_majors: ["化工", "制药", "材料"]
+  - name: "威海职业学院"
+    province: "山东"
+    strong_majors: ["机械", "海洋渔业", "烹饪"]
+  - name: "日照职业技术学院"
+    province: "山东"
+    strong_majors: ["汽车", "机械", "建筑"]
+  # 中部
+  - name: "武汉职业技术学院"
+    province: "湖北"
+    strong_majors: ["电子信息", "机械", "汽车"]
+  - name: "湖南机电职业技术学院"
+    province: "湖南"
+    strong_majors: ["机电一体化", "数控技术", "工业机器人"]
+  - name: "长沙民政职业技术学院"
+    province: "湖南"
+    strong_majors: ["社会工作", "殡仪", "电子商务"]
+  - name: "河南职业技术学院"
+    province: "河南"
+    strong_majors: ["机械制造", "电气", "汽车"]
+  - name: "郑州铁路职业技术学院"
+    province: "河南"
+    strong_majors: ["铁路运营", "机车驾驶", "通信信号"]
+  - name: "安徽职业技术学院"
+    province: "安徽"
+    strong_majors: ["纺织服装", "机电", "建筑"]
+  # 西部
+  - name: "重庆工业职业技术学院"
+    province: "重庆"
+    strong_majors: ["机械制造", "汽车", "数控技术"]
+  - name: "重庆电子工程职业学院"
+    province: "重庆"
+    strong_majors: ["电子信息", "软件技术", "大数据"]
+  - name: "成都职业技术学院"
+    province: "四川"
+    strong_majors: ["旅游管理", "酒店管理", "电子商务"]
+  - name: "贵州交通职业技术学院"
+    province: "贵州"
+    strong_majors: ["公路工程", "桥梁工程", "道路运输"]
+  - name: "西安航空职业技术学院"
+    province: "陕西"
+    strong_majors: ["航空工程", "机械制造", "电子信息"]
+  - name: "陕西工业职业技术学院"
+    province: "陕西"
+    strong_majors: ["机械制造", "数控技术", "工业设计"]
+  - name: "兰州职业技术学院"
+    province: "甘肃"
+    strong_majors: ["石油化工", "机电", "建筑"]
+  - name: "新疆轻工职业技术学院"
+    province: "新疆"
+    strong_majors: ["纺织服装", "食品", "机电"]
+  # 东北
+  - name: "哈尔滨职业技术学院"
+    province: "黑龙江"
+    strong_majors: ["机械制造", "电气自动化", "汽车"]
+  - name: "长春职业技术学院"
+    province: "吉林"
+    strong_majors: ["汽车制造", "机电一体化", "电子信息"]
+
+tier_B:
+  # 以下为B类代表性院校（部分），完整名单以教育部官网为准
+  - name: "云南交通职业技术学院"
+    province: "云南"
+    strong_majors: ["公路工程", "汽车运用与维修", "轨道交通"]
+  - name: "云南经济管理学院"
+    province: "云南"
+    strong_majors: ["工商管理", "财务管理", "会计"]
+  - name: "贵州电子信息职业技术学院"
+    province: "贵州"
+    strong_majors: ["电子信息", "计算机应用", "大数据"]
+  - name: "广西交通职业技术学院"
+    province: "广西"
+    strong_majors: ["公路工程", "汽车", "物流"]
+  - name: "广西工业职业技术学院"
+    province: "广西"
+    strong_majors: ["机械制造", "电气", "建筑工程"]
+  - name: "福建信息职业技术学院"
+    province: "福建"
+    strong_majors: ["计算机网络", "软件技术", "电子商务"]
+  - name: "浙江金融职业学院"
+    province: "浙江"
+    strong_majors: ["金融管理", "会计", "保险"]
+  - name: "天津机电职业技术学院"
+    province: "天津"
+    strong_majors: ["机电一体化", "数控技术", "机械制造"]
+  - name: "河北建材职业技术学院"
+    province: "河北"
+    strong_majors: ["建材工艺", "机械", "玻璃技术"]
+  - name: "辽宁石化职业技术学院"
+    province: "辽宁"
+    strong_majors: ["石油化工", "炼油技术", "化工机械"]
+  - name: "黑龙江农业工程职业学院"
+    province: "黑龙江"
+    strong_majors: ["农业机械", "农业技术", "食品加工"]
+  - name: "内蒙古机电职业技术学院"
+    province: "内蒙古"
+    strong_majors: ["机电一体化", "采矿工程", "电气自动化"]
+  - name: "山西工程职业学院"
+    province: "山西"
+    strong_majors: ["煤矿开采", "机电", "建筑工程"]
+  - name: "江西应用技术职业学院"
+    province: "江西"
+    strong_majors: ["稀土工程", "机械制造", "采矿工程"]
+  - name: "湖北交通职业技术学院"
+    province: "湖北"
+    strong_majors: ["道路桥梁", "汽车运用", "工程机械"]
+  - name: "青岛职业技术学院"
+    province: "山东"
+    strong_majors: ["旅游管理", "酒店管理", "烹饪"]
+  - name: "广东轻工职业技术学院"
+    province: "广东"
+    strong_majors: ["轻化工程", "食品", "包装设计"]
+  - name: "四川建筑职业技术学院"
+    province: "四川"
+    strong_majors: ["建筑工程技术", "工程造价", "建筑设计"]
+  - name: "重庆城市职业学院"
+    province: "重庆"
+    strong_majors: ["建筑", "物流", "财经"]
+  - name: "云南林业职业技术学院"
+    province: "云南"
+    strong_majors: ["林业技术", "园林技术", "生态旅游"]
+
+note: >
+  以上院校名单为 2023 年双高计划参考数据，院校名称和分类可能随政策调整变化。
+  使用时务必对照教育部职业教育与成人教育司官网最新公示：
+  http://www.moe.gov.cn/jyb_xwfb/s5987/
+  招生单元的 dual_high_classification（A/B）字段由技能在线核对后确定，不应仅凭此文件赋值。

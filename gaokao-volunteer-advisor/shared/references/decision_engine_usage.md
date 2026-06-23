@@ -75,20 +75,27 @@ Expected input must contain `candidate_profile` and `admission_units`. Preserve 
 
 ## Markdown Report
 
-Use after a `volunteer_plan` JSON has been generated and reviewed:
+Use in one of two modes:
+
+1. **Draft mode** — before final review, generate a review draft for internal checking.
+2. **Formal mode** — after final review passes, generate the final family-facing report.
 
 ```powershell
-python -m decision_engine.report_writer --plan evaluations\generated\volunteer_plan.json --output evaluations\generated\family_readable_report.md
+# Draft for final review / internal checking
+python -m decision_engine.report_writer --plan evaluations\generated\volunteer_plan.json --risk-results evaluations\generated\risk_results.json --source-documents evaluations\sample_cases\case_ordinary_family_employment.json --draft-mode --output evaluations\generated\family_readable_report_draft.md
+
+# Formal report (requires passed final review)
+python -m decision_engine.report_writer --plan evaluations\generated\volunteer_plan.json --final-review evaluations\generated\final_review_result.json --risk-results evaluations\generated\risk_results.json --source-documents evaluations\sample_cases\case_ordinary_family_employment.json --output evaluations\generated\family_readable_report.md
 ```
 
-The report writer formats structured decisions only. It must not change risk levels, categories, exclusions, or review warnings.
+Formal mode fails fast when `final_review.passed = false` or `--final-review` is omitted. The report writer formats structured decisions only. It must not change risk levels, categories, exclusions, or review warnings.
 
 ## Final Review
 
-Use before any final or family-facing report is approved:
+Use after plan generation. A draft report may be supplied so the reviewer can scan for forbidden promise language.
 
 ```powershell
-python -m decision_engine.final_reviewer --plan evaluations\generated\volunteer_plan.json --hard-filter-results evaluations\generated\hard_filter_results.json --risk-results evaluations\generated\risk_results.json --candidate-validation evaluations\generated\candidate_validation.json --source-validation evaluations\generated\source_validation.json --report evaluations\generated\family_readable_report.md --output evaluations\generated\final_review_result.json
+python -m decision_engine.final_reviewer --plan evaluations\generated\volunteer_plan.json --hard-filter-results evaluations\generated\hard_filter_results.json --risk-results evaluations\generated\risk_results.json --candidate-validation evaluations\generated\candidate_validation.json --source-validation evaluations\generated\source_validation.json --report evaluations\generated\family_readable_report_draft.md --output evaluations\generated\final_review_result.json
 ```
 
 The reviewer checks plan schema, true safety units, excluded-unit carryover, hard-filter blockers, manual review items, source gaps, and forbidden admission promises.
@@ -157,13 +164,13 @@ Each result in `results[]` contains:
 - `unit_id`, `detected_strategy`, `strategy_type`
 - `scores` — 8 per-dimension raw scores (0–10): `admission_safety`, `adjustment_safety`, `major_exit_fit`, `personal_preference`, `family_fit`, `school_platform`, `school_major_strength`, `city_industry_fit`
 - `total_score` — strategy-weighted composite (0–10)
-- `per_strategy_scores` — totals under all 6 strategies
+- `per_strategy_scores` — totals under all 7 strategies
 - `positive_factors` — dimensions ≥ 7.5
 - `negative_factors` — dimensions ≤ 4.0
 - `dimension_notes` — brief reasoning per dimension
 
 Strategy is auto-detected from `career_goals`, `tags`, `risk_preference`, and `family_constraints`.
-Supported strategies: `safety_first`, `employment_first`, `school_platform`, `major_first`, `city_first`, `public_sector`.
+Supported strategies: `safety_first`, `employment_first`, `school_platform`, `major_first`, `city_first`, `public_sector`, `ordinary_balanced`.
 
 Do not use fit scores as hard thresholds. Use alongside risk results and final review.
 

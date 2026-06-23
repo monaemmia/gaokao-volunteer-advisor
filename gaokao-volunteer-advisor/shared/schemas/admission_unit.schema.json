@@ -82,6 +82,41 @@
       "type": ["array", "null"],
       "items": {"type": "string"},
       "description": "服从调剂时可能被分配到的专业列表（来自招生章程或历史数据）"
+    },
+    "is_converted_independent_college": {
+      "type": ["boolean", "null"],
+      "description": "是否为独立学院转设民办本科（转制民办）；转设院校办学质量和就业情况需人工核实"
+    },
+    "dual_high_classification": {
+      "type": ["string", "null"],
+      "enum": ["A", "B", null],
+      "description": "双高计划等级：A类/B类（全国高水平高职学校和专业群建设计划）"
+    },
+    "dual_high_year": {
+      "type": ["integer", "null"],
+      "description": "所属双高计划年份，如 2019 或 2023"
+    },
+    "undergraduate_transfer_rate": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "专升本升学率（0~1，如 0.35 表示约 35% 的毕业生通过专升本进入本科）"
+    },
+    "employment_rate_official": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "学校/专业官方公布就业率（0~1）；来源应为年度就业质量报告"
+    },
+    "avg_starting_salary": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "description": "毕业生平均起始薪资（元/年）；来源应为官方就业质量报告"
+    },
+    "transfer_to_bachelor_targets": {
+      "type": ["array", "null"],
+      "items": {"type": "string"},
+      "description": "专升本常见目标本科专业列表（供 upgrade_intent 候选人参考）"
     }
   },
   "required": ["unit_id", "province", "year", "university_name", "unit_type"]

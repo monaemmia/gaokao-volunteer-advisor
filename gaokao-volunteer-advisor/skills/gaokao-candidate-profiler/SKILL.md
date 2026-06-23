@@ -77,6 +77,20 @@ Convert user-provided information into a structured `candidate_profile`. This is
 | `single_subject_scores` | Single-subject floor checks |
 | `oral_test_status` | Oral test hard-filter |
 | `selected_subjects` | Subject combination validation for 新高考 provinces |
+| `upgrade_intent` | 触发专升本路径规划和 upgrade_path_preview 生成 |
+| `can_accept_junior_college` | 是否接受专科批录取（混批规划场景） |
+| `stakeholder_views` | 触发家庭分歧检测（`/gaokao-stakeholder-alignment`）与 consensus_status 标注 |
+| `decision_dynamics` | 记录谁实际拍板、考生自主度，校准协商基调 |
+
+> **家庭意见采集（条件触发）**：当考生或家长提及父母/亲戚/老师对志愿有不同看法、或决策并非考生独自做主时，**先采集考生本人偏好，再逐位采集影响人意见**，写入 `stakeholder_views`（每位含 `label`、`influence_weight`、`preferred_majors`/`rejected_majors`、`preferred_cities`/`rejected_cities`、`priority`、`risk_attitude`、`nonnegotiables`、`rationale`）。同时采集 `decision_dynamics`（`primary_decider`、`candidate_autonomy_level`）。
+>
+> **关键区分**：预算、就近等**事实型约束**仍写入 `family_constraints`；`stakeholder_views` 只记录**观点**，避免重复。采集后触发 `/gaokao-stakeholder-alignment` 做分歧检测——该技能只检测与并列呈现，绝不替任何一方改写录取风险或排序。
+
+> **专科/升本意向问题（条件触发）**：当 `target_batch` 含"专科"、分数明显低于省级本科线、或考生主动提及专升本时，追问以下两项：
+> 1. "你是否明确希望通过专科→专升本方式最终获得本科学历？（是/否/不确定）"
+> 2. "如果是，有目标本科专业方向吗？（填入 preferred_majors）"
+>
+> 将答案写入 `upgrade_intent`（"junior_to_bachelor" / "none" / null）。`upgrade_intent = "junior_to_bachelor"` 时，后续触发 `/gaokao-vocational-upgrade-path` 技能。
 
 > **新高考省份特殊规则**：若考生所在省实行 3+1+2 或 3+3 科目选择模式（如广东、湖南、湖北、重庆、辽宁、河北、江苏、福建、浙江、上海等），`selected_subjects` 必须在 B 层完成收集，否则无法完成选科过滤。遇到这些省份，立即提升 `selected_subjects` 优先级并主动询问。
 

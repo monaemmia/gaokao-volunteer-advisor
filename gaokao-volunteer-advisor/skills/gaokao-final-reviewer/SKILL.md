@@ -61,7 +61,7 @@ If any of these was inferred from memory without a search, flag as `data_not_ver
 | `blocking_issues` | Plan must not proceed without fixing | Block approval |
 | `high_risk_issues` | Must be disclosed to family; plan may proceed with acknowledgment | Require family acknowledgment note |
 | `data_gaps` | Missing data reducing confidence | Must appear in report with explicit note |
-| `manual_review_items` | Require human check | Cannot mark as approved without resolution |
+| `manual_review_items` | Require human check | Surface in the report and handoff list; do not silently drop |
 
 ---
 
@@ -98,4 +98,4 @@ python -m decision_engine.final_reviewer \
 
 - Do not rewrite the plan — only approve or reject with specific reasons.
 - Do not pass a plan where required data was assumed from memory rather than searched.
-- Do not pass a plan with unresolved `manual_review_required` items from hard-filter.
+- Do not silently ignore `manual_review_required` items from hard-filter; they must appear in the report and handoff list even when not blocking.

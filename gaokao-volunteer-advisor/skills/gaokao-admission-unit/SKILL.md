@@ -133,6 +133,9 @@ For each unit, explicitly state:
 | `postgraduate_rate` | School research/graduate school website, or annual report | `school_platform` fit score |
 | `transfer_major_policy` | Charter transfer section | `gaokao-university-profile`, fit scoring |
 | `adjustment_major_list` | Charter adjustment scope | `gaokao-hard-filter` rejection check |
+| `employment_rate_official` | School annual 就业质量报告 (published on school official website, typically under 信息公开 or 招生就业). Search: "[学校名称] [最近年份] 毕业生就业质量年度报告". Extract: 毕业去向落实率 (overall and by college/discipline). Enter as decimal (0~1). | `major_exit_fit` fit score: ≥ 0.95 → +1.0; < 0.75 → -1.0 |
+| `dual_high_classification` | MOE official 双高计划 list. Search: "中国特色高水平高职学校和专业建设计划建设单位名单". Two batches: 2019 (first round, 56 High-level schools + 141 High-level discipline groups) and 2023 (second round, announced 2024). Set `dual_high_classification` to "A" (A档) or "B" (B档). Also populate `dual_high_year` (2019 or 2023). Note: 国家示范/骨干高职 ARE NOT automatically 双高 — check the official list. | `school_platform` fit score: A → max(7.5); B → max(6.5) |
+| `is_converted_independent_college` | MOE 独立学院转设公示. Search: "教育部关于同意[原独立学院名]转设为[现校名]的函" OR "[学校名称] 独立学院转设". Key indicator: school name recently changed (e.g., former XXX学院 → XXX学院, or added "学院" suffix), or the school charter explicitly states it was converted from an independent college. Set `true` only with official MOE document evidence. | `hard_filter`: triggers `manual_review_required`; `school_platform`: -1.0 |
 
 ---
 

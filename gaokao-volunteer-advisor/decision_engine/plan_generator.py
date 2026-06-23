@@ -6,9 +6,16 @@ import argparse
 import json
 from typing import Any
 
-from .common import list_from_payload, load_data, text_values, validate_schema, write_json
+from .common import ROOT, list_from_payload, load_data, text_values, validate_schema, write_json
 from .hard_filter import evaluate_units
 from .risk_ranker import rank_units
+from .stakeholder_conflict import build_stakeholder_alignment
+
+_FORMAT_KEY_MAP: dict[str, str] = {
+    "专业+院校": "major_school_slot",
+    "院校+专业组": "school_group_slot",
+    "院校志愿": "school_slot",
+}
 
 
 CATEGORY_ORDER = {"保": 0, "稳": 1, "冲": 2, "备选": 3, "待复核": 4}
@@ -138,8 +145,19 @@ def _plan(
     rows: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]],
     suitable_for: list[str],
     fit_scores_by_id: dict[str, dict[str, Any]] | None = None,
+    slot_caps: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     sorted_rows = _sort_units(strategy, rows, fit_scores_by_id)
+    if slot_caps:
+        capped: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = []
+        counts: dict[str, int] = {"冲": 0, "稳": 0, "保": 0, "待复核": 0, "备选": 0}
+        for unit, risk, hard in sorted_rows:
+            cat = _category(risk, hard)
+            max_for_cat = slot_caps.get(cat, 999)
+            if counts[cat] < max_for_cat:
+                capped.append((unit, risk, hard))
+                counts[cat] += 1
+        sorted_rows = capped
     volunteers = [_volunteer(index, strategy, unit, risk, hard, (fit_scores_by_id or {}).get(unit.get("unit_id", ""))) for index, (unit, risk, hard) in enumerate(sorted_rows, start=1)]
     categories = {item["category"] for item in volunteers}
     warnings = []
@@ -193,6 +211,53 @@ def _build_fallback_guidance(
             "若本批次全部落空，确认是否还有下一批次可报，并提前准备下一批次院校候选清单。",
         ],
     }
+
+
+def _compute_slot_caps(candidate: dict[str, Any]) -> dict[str, int] | None:
+    """Compute per-category slot caps based on volunteer format and ratio multipliers.
+    Returns None if province/format info is unavailable (no capping)."""
+    province = candidate.get("province", "")
+    batch = candidate.get("target_batch") or "本科批"
+
+    province_config = load_data(ROOT / "shared" / "config" / "province_exam_model.yaml")
+    prov = province_config.get("provinces", {}).get(province)
+    if not prov:
+        return None
+
+    # Determine volunteer_format and max_volunteers from province exam model
+    vc = prov.get("vocational_batch") or {}
+    if "专科" in batch or "高职" in batch:
+        volunteer_format = vc.get("volunteer_format")
+        max_volunteers = vc.get("max_volunteers")
+    else:
+        volunteer_format = prov.get("volunteer_entry")
+        max_volunteers = vc.get("max_volunteers")  # fallback: use vocational max if available
+
+    if not volunteer_format or not max_volunteers:
+        return None
+
+    # Load plan_generation_rules for ratios and format_scale
+    rules = load_data(ROOT / "shared" / "config" / "plan_generation_rules.yaml")
+    ratios = rules.get("ratios", {}).get("balanced", {})
+    format_scale = rules.get("ratios", {}).get("volunteer_format_scale", {})
+
+    scale_cfg = format_scale.get(_FORMAT_KEY_MAP.get(volunteer_format, ""), {})
+
+    # Determine which scale entry to use
+    mults: dict[str, float] = {}
+    if max_volunteers >= 60:
+        mults = scale_cfg.get("max_volunteers_ge_60", scale_cfg.get("default", {}))
+    else:
+        mults = scale_cfg.get("max_volunteers_lt_60", scale_cfg.get("default", {}))
+
+    if not mults:
+        return None
+
+    rush_cap = max(1, round(max_volunteers * ratios.get("rush", 0.2) * mults.get("rush_mult", 1)))
+    stable_cap = max(1, round(max_volunteers * ratios.get("stable", 0.5) * mults.get("stable_mult", 1)))
+    safety_cap = max(1, round(max_volunteers * ratios.get("safety", 0.3) * mults.get("safety_mult", 1)))
+
+    return {"冲": rush_cap, "稳": stable_cap, "保": safety_cap}
 
 
 def generate_plan(
@@ -261,14 +326,45 @@ def generate_plan(
         # Do NOT add to excluded_units — the unit genuinely participates in plans.
         usable_rows.append((unit, risk, hard))
 
+    slot_caps = _compute_slot_caps(candidate)
+
     plans = [
-        _plan("保底优先方案", "safety_first", "优先确保存在真实保底，再配置稳妥和冲刺候选。", usable_rows, ["风险偏好保守或家庭容错低"], fit_scores_by_id),
-        _plan("就业优先方案", "employment_first", "优先保留就业路径清晰、专业出口较明确的候选。", usable_rows, ["本科就业优先、重视国企或行业路径"], fit_scores_by_id),
-        _plan("学校平台方案", "school_platform", "在风险可控基础上优先考虑学校平台和上探空间。", usable_rows, ["愿意接受适度风险以换取学校平台"], fit_scores_by_id),
-        _plan("专业优先方案", "major_first", "专业匹配度优先，优选偏好专业内的院校，减少调剂暴露。", usable_rows, ["专业方向明确、不愿被调剂出目标专业"], fit_scores_by_id),
-        _plan("城市优先方案", "city_first", "优先保证城市匹配，在目标城市内选择最优院校组合。", usable_rows, ["有明确城市偏好或家庭就近要求"], fit_scores_by_id),
-        _plan("公职路径方案", "public_sector", "优先支持公务员/选调/教师/医疗公职路径的院校专业组合。", usable_rows, ["目标公务员、选调生、教师编制、医疗事业单位"], fit_scores_by_id),
+        _plan("保底优先方案", "safety_first", "优先确保存在真实保底，再配置稳妥和冲刺候选。", usable_rows, ["风险偏好保守或家庭容错低"], fit_scores_by_id, slot_caps=slot_caps),
+        _plan("就业优先方案", "employment_first", "优先保留就业路径清晰、专业出口较明确的候选。", usable_rows, ["本科就业优先、重视国企或行业路径"], fit_scores_by_id, slot_caps=slot_caps),
+        _plan("学校平台方案", "school_platform", "在风险可控基础上优先考虑学校平台和上探空间。", usable_rows, ["愿意接受适度风险以换取学校平台"], fit_scores_by_id, slot_caps=slot_caps),
+        _plan("专业优先方案", "major_first", "专业匹配度优先，优选偏好专业内的院校，减少调剂暴露。", usable_rows, ["专业方向明确、不愿被调剂出目标专业"], fit_scores_by_id, slot_caps=slot_caps),
+        _plan("城市优先方案", "city_first", "优先保证城市匹配，在目标城市内选择最优院校组合。", usable_rows, ["有明确城市偏好或家庭就近要求"], fit_scores_by_id, slot_caps=slot_caps),
+        _plan("公职路径方案", "public_sector", "优先支持公务员/选调/教师/医疗公职路径的院校专业组合。", usable_rows, ["目标公务员、选调生、教师编制、医疗事业单位"], fit_scores_by_id, slot_caps=slot_caps),
+        _plan("普通家庭综合方案", "ordinary_balanced", "兼顾就业出口、家庭可承受性与城市机会；适合无强烈偏好的普通家庭考生。", usable_rows, ["无强烈专业/城市/职业偏好、分数处于中低段的普通家庭考生"], fit_scores_by_id, slot_caps=slot_caps),
     ]
+
+    upgrade_path_preview = None
+    if candidate.get("upgrade_intent") == "junior_to_bachelor":
+        upgrade_candidates = sorted(
+            [u for u, _, _ in usable_rows if u.get("undergraduate_transfer_rate") is not None],
+            key=lambda u: u.get("undergraduate_transfer_rate", 0),
+            reverse=True,
+        )
+        if upgrade_candidates:
+            best = upgrade_candidates[0]
+            rate = best.get("undergraduate_transfer_rate", 0)
+            upgrade_path_preview = {
+                "stage": "vocational_selection",
+                "target_bachelor_majors": best.get("transfer_to_bachelor_targets") or [],
+                "estimated_transfer_rate": rate,
+                "top_transfer_schools": [],
+                "pathway_notes": (
+                    f"建议优先选报升本率较高的专科单元（{best.get('university_name', '')}，"
+                    f"升本率约{rate:.0%}），"
+                    "专升本报名通常在大三下学期，需提前了解目标院校当年招生计划。"
+                ),
+            }
+
+    # Stakeholder alignment: annotate each volunteer with consensus_status and
+    # summarize family agreement/disagreement. Mutates `plans` in place; returns
+    # None when no influencer data is present. Never alters risk or ordering.
+    stakeholder_alignment = build_stakeholder_alignment(candidate, plans, units_by_id)
+
     source_ids = sorted({source_id for unit in admission_units for source_id in (unit.get("source_ids") or [])})
     result = {
         "candidate_summary": {
@@ -320,6 +416,8 @@ def generate_plan(
             "核对报告文本不得出现录取承诺。",
         ],
         "source_ids": source_ids,
+        "upgrade_path_preview": upgrade_path_preview,
+        "stakeholder_alignment": stakeholder_alignment,
     }
     schema_errors = validate_schema(result, "volunteer_plan")
     if schema_errors:

@@ -101,6 +101,34 @@
         "rule_based": { "type": "boolean", "description": "True if produced by deterministic rules, not LLM." },
         "gaps": { "type": "array", "items": { "type": "string" } }
       }
+    },
+    "vocational_pathway_info": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "description": "专升本路径信息（仅高职专科专业填写）",
+      "properties": {
+        "is_vocational_major": { "type": "boolean", "description": "是否为高职专科专业" },
+        "transfer_rate_estimate": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "专升本升学率估计（0~1），基于行业数据，非特定学校"
+        },
+        "transfer_difficulty": {
+          "type": "string",
+          "enum": ["easy", "medium", "hard", "unclear"],
+          "description": "升本竞争难度：easy=考生较多可录取；hard=名额少竞争激烈"
+        },
+        "top_bachelor_targets": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "常见升学目标本科专业列表"
+        },
+        "transfer_pathway_notes": {
+          "type": ["string", "null"],
+          "description": "升本路径补充说明（考试科目、报名时间、政策要点等）"
+        }
+      }
     }
   },
   "required": ["major_name"]

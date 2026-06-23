@@ -55,3 +55,11 @@ strategies:
       city_industry_fit: 0.15
       school_platform: 0.10
       personal_preference: 0.05
+  ordinary_balanced:
+    label: "普通家庭综合方案"
+    weights:
+      major_exit_fit: 0.30
+      family_fit: 0.25
+      city_industry_fit: 0.20
+      personal_preference: 0.15
+      school_platform: 0.10

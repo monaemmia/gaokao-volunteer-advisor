@@ -12,3 +12,14 @@ ratios:
   balanced: {rush: 0.20, stable: 0.50, safety: 0.30}
   aggressive: {rush: 0.35, stable: 0.45, safety: 0.20}
   conservative: {rush: 0.10, stable: 0.50, safety: 0.40}
+  volunteer_format_scale:
+    # 专业+院校（浙江80/山东96/辽宁112/重庆96）→ 冲稳保绝对数量放大
+    major_school_slot:
+      max_volunteers_ge_60: {rush_mult: 5, stable_mult: 5, safety_mult: 5}
+      max_volunteers_lt_60: {rush_mult: 3, stable_mult: 3, safety_mult: 3}
+    # 院校+专业组 → 保持原比例
+    school_group_slot:
+      default: {rush_mult: 1, stable_mult: 1, safety_mult: 1}
+    # 院校志愿（传统省份）→ 略保守
+    school_slot:
+      default: {rush_mult: 0.8, stable_mult: 1, safety_mult: 1.2}

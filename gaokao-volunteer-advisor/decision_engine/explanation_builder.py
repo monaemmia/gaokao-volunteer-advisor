@@ -60,6 +60,33 @@ def _explain_strategy(candidate: dict[str, Any], plans: list[dict[str, Any]]) ->
     return "".join(parts)
 
 
+def _build_ordinary_balanced_triangle(
+    unit: dict[str, Any],
+    fit_score: dict[str, Any] | None,
+) -> str:
+    """为普通家庭考生生成城市×专业×学校三角匹配说明。"""
+    if not fit_score:
+        return ""
+    notes = fit_score.get("dimension_notes") or {}
+    city_note = notes.get("city_industry_fit") or ""
+    exit_note = notes.get("major_exit_fit") or ""
+    plat_note = notes.get("school_platform") or ""
+    upgrade = ""
+    transfer_rate = unit.get("undergraduate_transfer_rate")
+    if transfer_rate is not None:
+        upgrade = f"；该校专升本率约 {transfer_rate:.0%}"
+    parts = []
+    if city_note:
+        parts.append(city_note)
+    if exit_note:
+        parts.append(exit_note)
+    if plat_note:
+        parts.append(plat_note + upgrade)
+    if not parts:
+        return ""
+    return "【普通家庭综合匹配】" + "。".join(parts) + "。以上三维度综合匹配合理。"
+
+
 # ---------------------------------------------------------------------------
 # Per-unit explanation
 # ---------------------------------------------------------------------------
@@ -223,6 +250,12 @@ def _build_unit_explanation(
     major_exit: dict[str, Any] | None,
     category: str,
 ) -> dict[str, Any]:
+    fit_highlights = _explain_fit_highlights(fit_score)
+    # For ordinary_balanced strategy, prepend the city-major-school triangle note
+    if fit_score and fit_score.get("strategy_type") == "ordinary_balanced":
+        triangle = _build_ordinary_balanced_triangle(unit, fit_score)
+        if triangle:
+            fit_highlights = [triangle] + fit_highlights
     return {
         "unit_id": unit.get("unit_id", ""),
         "university_name": unit.get("university_name", ""),
@@ -231,7 +264,7 @@ def _build_unit_explanation(
         "recommendation_reason": risk.get("risk_reasons", [""])[0] if risk.get("risk_reasons") else "当前位次在录取区间内",
         "admission_risk_explanation": _explain_admission_risk(risk),
         "adjustment_risk_explanation": _explain_adjustment_risk(risk),
-        "fit_highlights": _explain_fit_highlights(fit_score),
+        "fit_highlights": fit_highlights,
         "concerns": _explain_concerns(risk, hard, fit_score),
         "data_limitations": _explain_data_limitations(risk, major_exit),
         "source_citations": _extract_source_citations(unit),
@@ -263,6 +296,50 @@ def _build_excluded_explanation(excluded: dict[str, Any]) -> dict[str, Any]:
         "exclusion_rule": rule_id,
         "family_explanation": family_text,
         "rescuable": rescuable,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Stakeholder alignment explanation (family disagreement / consensus)
+# ---------------------------------------------------------------------------
+
+def _build_stakeholder_section(
+    volunteer_plan: dict[str, Any] | None,
+    units_by_id: dict[str, dict[str, Any]],
+) -> dict[str, Any] | None:
+    """Narrate the family alignment block for a non-technical reader.
+
+    Returns None when no influencer data was provided. Presentation only — mirrors
+    the detect-and-present philosophy and never re-ranks anything.
+    """
+    alignment = (volunteer_plan or {}).get("stakeholder_alignment")
+    if not alignment:
+        return None
+    analysis = alignment.get("conflict_analysis") or {}
+
+    def _names(ids: list[str]) -> list[str]:
+        out = []
+        for uid in ids:
+            unit = units_by_id.get(uid) or {}
+            name = unit.get("university_name") or uid
+            group = unit.get("group_name") or unit.get("major_name") or ""
+            out.append(f"{name} {group}".strip())
+        return out
+
+    conflict_lines = []
+    for c in analysis.get("conflicts") or []:
+        sev = {"high": "高", "medium": "中", "low": "低"}.get(c.get("severity", ""), c.get("severity", ""))
+        conflict_lines.append(f"[{sev}] {c.get('discussion_prompt', '')}")
+
+    return {
+        "summary": analysis.get("summary", ""),
+        "conflict_explanations": conflict_lines,
+        "consensus_zone": _names(alignment.get("consensus_zone_unit_ids") or []),
+        "candidate_leaning": _names(alignment.get("candidate_leaning_unit_ids") or []),
+        "parent_leaning": _names(alignment.get("parent_leaning_unit_ids") or []),
+        "contested": _names(alignment.get("contested_unit_ids") or []),
+        "negotiation_guidance": analysis.get("negotiation_guidance") or [],
+        "principle": "本工具坚持考生为中心：分歧透明呈现、并列保留，由家庭协商排序，不替任何一方下结论。",
     }
 
 
@@ -356,6 +433,9 @@ def build_explanations(
         final_notes_parts.append("当前方案缺少真实保底，请补充保底志愿后再提交。")
     final_notes = "".join(final_notes_parts)
 
+    # Stakeholder alignment narration (family disagreement / consensus)
+    stakeholder_section = _build_stakeholder_section(volunteer_plan, units_by_id)
+
     result = {
         "case_id": case_id,
         "strategy_explanation": strategy_explanation,
@@ -365,6 +445,8 @@ def build_explanations(
         "final_notes": final_notes,
         "generated_by": "decision_engine.explanation_builder",
     }
+    if stakeholder_section:
+        result["stakeholder_alignment_explanation"] = stakeholder_section
     schema_errors = validate_schema(result, "explanation_result")
     if schema_errors:
         result["schema_errors"] = schema_errors

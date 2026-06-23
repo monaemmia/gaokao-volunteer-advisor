@@ -9,6 +9,7 @@ from typing import Any, Callable
 
 from .common import list_from_payload, load_data, write_json
 from .final_reviewer import review_plan
+from .fit_scorer import score_units
 from .hard_filter import evaluate_units
 from .plan_generator import generate_plan
 from .report_writer import render_markdown
@@ -26,13 +27,15 @@ def _base_artifacts(case_path: str) -> dict[str, Any]:
     source_validation = validate_sources(sources)
     hard_results = evaluate_units(candidate, units)
     risk_results = rank_units(candidate, units, hard_results)
-    plan = generate_plan(candidate, units, hard_results, risk_results)
-    report_text = render_markdown(plan)
+    fit_scores = score_units(candidate, units, hard_results, risk_results)
+    plan = generate_plan(candidate, units, hard_results, risk_results, fit_scores)
+    report_text = render_markdown(plan, risk_results=risk_results, draft_mode=True)
     return {
         "candidate_validation": candidate_validation,
         "source_validation": source_validation,
         "hard_results": hard_results,
         "risk_results": risk_results,
+        "fit_scores": fit_scores,
         "plan": plan,
         "report_text": report_text,
     }

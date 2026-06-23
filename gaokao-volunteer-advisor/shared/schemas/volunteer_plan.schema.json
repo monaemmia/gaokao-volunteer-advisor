@@ -51,7 +51,12 @@
                 "recommendation_reason": {"type": "string"},
                 "risk_warning": {"type": "string"},
                 "manual_review_items": {"type": "array", "items": {"type": "string"}},
-                "source_ids": {"type": "array", "items": {"type": "string"}}
+                "source_ids": {"type": "array", "items": {"type": "string"}},
+                "consensus_status": {
+                  "type": "string",
+                  "enum": ["consensus", "candidate_leaning", "parent_leaning", "contested", "neutral"],
+                  "description": "家庭意见归属（仅当提供 stakeholder_views 时标注）：consensus=双方都不反对且都支持；candidate_leaning=仅考生支持；parent_leaning=仅影响人支持；contested=有人反对；neutral=无人明确表态。不影响录取风险或排序。"
+                }
               },
               "required": ["order", "unit_id", "category", "admission_risk", "adjustment_risk"]
             }
@@ -65,7 +70,30 @@
     },
     "key_risk_warnings": {"type": "array", "items": {"type": "string"}},
     "final_review_checklist": {"type": "array", "items": {"type": "string"}},
-    "source_ids": {"type": "array", "items": {"type": "string"}}
+    "source_ids": {"type": "array", "items": {"type": "string"}},
+    "upgrade_path_preview": {
+      "type": ["object", "null"],
+      "description": "当 candidate.upgrade_intent=junior_to_bachelor 时生成的专升本路径预览",
+      "properties": {
+        "stage": {"type": "string", "enum": ["vocational_selection", "bachelor_target"]},
+        "target_bachelor_majors": {"type": "array", "items": {"type": "string"}},
+        "estimated_transfer_rate": {"type": ["number", "null"]},
+        "top_transfer_schools": {"type": "array", "items": {"type": "string"}},
+        "pathway_notes": {"type": "string"}
+      }
+    },
+    "stakeholder_alignment": {
+      "type": ["object", "null"],
+      "description": "当 candidate.stakeholder_views 提供影响人意见时生成的家庭分歧/共识分析。坚持考生为中心：只检测与并列呈现，不改写录取风险、调剂风险或排序。null 表示未提供影响人意见。",
+      "properties": {
+        "conflict_analysis": {"type": "object"},
+        "consensus_zone_unit_ids": {"type": "array", "items": {"type": "string"}},
+        "candidate_leaning_unit_ids": {"type": "array", "items": {"type": "string"}},
+        "parent_leaning_unit_ids": {"type": "array", "items": {"type": "string"}},
+        "contested_unit_ids": {"type": "array", "items": {"type": "string"}},
+        "note": {"type": "string"}
+      }
+    }
   },
   "required": ["candidate_summary", "rule_summary", "plans", "final_review_checklist"]
 }

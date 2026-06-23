@@ -360,6 +360,13 @@ _MAJOR_KB: list[dict[str, Any]] = [
             "not_recommended_conditions": "排斥医疗场景；只想做临床医生（需选临床医学5年制）。",
             "alternatives": ["护理", "健康服务与管理", "预防医学"],
         },
+        "vocational_pathway_info": {
+            "is_vocational_major": True,
+            "transfer_rate_estimate": 0.15,
+            "transfer_difficulty": "hard",
+            "top_bachelor_targets": ["医学检验技术（本科）", "护理学", "生物医学工程"],
+            "transfer_pathway_notes": "医学类专升本名额少、竞争激烈；升本后仍需重新备考相关执业资格证。",
+        },
     },
     {
         "keywords": [
@@ -394,6 +401,13 @@ _MAJOR_KB: list[dict[str, Any]] = [
             "recommended_conditions": "目标医院药剂科或医药行业，接受化学实验，家庭要求稳定就业。",
             "not_recommended_conditions": "排斥化学实验；期望薪资较高且不愿备考执业药师。",
             "alternatives": ["医学检验技术", "中药学", "健康服务与管理"],
+        },
+        "vocational_pathway_info": {
+            "is_vocational_major": True,
+            "transfer_rate_estimate": 0.20,
+            "transfer_difficulty": "medium",
+            "top_bachelor_targets": ["药学", "中药学", "药物制剂"],
+            "transfer_pathway_notes": "执业药师证比专升本对职业发展更重要；升本主要针对有晋升管理岗意向的考生。",
         },
     },
     {
@@ -430,6 +444,13 @@ _MAJOR_KB: list[dict[str, Any]] = [
             "recommended_conditions": "接受与患者长期互动，有体力，目标医疗/养老/康复机构。",
             "not_recommended_conditions": "排斥临床体力工作；只接受坐班办公室环境。",
             "alternatives": ["护理", "医学检验技术", "健康服务与管理"],
+        },
+        "vocational_pathway_info": {
+            "is_vocational_major": True,
+            "transfer_rate_estimate": 0.20,
+            "transfer_difficulty": "medium",
+            "top_bachelor_targets": ["康复治疗学", "运动康复", "作业治疗"],
+            "transfer_pathway_notes": "老龄化推动康复本科需求上升，升本后职业发展空间明显扩大。",
         },
     },
     {
@@ -470,6 +491,13 @@ _MAJOR_KB: list[dict[str, Any]] = [
             "not_recommended_conditions": "排斥野外现场；只接受城市坐班；对轮班有强排斥。",
             "alternatives": ["电气自动化技术", "机电一体化技术", "新能源装备技术"],
         },
+        "vocational_pathway_info": {
+            "is_vocational_major": True,
+            "transfer_rate_estimate": 0.30,
+            "transfer_difficulty": "medium",
+            "top_bachelor_targets": ["电气工程及其自动化", "能源与动力工程", "电力工程与管理"],
+            "transfer_pathway_notes": "电力类对口本科名额相对充足；升本后可进入设计院或管理岗，但一线运维无需本科学历。",
+        },
     },
     {
         "keywords": [
@@ -506,6 +534,13 @@ _MAJOR_KB: list[dict[str, Any]] = [
             "not_recommended_conditions": "强排斥工厂/车间；只接受写字楼坐班工作。",
             "alternatives": ["电气自动化技术", "发电厂及电力系统", "工业机器人技术"],
         },
+        "vocational_pathway_info": {
+            "is_vocational_major": True,
+            "transfer_rate_estimate": 0.25,
+            "transfer_difficulty": "medium",
+            "top_bachelor_targets": ["机械设计制造及其自动化", "电气工程及其自动化", "车辆工程"],
+            "transfer_pathway_notes": "各省制造业类升本名额充足；升本后可向工业设计/质量管理方向发展。",
+        },
     },
     {
         "keywords": [
@@ -540,6 +575,13 @@ _MAJOR_KB: list[dict[str, Any]] = [
             "recommended_conditions": "喜爱与幼儿互动，目标公立幼儿园编制，可接受考编竞争。",
             "not_recommended_conditions": "排斥儿童/嘈杂环境；对薪资期望较高且无编制意愿。",
             "alternatives": ["护理", "社区管理与服务", "健康服务与管理"],
+        },
+        "vocational_pathway_info": {
+            "is_vocational_major": True,
+            "transfer_rate_estimate": 0.30,
+            "transfer_difficulty": "medium",
+            "top_bachelor_targets": ["学前教育（本科）", "小学教育", "教育学"],
+            "transfer_pathway_notes": "师范类对口升本通道较顺畅，升本后可报考公办幼儿园编制竞争力明显提升。",
         },
     },
     {
@@ -576,6 +618,264 @@ _MAJOR_KB: list[dict[str, Any]] = [
             "recommended_conditions": "有编程兴趣，接受持续自学，目标中小软件企业或运维测试岗。",
             "not_recommended_conditions": "无编程兴趣；期望凭学历找到头部大厂岗位（专科竞争力不足）。",
             "alternatives": ["数控技术", "电气自动化技术", "工业机器人技术"],
+        },
+        "vocational_pathway_info": {
+            "is_vocational_major": True,
+            "transfer_rate_estimate": 0.35,
+            "transfer_difficulty": "medium",
+            "top_bachelor_targets": ["计算机科学与技术", "软件工程", "大数据技术与应用"],
+            "transfer_pathway_notes": "IT类升本名额多但竞争也相对激烈；升本后头部岗位竞争力显著提升，也可向产品/数据岗转型。",
+        },
+    },
+    # ── 本科/专科兼顾条目 ─────────────────────────────────────────────────────
+    {
+        "keywords": [
+            "会计学", "财务管理", "审计学", "财会类", "工商管理", "市场营销",
+            "经济学", "金融学", "国际经济与贸易", "经济类", "会计", "财务",
+        ],
+        "discipline_gate": "文史",
+        "study_profile": {
+            "ability_tags": ["expression_high", "math_high"],
+            "learning_notes": "财务会计、税法、审计、成本管理；证书强依赖（CPA/CFA/注册税务师）。",
+            "lab_required": False,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["public_sector", "enterprise_tech", "state_owned_enterprise"],
+            "representative_exits": ["会计师事务所", "银行/证券/保险", "企业财务岗", "考公（审计/税务类）"],
+            "undergraduate_employability": "medium",
+            "career_notes": "本科就业中等，证书含金量高于学历；普通院校需CPA等证书提升竞争力；考公税务/审计方向稳定。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": ["license_dependent"],
+            "postgraduate_dependency": "low",
+            "school_dependency": "medium",
+            "city_dependency": "medium",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": [],
+            "adjustment_regret_risk": "low",
+            "risk_notes": "财经类出口清晰，调剂接受度高；需提前规划证书考取路径。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "目标银行/企业财务/考公税务岗，有CPA/CFA学习意愿，数字逻辑较强。",
+            "not_recommended_conditions": "排斥数字和账务工作；期望互联网/技术方向高薪。",
+            "alternatives": ["法学", "行政管理", "数据科学与大数据技术"],
+        },
+    },
+    {
+        "keywords": [
+            "旅游管理", "酒店管理", "会展经济与管理", "烹饪与营养教育",
+            "旅游类", "酒店服务与管理", "餐旅管理", "导游",
+        ],
+        "discipline_gate": "文史",
+        "study_profile": {
+            "ability_tags": ["communication_high", "expression_high"],
+            "learning_notes": "旅游学、前厅管理、餐饮运营、旅行社实务；实习以酒店/景区驻场为主。",
+            "lab_required": False,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["enterprise_tech"],
+            "representative_exits": ["酒店连锁（前台/管理培训生）", "旅行社/景区", "会展公司", "航空服务（空乘备考）"],
+            "undergraduate_employability": "medium",
+            "career_notes": "就业率不低但薪资偏低且提升慢；高星级酒店管培生路径有发展空间；行业受季节和突发事件影响大。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": [],
+            "postgraduate_dependency": "low",
+            "school_dependency": "low",
+            "city_dependency": "high",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": ["lifestyle_impact_high"],
+            "adjustment_regret_risk": "high",
+            "risk_notes": "调剂进入旅游/酒店后悔率高；学生对行业现实（轮班/低初薪）了解不足时落差大。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "真实喜爱服务/接待工作，可接受节假日排班，目标高星级酒店管培或旅游规划。",
+            "not_recommended_conditions": "排斥服务性工作/轮班；期望高薪或坐班；被动填报。",
+            "alternatives": ["工商管理", "物流管理", "市场营销"],
+        },
+        "vocational_pathway_info": {
+            "is_vocational_major": True,
+            "transfer_rate_estimate": 0.22,
+            "transfer_difficulty": "medium",
+            "top_bachelor_targets": ["旅游管理", "酒店管理（本科）", "会展经济与管理"],
+            "transfer_pathway_notes": "专升本后可进入本科旅游管理继续深造；升本对进入星级酒店管理岗有一定帮助。",
+        },
+    },
+    {
+        "keywords": [
+            "建筑学", "城乡规划", "风景园林", "建筑类", "室内设计",
+            "环境设计", "建筑装饰技术",
+        ],
+        "discipline_gate": "综合",
+        "study_profile": {
+            "ability_tags": ["math_high", "expression_high"],
+            "learning_notes": "建筑设计、结构概论、城市规划、制图；建筑学5年制，含大量手绘和模型制作。",
+            "lab_required": False,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["manufacturing_tech", "state_owned_enterprise", "public_sector"],
+            "representative_exits": ["设计院/建筑事务所", "建筑施工企业（技术/管理）", "政府城乡规划局", "房地产开发"],
+            "undergraduate_employability": "medium",
+            "career_notes": "建筑学5年制本科可考注册建筑师，就业面广；建筑施工市场周期性明显，设计院竞争激烈。建筑装饰技术（专科）偏施工技术岗。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": ["license_dependent", "long_investment"],
+            "postgraduate_dependency": "low",
+            "school_dependency": "medium",
+            "city_dependency": "high",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": ["ordinary_university_caution"],
+            "adjustment_regret_risk": "medium",
+            "risk_notes": "建筑学5年制学制长；建筑行业市场下行需向设计/规划方向转型；专科建筑装饰技术以施工现场为主。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "有空间/设计热情，可接受5年学制（建筑学），或目标施工技术岗（专科）。",
+            "not_recommended_conditions": "排斥手绘/设计工作；只想快速就业；家庭期望短期高薪。",
+            "alternatives": ["土木工程", "工程管理", "艺术设计"],
+        },
+        "vocational_pathway_info": {
+            "is_vocational_major": True,
+            "transfer_rate_estimate": 0.25,
+            "transfer_difficulty": "medium",
+            "top_bachelor_targets": ["建筑学", "土木工程", "工程管理"],
+            "transfer_pathway_notes": "建筑装饰/室内设计专科升本可进入本科土木/建筑/工程管理；升本后考注册类证书竞争力提升。",
+        },
+    },
+    {
+        "keywords": [
+            "文秘", "行政管理", "办公自动化", "秘书学", "档案管理",
+        ],
+        "discipline_gate": "文史",
+        "study_profile": {
+            "ability_tags": ["expression_high", "communication_high"],
+            "learning_notes": "应用写作、公务文书、办公软件、档案管理；实习以企事业单位行政岗为主。",
+            "lab_required": False,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["public_sector"],
+            "representative_exits": ["企业行政助理/秘书", "政府机关辅助岗位（考编）", "文字宣传岗", "档案员"],
+            "undergraduate_employability": "medium",
+            "career_notes": "专科即可就业；考编（事业单位行政方向）是主要出路；企业行政岗竞争激烈，薪资增长慢。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": [],
+            "postgraduate_dependency": "low",
+            "school_dependency": "low",
+            "city_dependency": "medium",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": [],
+            "adjustment_regret_risk": "medium",
+            "risk_notes": "出口广但专业深度有限；本科段行政管理竞争力优于专科；考编是核心路径。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "目标政府/事业单位行政辅助岗或考编，写作表达能力较好。",
+            "not_recommended_conditions": "期望高薪技术/互联网岗位；排斥文字和事务性工作。",
+            "alternatives": ["汉语言文学", "公共管理", "法学"],
+        },
+        "vocational_pathway_info": {
+            "is_vocational_major": True,
+            "transfer_rate_estimate": 0.28,
+            "transfer_difficulty": "easy",
+            "top_bachelor_targets": ["行政管理", "公共管理", "汉语言文学"],
+            "transfer_pathway_notes": "文秘/行政管理专科升本通道顺畅，竞争相对温和；升本后考编竞争力明显提升。",
+        },
+    },
+    {
+        "keywords": [
+            "数字媒体艺术设计", "视觉传达设计", "环境艺术设计", "广告设计与制作", "动漫设计",
+            "艺术设计", "平面设计", "UI设计",
+        ],
+        "discipline_gate": "综合",
+        "study_profile": {
+            "ability_tags": ["expression_high", "communication_high"],
+            "learning_notes": "设计原理、软件工具（PS/AI/C4D）、排版、品牌视觉；作品集积累是核心。",
+            "lab_required": False,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["enterprise_tech", "internet_tech"],
+            "representative_exits": ["设计公司（平面/UI/空间）", "品牌部门", "自媒体/内容创作", "广告/传媒公司"],
+            "undergraduate_employability": "medium",
+            "career_notes": "就业竞争激烈，个人作品集比学历更重要；高水平作品集可弥补院校层级劣势；薪资差距大，高手高薪。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": [],
+            "postgraduate_dependency": "low",
+            "school_dependency": "low",
+            "city_dependency": "high",
+            "family_resource_dependency": "low",
+        },
+        "risk_profile": {
+            "risk_tags": ["hot_name_weak_training"],
+            "adjustment_regret_risk": "medium",
+            "risk_notes": "艺术设计类就业高度依赖个人创作能力，学校软件条件不足会影响成长；行业与经济景气关联度高。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "有创作热情，主动积累设计作品，接受自由职业或平台接单路径。",
+            "not_recommended_conditions": "无创作兴趣；期望稳定坐班；无法自主学习行业软件工具。",
+            "alternatives": ["计算机应用技术", "市场营销", "动漫设计"],
+        },
+        "vocational_pathway_info": {
+            "is_vocational_major": True,
+            "transfer_rate_estimate": 0.25,
+            "transfer_difficulty": "medium",
+            "top_bachelor_targets": ["视觉传达设计", "数字媒体艺术", "工业设计"],
+            "transfer_pathway_notes": "艺术类升本通常需参加省级联考+学校专业测试；作品集质量对录取影响大。",
+        },
+    },
+    {
+        "keywords": [
+            "现代农业技术", "园艺技术", "畜牧兽医", "动物防疫与检疫", "农业经济管理",
+            "植物保护", "作物生产技术", "农业类",
+        ],
+        "discipline_gate": "理工",
+        "study_profile": {
+            "ability_tags": ["biology_high", "chemistry_high"],
+            "learning_notes": "农学基础、植保/园艺/畜牧技术、农业机械；实习以农业基地/农场为主。",
+            "lab_required": True,
+            "internship_required": True,
+        },
+        "career_profile": {
+            "exit_tags": ["state_owned_enterprise", "public_sector"],
+            "representative_exits": ["农技推广站（编制）", "农业龙头企业", "乡村振兴类基层岗位", "海关/农产品检疫"],
+            "undergraduate_employability": "medium",
+            "career_notes": "就业面广但薪资偏低；基层农技推广岗位有编制，家庭有农业背景者优势更明显；乡村振兴政策支撑需求。",
+        },
+        "dependency_profile": {
+            "education_dependency_tags": [],
+            "postgraduate_dependency": "low",
+            "school_dependency": "low",
+            "city_dependency": "low",
+            "family_resource_dependency": "medium",
+        },
+        "risk_profile": {
+            "risk_tags": ["lifestyle_impact_high"],
+            "adjustment_regret_risk": "medium",
+            "risk_notes": "工作以农村/农场为主，城市就业路径有限；有农业背景的家庭接受度更高。",
+        },
+        "decision_notes": {
+            "recommended_conditions": "家庭有农业背景，目标基层农技推广/农业企业/考编，接受农村工作环境。",
+            "not_recommended_conditions": "排斥农村/田间工作；只接受城市坐班；对农业无兴趣。",
+            "alternatives": ["食品科学与工程", "生物技术", "资源与环境"],
+        },
+        "vocational_pathway_info": {
+            "is_vocational_major": True,
+            "transfer_rate_estimate": 0.20,
+            "transfer_difficulty": "medium",
+            "top_bachelor_targets": ["农学", "园艺", "动物医学", "农业资源与环境"],
+            "transfer_pathway_notes": "农业类升本各省名额有限；升本后可考研进入涉农政府部门或科研机构；乡村振兴政策下需求稳定。",
         },
     },
     # ── 文史/综合类补充 ────────────────────────────────────────────────────────
@@ -1152,6 +1452,10 @@ def analyze_major(
     # Clean up None candidate_fit_score
     if profile["fit_profile"]["candidate_fit_score"] is None:
         del profile["fit_profile"]["candidate_fit_score"]
+
+    # Pass through vocational_pathway_info from KB if present
+    if kb.get("vocational_pathway_info"):
+        profile["vocational_pathway_info"] = dict(kb["vocational_pathway_info"])
 
     schema_errors = validate_schema(profile, "major_exit_profile")
     if schema_errors:

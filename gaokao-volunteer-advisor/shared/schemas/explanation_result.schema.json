@@ -57,6 +57,20 @@
       "type": "string",
       "description": "Final overall notes including fallback guidance"
     },
+    "stakeholder_alignment_explanation": {
+      "type": "object",
+      "description": "家庭分歧/共识的可读叙述。仅当 candidate.stakeholder_views 提供影响人意见时出现。呈现性质，不改变任何排序或风险。",
+      "properties": {
+        "summary": {"type": "string"},
+        "conflict_explanations": {"type": "array", "items": {"type": "string"}},
+        "consensus_zone": {"type": "array", "items": {"type": "string"}},
+        "candidate_leaning": {"type": "array", "items": {"type": "string"}},
+        "parent_leaning": {"type": "array", "items": {"type": "string"}},
+        "contested": {"type": "array", "items": {"type": "string"}},
+        "negotiation_guidance": {"type": "array", "items": {"type": "string"}},
+        "principle": {"type": "string"}
+      }
+    },
     "generated_by": {
       "type": "string",
       "description": "Generator identifier"

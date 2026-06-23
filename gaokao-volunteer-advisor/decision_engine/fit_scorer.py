@@ -85,13 +85,22 @@ _CAREER_GOAL_MAJOR_PATTERNS: dict[str, list[str]] = {
 }
 
 # Candidate career_goals keywords → detected strategy name.
+# 一线/新一线城市名：考生在职业目标中点名某具体大城市，视为明确的城市导向信号。
+_NAMED_CITIES: list[str] = [
+    "北京", "上海", "广州", "深圳", "杭州", "成都", "重庆", "武汉",
+    "南京", "西安", "苏州", "天津", "长沙", "郑州", "青岛", "厦门",
+]
+
+# 显式职业目标/标签关键词 → 策略，按优先级顺序匹配（先匹配者胜）。
+# 具体意图（公务员、点名城市）优先于泛化意图（国企）；风险偏好不在此层，
+# 不能让"保守"压过"公务员"这类明确目标。
 _STRATEGY_SIGNAL_MAP: list[tuple[list[str], str]] = [
-    (["保守", "求稳", "稳妥", "安全"], "safety_first"),
-    (["电网", "国企", "央企", "本科就业", "就业优先"], "employment_first"),
+    (["考公", "考编", "公务员", "事业单位", "选调", "教师编"], "public_sector"),
     (["考研", "读研", "深造", "提升平台"], "school_platform"),
+    (["城市", "留城", "一线", "新一线"] + _NAMED_CITIES, "city_first"),
+    (["电网", "国企", "央企", "就业优先", "本科就业"], "employment_first"),
     (["专业优先", "专业方向", "专业发展"], "major_first"),
-    (["城市", "留城", "一线", "新一线"], "city_first"),
-    (["考公", "考编", "公务员", "事业单位"], "public_sector"),
+    (["求稳", "稳妥"], "safety_first"),
 ]
 
 # University-level-string → school_platform score.
@@ -120,25 +129,38 @@ def _load_strategy_weights() -> dict[str, Any]:
 
 
 def _detect_strategy(candidate: dict[str, Any]) -> str:
-    """Infer a primary strategy from candidate profile fields."""
+    """Infer a primary strategy from candidate profile fields.
+
+    优先级：显式职业目标/标签关键词（考生真正说出口的意图）> 结构化意图（升本）
+    > 风险偏好默认 > 本科就业约束兜底 > ordinary_balanced。保守的风险偏好不再
+    压过"公务员"这类明确目标，点名一线城市会被识别为城市导向。
+    """
     goals = [str(g).strip() for g in (candidate.get("career_goals") or [])]
     tags  = [str(t).strip() for t in (candidate.get("tags") or [])]
     signal_pool = goals + tags
 
-    fc = candidate.get("family_constraints") or {}
-    if candidate.get("risk_preference") and "保守" in str(candidate["risk_preference"]):
-        signal_pool.append("保守")
-    if fc.get("must_undergraduate_employment"):
-        signal_pool.append("本科就业")
-
+    # Tier 1 — 显式职业目标/标签关键词（最高优先级）
     for keywords, strategy in _STRATEGY_SIGNAL_MAP:
         if any(kw in text for text in signal_pool for kw in keywords if kw in text):
             return strategy
-    # Default based on risk_preference; fallback to safety_first (not employment_first)
+
+    # Tier 2 — 结构化强信号：升本意向
+    if candidate.get("upgrade_intent") == "junior_to_bachelor":
+        return "major_first"
+
+    # Tier 3 — 风险偏好默认（仅当无任何显式目标时）
     risk_pref = str(candidate.get("risk_preference") or "")
+    if "保守" in risk_pref:
+        return "safety_first"
     if any(kw in risk_pref for kw in ("进取", "冲", "激进", "博")):
         return "school_platform"
-    return "safety_first"
+
+    # Tier 4 — 本科就业约束兜底
+    if (candidate.get("family_constraints") or {}).get("must_undergraduate_employment"):
+        return "employment_first"
+
+    # Tier 5 — 普通家庭综合兜底
+    return "ordinary_balanced"
 
 
 def _score_admission_safety(risk_result: dict[str, Any]) -> tuple[float, str]:
@@ -204,6 +226,16 @@ def _score_major_exit_fit(candidate: dict[str, Any], unit: dict[str, Any]) -> tu
         if any(kw in major_text for kw in high_dep_kws):
             score = max(0.0, score - 2.0)
             reasons.append("专业强读研依赖，但家庭不支持读研")
+
+    # 官方就业率调整
+    emp_rate = unit.get("employment_rate_official")
+    if emp_rate is not None:
+        if emp_rate >= 0.95:
+            score = min(10.0, score + 1.0)
+            reasons.append(f"官方就业率{emp_rate:.0%}")
+        elif emp_rate < 0.75:
+            score = max(0.0, score - 1.0)
+            reasons.append(f"官方就业率偏低{emp_rate:.0%}")
 
     note = "；".join(reasons) if reasons else "无明确目标专业匹配信号"
     return score, note
@@ -282,6 +314,34 @@ def _score_school_platform(candidate: dict[str, Any], unit: dict[str, Any]) -> t
         elif postgrad_rate < 0.05:
             score = max(0.0, score - 0.5)
             note += f"；保研率{postgrad_rate:.0%}（保研率偏低）"
+    # 双高职院：按 dual_high_classification 字段加成
+    dual_high = unit.get("dual_high_classification")
+    if dual_high == "A":
+        score = max(score, 7.5)
+        note += "；国家双高A类职院"
+    elif dual_high == "B":
+        score = max(score, 6.5)
+        note += "；国家双高B类职院"
+    # 独立学院转设：平台溢价下调
+    if unit.get("is_converted_independent_college"):
+        score = max(0.0, score - 1.0)
+        note += "；独立学院转设，平台溢价下调"
+    # 专升本升学率加成（仅对有升本意向的候选人）
+    transfer_rate = unit.get("undergraduate_transfer_rate")
+    if transfer_rate is not None and candidate.get("upgrade_intent") == "junior_to_bachelor":
+        if transfer_rate >= 0.40:
+            score = min(10.0, score + 2.0)
+            note += f"；升本率{transfer_rate:.0%}（高）"
+        elif transfer_rate >= 0.20:
+            score = min(10.0, score + 1.0)
+            note += f"；升本率{transfer_rate:.0%}（中）"
+    # 高职/专科平台加分后上限：专科学校平台不高于 211 层级（8.0），
+    # 防止双高B(6.5)+升本率加成(2.0)=8.5 超越普通本科平台的不合理情况
+    _is_vocational = any(kw in (level_str or "") for kw in ["专科", "高职"])
+    if _is_vocational or dual_high:
+        if score > 8.0:
+            note += f"；平台评分已达专科上限{score:.1f}→8.0（高职/专科平台不高于211层级）"
+            score = 8.0
     return score, note
 
 

@@ -84,7 +84,11 @@ Always use:
 ## Script Entry (Optional)
 
 ```powershell
-python -m decision_engine.report_writer --plan <volunteer-plan.json> --output <report.md>
+# Draft for internal checking / final-review scan
+python -m decision_engine.report_writer --plan <volunteer-plan.json> --draft-mode --output <report-draft.md>
+
+# Formal report after final review passes
+python -m decision_engine.report_writer --plan <volunteer-plan.json> --final-review <final-review.json> --output <report.md>
 ```
 
 ## Shared Resources

@@ -242,6 +242,21 @@ def rank_unit(candidate: dict[str, Any], unit: dict[str, Any], hard_result: dict
                 out_of_province_notes = f"省外院校（{school_prov}），在本省计划招生{plan_cnt}人。"
 
     adjustment_level, adjustment_tags, adjustment_reasons = _adjustment_risk(candidate, unit)
+
+    # 大类招生（is_large_category=True）且章程缺失时调剂范围通常限于大类内部，
+    # 保守默认 T3（adjustment_scope_unknown）可放宽至 T2。
+    # 但若 T3 来自"大类内包含考生排斥专业"（group_contains_rejected_major），不可放宽，
+    # 因为大类分流时考生仍可能被分入排斥专业。
+    if unit.get("is_large_category") and not unit.get("charter_source") and adjustment_level == "T3":
+        if "group_contains_rejected_major" not in adjustment_tags:
+            adjustment_level = "T2"
+            adjustment_tags = [t for t in adjustment_tags if t != "adjustment_scope_unknown"]
+            adjustment_tags.append("large_category_t_relaxed")
+            adjustment_reasons = [
+                "大类招生单元章程缺失，调剂范围通常限于本大类内部，"
+                "调剂风险已从 T3 放宽至 T2（保守估计），建议补充章程后重新确认。"
+            ]
+
     tags.extend(adjustment_tags)
     reasons.extend(adjustment_reasons)
     if adjustment_level in {"T3", "T4"}:

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stakeholder_conflict.schema.json",
+  "title": "Stakeholder Conflict Analysis",
+  "description": "考生与影响人（父母/亲戚/老师）之间的意见分歧检测结果。坚持考生为中心：只检测并呈现分歧，不自动改写任何录取风险或 fit 评分。",
+  "type": "object",
+  "required": ["has_stakeholder_data", "stakeholder_count", "conflicts", "summary"],
+  "properties": {
+    "has_stakeholder_data": {
+      "type": "boolean",
+      "description": "candidate.stakeholder_views 是否提供了至少一个非考生影响人。"
+    },
+    "stakeholder_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "参与分析的非考生影响人数量。"
+    },
+    "decision_dynamics": {
+      "type": ["object", "null"],
+      "description": "回显 candidate.decision_dynamics，供协商基调判断。"
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dimension", "severity", "parties"],
+        "properties": {
+          "dimension": {
+            "type": "string",
+            "enum": ["major", "city", "risk", "priority", "cost"],
+            "description": "分歧所在维度。"
+          },
+          "parties": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "卷入该分歧的各方展示名称。"
+          },
+          "candidate_position": {"type": "string", "description": "考生在该维度的立场。"},
+          "influencer_positions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {"type": "string"},
+                "position": {"type": "string"}
+              }
+            }
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["high", "medium", "low"],
+            "description": "high=触及任一方红线或直接对立；medium=方向分歧无红线；low=轻微差异。"
+          },
+          "touches_nonnegotiable": {"type": "boolean"},
+          "discussion_prompt": {
+            "type": "string",
+            "description": "面向家庭的中立协商引导语，不替任何一方下结论。"
+          }
+        }
+      }
+    },
+    "consensus_basis": {
+      "type": "object",
+      "description": "无人反对、可作为共识区基础的约束。",
+      "properties": {
+        "majors_no_one_rejects": {"type": "array", "items": {"type": "string"}},
+        "cities_no_one_rejects": {"type": "array", "items": {"type": "string"}},
+        "shared_priorities": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "summary": {"type": "string", "description": "一句话总结分歧总体情况。"},
+    "negotiation_guidance": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "面向家庭的协商建议清单（透明呈现、考生为中心）。"
+    },
+    "generated_by": {"type": "string"}
+  }
+}

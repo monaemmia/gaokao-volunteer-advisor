@@ -6,6 +6,7 @@
 # model: "传统文理" | "3+3" | "3+1+2"
 # batch_merge: batches that have been merged into a unified batch (for old-name detection)
 # subject_category_aliases: old names → normalized names under the new model
+# vocational_batch: 专科批配置（志愿格式、最大志愿数、批名别名）
 #
 # Source: 教育部历年普通高校招生工作规定、各省招考院公告
 # IMPORTANT: verify against official provincial announcements before using in final reports.
@@ -16,6 +17,15 @@
 #   "院校志愿"        → school           (传统院校志愿)
 # These Chinese format strings are used in this YAML for readability.
 # When producing province_rule JSON output, map to the schema's English enum.
+#
+# ── vocational_batch 字段说明 ────────────────────────────────────────
+#   batch_name: 该省专科批官方名称（最常见表述）
+#   volunteer_format: 志愿填报格式，与本科改革方向保持一致
+#   max_volunteers: 最大可填报志愿数（以当年省招考院公告为准）
+#   subject_category_same_as_undergrad: 专科批选科要求是否与本科批相同
+#   batch_merge: 旧批名 → 统一批名映射
+#   note: 省级特殊说明
+# 所有 max_volunteers 均为参考值，每年可能调整，报考前务必核对当年政策。
 
 provinces:
 
@@ -32,6 +42,15 @@ provinces:
     subject_category_aliases:
       "理科": "不区分文理"
       "文科": "不区分文理"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 30
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职批": "专科批"
+        "高职高专批": "专科批"
+      note: "上海专科批志愿数以当年招考院公告为准"
 
   浙江:
     reform_year: 2017
@@ -43,6 +62,15 @@ provinces:
     subject_category_aliases:
       "理科": "不区分文理"
       "文科": "不区分文理"
+    vocational_batch:
+      batch_name: "高职提前招生批"
+      volunteer_format: "专业+院校"
+      max_volunteers: 80
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职批": "高职提前招生批"
+        "专科批": "高职提前招生批"
+      note: "浙江高职招生分提前批和统一批，填报方式同本科（专业+院校），志愿数较多"
 
   # ── 第二批改革省份（2020，3+3）──────────────────────────────────
   北京:
@@ -55,6 +83,14 @@ provinces:
     subject_category_aliases:
       "理科": "不区分文理"
       "文科": "不区分文理"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 30
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "高职批": "专科批"
 
   天津:
     reform_year: 2020
@@ -66,6 +102,14 @@ provinces:
     subject_category_aliases:
       "理科": "不区分文理"
       "文科": "不区分文理"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 25
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "高职批": "专科批"
 
   海南:
     reform_year: 2020
@@ -77,6 +121,14 @@ provinces:
     subject_category_aliases:
       "理科": "不区分文理"
       "文科": "不区分文理"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 30
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职批": "专科批"
+        "高职高专批": "专科批"
 
   山东:
     reform_year: 2020
@@ -88,6 +140,15 @@ provinces:
     subject_category_aliases:
       "理科": "不区分文理"
       "文科": "不区分文理"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "专业+院校"
+      max_volunteers: 60
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职批": "专科批"
+        "高职高专批": "专科批"
+      note: "山东专科批采用专业+院校平行志愿，志愿数与本科段类似"
 
   # ── 第三批改革省份（2021，3+1+2）──────────────────────────────
   河北:
@@ -104,6 +165,15 @@ provinces:
       "理科": "物理类"
       "文科": "历史类"
       "文史": "历史类"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 40
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "专科一批": "专科批"
+        "专科二批": "专科批"
 
   辽宁:
     reform_year: 2021
@@ -117,6 +187,14 @@ provinces:
       "理科": "物理类"
       "文科": "历史类"
       "文史": "历史类"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "专业+院校"
+      max_volunteers: 60
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "专科一批": "专科批"
 
   江苏:
     reform_year: 2021
@@ -130,6 +208,15 @@ provinces:
       "理科": "物理类"
       "文科": "历史类"
       "文史": "历史类"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 40
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "专科一批": "专科批"
+        "专科二批": "专科批"
 
   福建:
     reform_year: 2021
@@ -143,6 +230,14 @@ provinces:
       "理科": "物理类"
       "文科": "历史类"
       "文史": "历史类"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 30
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "专科批": "专科批"
 
   湖北:
     reform_year: 2021
@@ -156,6 +251,15 @@ provinces:
       "理科": "物理类"
       "文科": "历史类"
       "文史": "历史类"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 30
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "专科一批": "专科批"
+        "专科二批": "专科批"
 
   湖南:
     reform_year: 2021
@@ -169,6 +273,15 @@ provinces:
       "理科": "物理类"
       "文科": "历史类"
       "文史": "历史类"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 30
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "专科一批": "专科批"
+        "专科二批": "专科批"
 
   广东:
     reform_year: 2021
@@ -182,6 +295,15 @@ provinces:
       "理科": "物理类"
       "文科": "历史类"
       "文史": "历史类"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 40
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "专科一批": "专科批"
+        "专科二批": "专科批"
 
   重庆:
     reform_year: 2021
@@ -195,8 +317,16 @@ provinces:
       "理科": "物理类"
       "文科": "历史类"
       "文史": "历史类"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "专业+院校"
+      max_volunteers: 60
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "专科一批": "专科批"
 
-  # ── 第四批改革省份（2022，3+1+2）──────────────────────────────
+  # ── 第四批改革省份（2024，3+1+2）──────────────────────────────
   广西:
     reform_year: 2024
     model: "3+1+2"
@@ -209,6 +339,15 @@ provinces:
       "理科": "物理类"
       "文科": "历史类"
       "文史": "历史类"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 30
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "专科一批": "专科批"
+        "专科二批": "专科批"
 
   贵州:
     reform_year: 2024
@@ -222,6 +361,37 @@ provinces:
       "理科": "物理类"
       "文科": "历史类"
       "文史": "历史类"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 30
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "专科一批": "专科批"
+        "专科二批": "专科批"
+
+  安徽:
+    reform_year: 2024
+    model: "3+1+2"
+    volunteer_entry: "院校+专业组"
+    batch_merge:
+      "本科一批": "本科批"
+      "本科二批": "本科批"
+    subject_category_aliases:
+      "理工": "物理类"
+      "理科": "物理类"
+      "文科": "历史类"
+      "文史": "历史类"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 30
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "专科一批": "专科批"
+        "专科二批": "专科批"
 
   # ── 第五批改革省份（2025，3+1+2）──────────────────────────────
   云南:
@@ -242,6 +412,15 @@ provinces:
       "文科": "历史类"
       "文史": "历史类"
       "历史": "历史类"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 30
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "专科一批": "专科批"
+        "专科二批": "专科批"
 
   四川:
     reform_year: 2025
@@ -259,6 +438,15 @@ provinces:
       "文科": "历史类"
       "文史": "历史类"
       "历史": "历史类"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 30
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "专科一批": "专科批"
+        "专科二批": "专科批"
 
   陕西:
     reform_year: 2025
@@ -272,6 +460,15 @@ provinces:
       "理科": "物理类"
       "文科": "历史类"
       "文史": "历史类"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 30
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "专科一批": "专科批"
+        "专科二批": "专科批"
 
   甘肃:
     reform_year: 2025
@@ -285,6 +482,15 @@ provinces:
       "理科": "物理类"
       "文科": "历史类"
       "文史": "历史类"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 30
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "专科一批": "专科批"
+        "专科二批": "专科批"
 
   黑龙江:
     reform_year: 2025
@@ -298,6 +504,15 @@ provinces:
       "理科": "物理类"
       "文科": "历史类"
       "文史": "历史类"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 30
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "专科一批": "专科批"
+        "专科二批": "专科批"
 
   吉林:
     reform_year: 2025
@@ -311,19 +526,15 @@ provinces:
       "理科": "物理类"
       "文科": "历史类"
       "文史": "历史类"
-
-  安徽:
-    reform_year: 2024
-    model: "3+1+2"
-    volunteer_entry: "院校+专业组"
-    batch_merge:
-      "本科一批": "本科批"
-      "本科二批": "本科批"
-    subject_category_aliases:
-      "理工": "物理类"
-      "理科": "物理类"
-      "文科": "历史类"
-      "文史": "历史类"
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 30
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+        "专科一批": "专科批"
+        "专科二批": "专科批"
 
   # ── 尚未改革省份（传统文理） ─────────────────────────────────────
   # 以下省份截至本文件更新时仍使用传统文理分科，但可能在后续年份改革。
@@ -333,27 +544,69 @@ provinces:
     model: "传统文理"
     volunteer_entry: "院校+专业组"
     subject_category_aliases: {}
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校+专业组"
+      max_volunteers: 20
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "专科一批": "专科批"
+        "专科二批": "专科批"
+        "高职高专批": "专科批"
+      note: "传统文理省份，以当年省招考院公告为准"
 
   西藏:
     reform_year: 9999
     model: "传统文理"
     volunteer_entry: "院校志愿"
     subject_category_aliases: {}
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校志愿"
+      max_volunteers: 10
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+      note: "传统文理省份，院校志愿格式，以当年省招考院公告为准"
 
   新疆:
     reform_year: 9999
     model: "传统文理"
     volunteer_entry: "院校志愿"
     subject_category_aliases: {}
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校志愿"
+      max_volunteers: 10
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+      note: "传统文理省份，院校志愿格式，以当年省招考院公告为准"
 
   青海:
     reform_year: 9999
     model: "传统文理"
     volunteer_entry: "院校志愿"
     subject_category_aliases: {}
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校志愿"
+      max_volunteers: 10
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+      note: "传统文理省份，院校志愿格式，以当年省招考院公告为准"
 
   宁夏:
     reform_year: 9999
     model: "传统文理"
     volunteer_entry: "院校志愿"
     subject_category_aliases: {}
+    vocational_batch:
+      batch_name: "专科批"
+      volunteer_format: "院校志愿"
+      max_volunteers: 10
+      subject_category_same_as_undergrad: true
+      batch_merge:
+        "高职高专批": "专科批"
+      note: "传统文理省份，院校志愿格式，以当年省招考院公告为准"

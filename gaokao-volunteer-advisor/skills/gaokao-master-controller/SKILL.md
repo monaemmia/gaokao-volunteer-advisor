@@ -40,7 +40,7 @@ Invoke `gaokao-intake-diagnostic`.
 
 Determine which methodology path (A–E) fits this candidate:
 - **A**: 就业导向（张雪峰八连问）— must employ after undergrad
-- **B**: 兴趣探索（霍兰德）— strong personal interest exists
+- **B**: 兴趣探索（霍兰德标准化RIASEC测试，60题题库+计分引擎）— strong personal interest exists
 - **C**: 行业赛道 — family has industry foresight
 - **D**: 三维交集 — no strong signals, balanced default
 - **E**: 家庭资源匹配 — family has industry contacts
@@ -155,6 +155,9 @@ Based on candidate profile and specific questions, invoke:
 | Unfamiliar major names | `gaokao-major-confusion-guard` |
 | City preference or constraint exists | `gaokao-city-industry` |
 | Unfamiliar schools in the pool | `gaokao-university-profile` |
+| `candidate.upgrade_intent = "junior_to_bachelor"` | `gaokao-vocational-upgrade-path`（在 Step 9 plan_generator 完成后调用，补充 upgrade_path_preview 的 top_transfer_schools 字段） |
+| RIASEC 兴趣不明确，Step 0.5 输出路径 B | `gaokao-holland-test`（60 题测评，输出 3 字母 RIASEC 码，映射到专业方向，传入 direction_profile） |
+| 父母/亲戚/老师意见与考生不一致，或 `candidate.stakeholder_views` 非空 | `gaokao-stakeholder-alignment`（采集多干系人意见，检测分歧，划共识区；只检测与并列呈现，不改写风险或排序） |
 
 These can run in parallel when candidate has multiple analysis needs.
 
@@ -171,6 +174,10 @@ Score 8 dimensions for each surviving unit. Dimensions with missing input data a
 Invoke `gaokao-plan-generator`.
 
 Build multi-strategy plans. Units with insufficient rank data are excluded from the final plan and listed in `excluded_units` with reason "位次数据不足，无法评估录取风险".
+
+**7 种策略**均自动生成方案（safety_first / employment_first / school_platform / major_first / city_first / public_sector / **ordinary_balanced**）。`ordinary_balanced` 是兜底默认策略，当候选人无强烈偏好信号时自动选中。
+
+**upgrade_path_preview**：当 `candidate.upgrade_intent = "junior_to_bachelor"` 时，plan_generator 自动生成此字段，包含升本率最高的专科单元信息和路径说明。生成后须调用 `gaokao-vocational-upgrade-path`（见 Step 7）补充 `top_transfer_schools` 在线数据。
 
 ---
 

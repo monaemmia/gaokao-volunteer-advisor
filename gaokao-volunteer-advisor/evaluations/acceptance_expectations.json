@@ -1,0 +1,102 @@
+{
+  "_doc": "推荐结果验收预期。键=样例文件名(无 .json)。每个案例只声明相关检查项。acceptance_runner 对所有有方案的案例额外强制安全不变量：最终顺序无 S0、保底位无 not_as_safety。检查项：detected_strategy / candidate_valid / source_valid / final_review_passed / must_have_safety / rule_fired(规则出现在 matched_rules,不论最终状态) / excluded_units(状态为 exclude/not_final_plan 且含规则) / min_platform(school_platform 维度≥值) / upgrade_path_present / consensus_status(每单元归属) / stakeholder_invariant(剥离影响人意见后 S/T/分层不变)。",
+  "cases": {
+    "case_city_first_shenzhen": {
+      "detected_strategy": "city_first",
+      "final_review_passed": true
+    },
+    "case_history_public_sector": {
+      "detected_strategy": "public_sector",
+      "final_review_passed": true
+    },
+    "case_high_score_school_first": {
+      "detected_strategy": "school_platform",
+      "final_review_passed": true
+    },
+    "case_ordinary_family_employment": {
+      "detected_strategy": "employment_first",
+      "final_review_passed": true,
+      "must_have_safety": true
+    },
+    "case_confused_candidate": {
+      "detected_strategy": "ordinary_balanced",
+      "final_review_passed": true
+    },
+    "case_color_blindness": {
+      "detected_strategy": "employment_first",
+      "final_review_passed": true,
+      "rule_fired": {
+        "sdut_electric_2026_sd": "color_blindness_limit",
+        "sdut_chem_2026_sd": "color_blindness_limit"
+      }
+    },
+    "case_all_mismatched_units": {
+      "final_review_passed": true,
+      "rule_fired": {
+        "hunu_clinical_2026": "color_blindness_limit",
+        "hnust_nursing_2026": "color_blindness_limit"
+      }
+    },
+    "case_hard_budget_private": {
+      "final_review_passed": true,
+      "excluded_units": {
+        "hn_private_cs_2026_hn": "tuition_exceeds_hard_budget",
+        "hn_sino_foreign_cs_2026_hn": "sino_foreign_tuition_far_exceeds_budget"
+      }
+    },
+    "case_ordinary_450_female": {
+      "final_review_passed": true,
+      "rule_fired": {
+        "kmdx_converted_2026_ordinary": "converted_independent_college"
+      },
+      "min_platform": {
+        "yntc_acc_2026_ordinary": 6.5
+      }
+    },
+    "case_upgrade_intent_350_male": {
+      "detected_strategy": "major_first",
+      "final_review_passed": true,
+      "upgrade_path_present": true,
+      "min_platform": {
+        "gzeic_cs_2026_upgrade": 7.5
+      }
+    },
+    "case_stakeholder_conflict_yunnan": {
+      "detected_strategy": "school_platform",
+      "final_review_passed": true,
+      "consensus_status": {
+        "ynnu_chinese_2026_stk": "consensus",
+        "dali_history_2026_stk": "candidate_leaning",
+        "kmpub_admin_2026_stk": "parent_leaning",
+        "scu_journalism_2026_stk": "contested",
+        "ynufe_accounting_2026_stk": "contested"
+      },
+      "stakeholder_invariant": true
+    },
+    "case_low_score_vocational": {
+      "detected_strategy": "safety_first",
+      "final_review_passed": true
+    },
+    "case_400_vocational_yunnan": {
+      "final_review_passed": true
+    },
+    "case_new_gaokao_first_year": {
+      "detected_strategy": "school_platform",
+      "final_review_passed": true
+    },
+    "case_traditional_province_mining": {
+      "final_review_passed": true
+    },
+    "case_exam_model_mismatch": {
+      "final_review_passed": true
+    },
+    "case_package_xref_test": {
+      "candidate_valid": false
+    },
+    "case_yunnan_400_female": {
+      "candidate_valid": true,
+      "source_valid": true,
+      "final_review_passed": false
+    }
+  }
+}

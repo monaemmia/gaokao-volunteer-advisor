@@ -98,7 +98,74 @@
         "rejects_remote_campus": {"type": ["boolean", "null"]}
       }
     },
-    "tags": {"type": "array", "items": {"type": "string"}}
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "upgrade_intent": {
+      "type": ["string", "null"],
+      "enum": ["junior_to_bachelor", "none", null],
+      "description": "专升本意向：junior_to_bachelor=明确希望专科→升本；none/null=无意向或未确认"
+    },
+    "can_accept_junior_college": {
+      "type": ["boolean", "null"],
+      "description": "是否接受专科批录取（用于本科线边缘考生的混批规划场景）"
+    },
+    "stakeholder_views": {
+      "type": "array",
+      "description": "带归属的影响人意见。考生本人的偏好以顶层 preferred_majors/preferred_cities/risk_preference 为准；本数组用于记录父母、亲戚、老师等影响人的独立意见，以便检测分歧。事实型约束（预算、就近）应留在 family_constraints，本数组只记录观点。",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "stakeholder": {
+            "type": "string",
+            "enum": ["candidate", "father", "mother", "parents", "guardian", "relative_industry", "teacher", "other"],
+            "description": "影响人身份。candidate 表示考生本人的显式补充（通常无需填，以顶层字段为准）。"
+          },
+          "label": {"type": "string", "description": "展示名称，如「父亲」「舅舅(电网)」「班主任」"},
+          "influence_weight": {
+            "type": "string",
+            "enum": ["high", "medium", "low"],
+            "description": "该影响人在本家庭中的实际话语权。仅用于排序需优先协商的分歧，不参与 total_score 计算。"
+          },
+          "preferred_majors": {"type": "array", "items": {"type": "string"}},
+          "rejected_majors": {"type": "array", "items": {"type": "string"}},
+          "preferred_cities": {"type": "array", "items": {"type": "string"}},
+          "rejected_cities": {"type": "array", "items": {"type": "string"}},
+          "priority": {
+            "type": "string",
+            "enum": ["school", "major", "city", "employment", "cost", "none", ""],
+            "description": "该影响人最看重的维度：学校平台/专业/城市/就业/费用。"
+          },
+          "risk_attitude": {
+            "type": "string",
+            "enum": ["激进", "均衡", "保守", "未知", ""]
+          },
+          "nonnegotiables": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "红线诉求（即使其他维度满足也不能突破），如「必须公办」「必须省内」。"
+          },
+          "rationale": {"type": "string", "description": "该意见的理由（自由文本）。"}
+        }
+      }
+    },
+    "decision_dynamics": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "家庭决策动力学：谁实际拍板、考生自主度。用于判断分歧的协商基调。",
+      "properties": {
+        "primary_decider": {
+          "type": "string",
+          "enum": ["candidate", "parents", "joint", "other", ""],
+          "description": "实际决策者。"
+        },
+        "candidate_autonomy_level": {
+          "type": "string",
+          "enum": ["high", "medium", "low", ""],
+          "description": "考生在最终决定中的话语权。"
+        },
+        "notes": {"type": "string"}
+      }
+    }
   },
   "required": ["year", "province", "subject_category", "score", "rank", "target_batch"]
 }

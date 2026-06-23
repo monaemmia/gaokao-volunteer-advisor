@@ -55,6 +55,49 @@ A unit can occupy 稳 and 保 slots in different strategy plans.
 | `major_first` | personal_preference score | 专业明确；不愿被调剂 |
 | `city_first` | city_industry_fit score | 有明确城市偏好或家庭约束 |
 | `public_sector` | Public sector career tags | 目标公务员/教师/医疗 |
+| `ordinary_balanced` | fit total (major_exit 30% + family 25% + city 20% + preference 15% + platform 10%) | **默认兜底策略**：无强烈信号的普通家庭考生；聚焦就业出口、可承受费用、城市机会 |
+
+### ordinary_balanced 策略说明
+
+`ordinary_balanced` 是第7种策略，也是无强烈偏好信号时的**自动兜底策略**（取代原来的 `safety_first` 默认值）。
+
+触发条件（`fit_scorer._detect_strategy()` 自动检测）：
+- 无"保守/稳妥"、"电网/国企/本科就业"、"考研/深造"、"专业优先"、"城市/留城"、"考公/考编"等信号
+- 风险偏好未明确声明"进取/冲/激进"
+
+适用信号：
+- 分数处于省内中低段（无明确目标平台需求）
+- 家庭预算有限或中等
+- career_goals 为空或仅含"稳定"、"就业"等泛化词汇
+
+评分权重（`strategy_weights.yaml`）：
+
+```yaml
+ordinary_balanced:
+  major_exit_fit: 0.30   # 出口清晰、专科就业/升本率高
+  family_fit: 0.25       # 费用在预算内
+  city_industry_fit: 0.20 # 城市机会与专业集群匹配
+  personal_preference: 0.15
+  school_platform: 0.10
+```
+
+### 专升本路径块（upgrade_path_preview）
+
+当 `candidate.upgrade_intent = "junior_to_bachelor"` 时，`plan_generator` 自动生成 `upgrade_path_preview`：
+
+```json
+{
+  "stage": "vocational_selection",
+  "target_bachelor_majors": [...],
+  "estimated_transfer_rate": 0.35,
+  "top_transfer_schools": [],   // 由 /gaokao-vocational-upgrade-path 在线补充
+  "pathway_notes": "建议优先选报升本率较高的专科单元..."
+}
+```
+
+- `top_transfer_schools` 在本步骤为空，需由 `/gaokao-vocational-upgrade-path` 技能搜索补充
+- 双高A类职院在 `school_platform` 维度等同于普通公办本科层级（score ≥ 7.5），双高B类≥6.5
+- `undergraduate_transfer_rate ≥ 0.40` 时 school_platform 额外 +2.0（仅对 upgrade_intent 候选人）
 
 ---
 

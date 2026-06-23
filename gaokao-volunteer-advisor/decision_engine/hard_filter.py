@@ -96,9 +96,11 @@ def evaluate_unit(candidate: dict[str, Any], unit: dict[str, Any]) -> dict[str, 
         _add(result, "exclude", "selected_subject_not_match", "考生选科不满足招生单元选科要求。")
 
     physical_limits = candidate.get("physical_exam_limits") or []
-    if unit.get("restricts_color_blindness") and has_overlap(physical_limits, ["色盲"]):
+    # Accept both Chinese and English tokens so the rule fires regardless of how
+    # the profiler recorded the limit (色盲 / color_blindness, 色弱 / color_weakness).
+    if unit.get("restricts_color_blindness") and has_overlap(physical_limits, ["色盲", "color_blindness"]):
         _add(result, "manual_review_required", "color_blindness_limit", "体检色盲限制可能冲突，需要以章程复核。", True)
-    if unit.get("restricts_color_weakness") and has_overlap(physical_limits, ["色弱"]):
+    if unit.get("restricts_color_weakness") and has_overlap(physical_limits, ["色弱", "color_weakness"]):
         _add(result, "manual_review_required", "color_weakness_limit", "体检色弱限制可能冲突，需要以章程复核。", True)
 
     single_min = unit.get("single_subject_min_score")
@@ -120,7 +122,9 @@ def evaluate_unit(candidate: dict[str, Any], unit: dict[str, Any]) -> dict[str, 
     cost = unit.get("estimated_total_cost_per_year") or unit.get("tuition")
     if budget is not None and cost is not None and cost > budget:
         if candidate.get("budget_type") == "hard":
-            _add(result, "exclude", "tuition_exceeds_hard_budget", "费用超过家庭硬预算。")
+            gap = cost - budget
+            _add(result, "exclude", "tuition_exceeds_hard_budget",
+                 f"费用{int(cost)}元/年超过家庭硬预算{int(budget)}元/年（超出{int(gap)}元）。")
         else:
             _add(result, "manual_review_required", "tuition_exceeds_soft_budget", "费用超过家庭预期预算，需要确认。", True)
 
@@ -151,6 +155,20 @@ def evaluate_unit(candidate: dict[str, Any], unit: dict[str, Any]) -> dict[str, 
     if candidate.get("can_accept_adjustment") is False and unit.get("has_adjustment") is True:
         _add(result, "not_as_safety", "candidate_refused_adjustment",
              "考生不服从专业调剂，但该招生单元存在专业调剂；若专业分数不够将被退档，不得作为保底。")
+
+    # 独立学院转设民办本科：提示核实办学资质与就业情况
+    if unit.get("is_converted_independent_college"):
+        _add(result, "manual_review_required", "converted_independent_college",
+             "该校为独立学院近年转设民办本科，请核实当前招生资质、师资质量和就业情况后再行决策。", True)
+
+    # 中外合办学费大幅超出家庭预算（在已有 is_sino_foreign 排除规则基础上补充费用检查）
+    family_constraints = candidate.get("family_constraints") or {}
+    if unit.get("is_sino_foreign") and family_constraints.get("can_accept_sino_foreign") is not True:
+        cost = unit.get("estimated_total_cost_per_year") or unit.get("tuition") or 0
+        budget = candidate.get("budget_per_year") or 0
+        if budget and cost and cost > budget * 1.5:
+            _add(result, "exclude", "sino_foreign_tuition_far_exceeds_budget",
+                 f"中外合办项目年费用约{cost:.0f}元，远超家庭预算（{budget:.0f}元）且考生未接受中外合作，不建议报考。")
 
     schema_errors = validate_schema(result, "hard_filter_result")
     if schema_errors:

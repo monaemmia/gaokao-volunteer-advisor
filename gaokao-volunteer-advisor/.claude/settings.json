@@ -1,5 +1,5 @@
 {
-  "description": "Gaokao Volunteer Advisor - Claude Code plugin settings. Provides 18 custom slash commands and pre-approved permissions for the deterministic Python decision engine.",
+  "description": "Gaokao Volunteer Advisor - Claude Code plugin settings. Provides 21 custom slash commands and pre-approved permissions for the deterministic Python decision engine.",
   "hooks": {
     "UserPromptSubmit": [
       {
